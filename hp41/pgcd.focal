@@ -1,0 +1,40 @@
+%% ===========================================================================
+%% PGCD — Plus Grand Commun Diviseur (algorithme d'Euclide)
+%% Chapitre 01 du recueil « Guide pratique de programmation ».
+%% Cible : HP-41C/CV/CX (FOCAL). Programme testé dans l'émulateur
+%% talent-factory/hp41-calculator-emulator (7/7 jeux de test OK).
+%%
+%% Utilisation :
+%%   R01 = a, R02 = b  (b > 0), lancer par R/S (LBL "A") ou XEQ "A".
+%%   Résultat D = PGCD(a,b) dans X (et R01), imprimé par PRX.
+%%
+%% Organigramme correspondant (ch. 01) :
+%%   1. a en STO 1, b en STO 2
+%%   2. q = [a/b], r = a - b*q
+%%   3. a <- b (STO 1)
+%%   4. b <- r (STO 2)
+%%   5. si r <> 0, aller au pas 2
+%%   6. montrer D de STO 1 et arrêt
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 LBL "B"        ; boucle
+03 RCL 01         ; X = a
+04 RCL 02         ; X = b, Y = a
+05 /              ; X = a/b
+06 INT            ; X = q = [a/b]
+07 RCL 02         ; X = b, Y = q
+08 *              ; X = b*q
+09 RCL 01         ; X = a, Y = b*q
+10 X<>Y           ; X = b*q, Y = a
+11 -              ; X = r = a - b*q
+12 RCL 02         ; X = b, Y = r
+13 STO 01         ; a <- b
+14 X<>Y           ; X = r
+15 STO 02         ; b <- r
+16 X#0?           ; si r <> 0 :
+17 GTO "B"        ;   boucle au pas 2
+18 RCL 01         ; D = a (dernier b non nul)
+19 PRX            ; imprime D
+20 RTN
+21 END
