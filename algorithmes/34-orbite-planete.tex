@@ -31,6 +31,8 @@ que la vitesse locale $v$ :
   \pas{Placez $K = \sqrt{\dfrac{1+e}{1-e}}$ en \sto{6}.}
   \pas[orb:temps]{Placez le $t$ choisi en \sto{0}.}
   \pas{Remplacez $t$ par $M = n\,(t - \tau)$ en \sto{0}.}
+  \pas{Remplacez $M$ par $M \bmod 2\pi$ en \sto{0}
+       (meilleure convergence du solveur de l'équation de Kepler).}
   \pas{Calculez $E$ en employant l'équation de Kepler
        $E - e \sin E = M$ ; placez $E$ en \sto{7}.}
   \pas{Calculez $u$ par $\tan\dfrac{u}{2} = K \tan\dfrac{E}{2}$ et

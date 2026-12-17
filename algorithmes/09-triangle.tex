@@ -19,11 +19,15 @@ côtés).
   \pas[tri:debut]{Calculez $t = b^{2} + c^{2} - a^{2}$.}
   \pas{Calculez $n = 2\,b\,c$.}
   \pas{Calculez $\cos A = \dfrac{t}{n}$.}
-  \pas{Calculez $A$ et montrez $A$ (arrêt).}
+  \pas{Calculez $A$ et montrez $A$ (pause).}
   \pas{Effectuez sur $a$, $b$, $c$ une permutation cyclique : placez $a$ de
        \sto{1} dans \sto{0}, $b$ de \sto{2} dans \sto{1}, $c$ de \sto{3} dans
        \sto{2}, $a$ de \sto{0} dans \sto{3}.}
   \pas{\allezau{tri:debut}.}
 \end{organigramme}
+
+\note{Cas limites non traités : si les côtés ne forment pas un triangle
+($a \ge b + c$), $\cos A \notin [-1,1]$ et l'arccos rend ERROR ; si
+$b$ ou $c = 0$, division par zéro.}
 
 \end{algorithme}

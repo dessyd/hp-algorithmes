@@ -44,4 +44,9 @@ versions de $N$. L'input est $N$, $g_1$, $g_2$ ; l'output est $N'$.
 manifestement du test du pas \pasref{base:testn}, sinon la boucle
 repartirait à zéro à chaque itération.}
 
+\note{Validité des données non testée : chaque paquet de $G_1$ chiffres
+décimaux de $N$ doit être $< g_1$ (zéros conservés), sinon le reste $r$
+dépasse $g_1 - 1$ et le résultat est faux. Ajouter éventuellement un test
+« si $r \ge g_1$, erreur ».}
+
 \end{algorithme}

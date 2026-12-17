@@ -45,4 +45,9 @@ l'angle $A$ et l'indice de réfraction $n$ étant donnés.
   \pas{\allezau{prism:i0}.}
 \end{organigramme}
 
+\note{Deux points à surveiller : la réflexion totale interne à la seconde
+face ($n \sin i > 1$, $r_0$ inexistant) n'est pas testée ; et pour $D$
+connu, l'équation $f(i_0) = 0$ admet en général deux solutions (symétriques
+autour de la déviation minimale), dont le solveur ne trouve qu'une.}
+
 \end{algorithme}

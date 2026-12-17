@@ -115,4 +115,10 @@ Pour ces calculs, on fera appel à des sous-programmes de niveau 2 :
        \sto{4} ($a$) et arrêt.}
 \end{organigramme}
 
+\note{Les codes 000 et 111 de l'arbre (trop peu / trop de données) ne
+sont pas testés : avec une seule donnée non nulle, le code vaut 1, 2 ou 4
+et le sous-programme correspondant peut provoquer une division par zéro
+(ex. sous-programme 2 avec $a = 0$). Prévoir un test du nombre de données
+non nulles égal à 2.}
+
 \end{algorithme}
