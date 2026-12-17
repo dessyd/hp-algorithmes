@@ -1,0 +1,153 @@
+%% ===========================================================================
+%% DETERMINANT D'ORDRE 4 — méthode de triangulation
+%% Chapitre 13 du recueil « Guide pratique de programmation » (p. 14).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   R/S (lance LBL "A") : saisir les 16 éléments a1..a16 un par un
+%%   (tapez chaque valeur puis R/S ; elle est stockée dans R01..R16).
+%%   Le calcul démarre ensuite : le déterminant est imprimé (PRX) et
+%%   reste dans X.
+%%   Ordre 3 : remplacer une rangée par 1, 0, 0, 0 avant la saisie.
+%%
+%% Registres (17 données simultanées : les mémoires sont indispensables) :
+%%   R00 = a0 (accumulateur), R01..R16 = a1..a16, R90 = compteur de saisie.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 1.0016
+03 STO 90         ; compteur de saisie : k.0016 (k = 1..16)
+04 LBL 00         ; boucle de saisie
+05 STOP           ; entrez a_k, R/S
+06 RCL 90
+07 INT
+08 STO IND X      ; a_k -> R(k)   (R01..R16)
+09 ISG 90         ; k++ ; saute la ligne suivante si k > 16
+10 GTO 00         ; boucle de saisie (sautée quand k = 17)
+11 GTO 01         ; saisie terminée -> calcul
+12 LBL 01
+13 RCL 01
+14 STO 00         ; a0 <- a1
+15 RCL 02
+16 RCL 01
+17 /
+18 STO 02         ; a2 <- a2/a1
+19 RCL 03
+20 RCL 01
+21 /
+22 STO 03         ; a3 <- a3/a1
+23 RCL 04
+24 RCL 01
+25 /
+26 STO 04         ; a4 <- a4/a1
+27 RCL 06
+28 RCL 05
+29 RCL 02
+30 *
+31 -
+32 STO 06         ; a6 <- a6 - a2*a5
+33 RCL 07
+34 RCL 05
+35 RCL 03
+36 *
+37 -
+38 STO 07         ; a7 <- a7 - a3*a5
+39 RCL 08
+40 RCL 05
+41 RCL 04
+42 *
+43 -
+44 STO 08         ; a8 <- a8 - a4*a5
+45 RCL 00
+46 RCL 06
+47 *
+48 STO 00         ; a0 <- a0*a6
+49 RCL 07
+50 RCL 06
+51 /
+52 STO 07         ; a7 <- a7/a6
+53 RCL 08
+54 RCL 06
+55 /
+56 STO 08         ; a8 <- a8/a6
+57 RCL 10
+58 RCL 09
+59 RCL 02
+60 *
+61 -
+62 STO 10         ; a10 <- a10 - a2*a9
+63 RCL 11
+64 RCL 09
+65 RCL 03
+66 *
+67 -
+68 STO 11         ; a11 <- a11 - a3*a9
+69 RCL 12
+70 RCL 09
+71 RCL 04
+72 *
+73 -
+74 STO 12         ; a12 <- a12 - a4*a9
+75 RCL 14
+76 RCL 13
+77 RCL 02
+78 *
+79 -
+80 STO 14         ; a14 <- a14 - a2*a13
+81 RCL 15
+82 RCL 13
+83 RCL 03
+84 *
+85 -
+86 STO 15         ; a15 <- a15 - a3*a13
+87 RCL 16
+88 RCL 13
+89 RCL 04
+90 *
+91 -
+92 STO 16         ; a16 <- a16 - a4*a13
+93 RCL 11
+94 RCL 10
+95 RCL 07
+96 *
+97 -
+98 STO 11         ; a11 <- a11 - a7*a10
+99 RCL 12
+100 RCL 10
+101 RCL 08
+102 *
+103 -
+104 STO 12        ; a12 <- a12 - a8*a10
+105 RCL 15
+106 RCL 14
+107 RCL 07
+108 *
+109 -
+110 STO 15        ; a15 <- a15 - a7*a14
+111 RCL 16
+112 RCL 14
+113 RCL 08
+114 *
+115 -
+116 STO 16        ; a16 <- a16 - a8*a14
+117 RCL 00
+118 RCL 11
+119 *
+120 STO 00        ; a0 <- a0*a11
+121 RCL 12
+122 RCL 11
+123 /
+124 STO 12        ; a12 <- a12/a11
+125 RCL 16
+126 RCL 15
+127 RCL 12
+128 *
+129 -
+130 STO 16        ; a16 <- a16 - a12*a15
+131 RCL 00
+132 RCL 16
+133 *
+134 STO 00        ; a0 <- a0*a16 = déterminant
+135 RCL 00
+136 PRX           ; imprime le déterminant
+137 END           ; fin (sert de RTN)

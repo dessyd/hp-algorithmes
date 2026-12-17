@@ -1,0 +1,110 @@
+%% ===========================================================================
+%% DATE DE PÂQUES — algorithme de 544 + corrections grégoriennes (chapitre 37)
+%% Source : algorithmes/37-date-paques.tex (organigramme « paques »).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   j R/S   (année j ; j<1583 -> calendrier julien, flag 0 armé)
+%%   -> affiche P : Pâques tombe le P mars (P ≤ 31) ou le P-31 avril.
+%%
+%% Registres : R00=j R01=a R02=s,h R03=k,d   ; flag 0 = julien
+%%
+%% Principe : a=j mod 19, s=INT(j/100), k=-INT((8s-37)/25),
+%%   h=INT((3s-5)/4)+INT(s/40) (k=h=0 si julien), d=(19a+15+h+k) mod 30,
+%%   f=INT((d+INT(a/11))/29) (0 si julien), d-=f,
+%%   w=(INT(5j/4)+d-h) mod 7, P=28+d-w.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S)
+02 STO 00         ; R00 = j (année)      (pile : X=j)
+03 CF 00          ; annule l'indicateur 0
+04 RCL 00
+05 1583
+06 X>Y?           ; 1583>j -> j<1583 -> flag 0 armé (calendrier julien)
+07 SF 00
+08 RCL 00
+09 ENTER
+10 19
+11 MOD
+12 STO 01         ; R01 = a = j mod 19
+13 RCL 00
+14 100
+15 /
+16 INT
+17 STO 02         ; R02 = s = INT(j/100)
+18 RCL 02
+19 8
+20 *
+21 37
+22 -
+23 25
+24 /
+25 INT
+26 CHS            ; X = k = -INT((8s-37)/25)
+27 FS? 00
+28 CLX            ; julien -> k = 0
+29 STO 03         ; R03 = k
+30 RCL 02
+31 3
+32 *
+33 5
+34 -
+35 4
+36 /
+37 INT
+38 RCL 02
+39 40
+40 /
+41 INT
+42 +              ; X = h = INT((3s-5)/4) + INT(s/40)
+43 FS? 00
+44 CLX            ; julien -> h = 0
+45 STO 02         ; R02 = h
+46 RCL 01
+47 19
+48 *
+49 15
+50 +
+51 RCL 02
+52 +
+53 RCL 03
+54 +
+55 ENTER
+56 30
+57 MOD
+58 STO 03         ; R03 = d = (19a+15+h+k) mod 30
+59 RCL 03
+60 RCL 01
+61 11
+62 /
+63 INT
+64 +
+65 29
+66 /
+67 INT            ; X = f = INT((d+INT(a/11))/29)
+68 FS? 00
+69 CLX            ; julien -> f = 0
+70 RCL 03         ; X=d Y=f
+71 X<>Y
+72 -              ; X=d-f
+73 STO 03         ; d -= f
+74 RCL 00
+75 5
+76 *
+77 4
+78 /
+79 INT            ; X = INT(5j/4)
+80 RCL 03
+81 +              ; X += d (qui vaut d-f)
+82 RCL 02
+83 -              ; X -= h
+84 ENTER
+85 7
+86 MOD            ; X = w = (INT(5j/4)+d-h) mod 7
+87 28
+88 RCL 03
+89 +
+90 X<>Y
+91 -              ; X = P = 28 + d - w
+92 PRX            ; affiche P (jour de mars, ou P-31 = avril si P>31)
+93 END

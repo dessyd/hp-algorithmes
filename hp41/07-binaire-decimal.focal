@@ -1,0 +1,55 @@
+%% ===========================================================================
+%% Chapitre 07 — Système binaire et décimal (conversion de base)
+%% Algorithme : divisions successives par B, reste r = N mod B,
+%%   N <- INT(N/B), n += r*A^i  (i = 0,1,2,...), arrêt quand N = 0.
+%%   (le test « si r = 0 » de l'organigramme est sans effet : on ajoute
+%%    r*A^i = 0, donc on additionne toujours — le code est plus court)
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   N ENTER^ B ENTER^ A R/S     (pile au lancement : X=A, Y=B, Z=N)
+%%     de 10 vers 2 : A=10, B=2   ex. 149 ENTER^ 2 ENTER^ 10 R/S
+%%     de 2 vers 10 : A=2,  B=10  ex. 10010101 ENTER^ 10 ENTER^ 2 R/S
+%%   Résultat n (nombre converti) dans X, imprimé par PRX.
+%%   Exemples : 149 -> 10010101   et   10010101 -> 149.
+%%
+%% Registres : R00=A, R01=B, R02=compteur i (format ISG i.99901 :
+%%   partie entière = i, limite 999, pas 01), R03=n (résultat partiel).
+%% Pile : X = N (quotient courant) pendant toute la boucle.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 STO 00         ; R00 <- A                 ; pile (A, B, N)
+03 RDN            ;                          ; (B, N)
+04 STO 01         ; R01 <- B                 ; (B, N)
+05 RDN            ;                          ; (N)
+06 0              ; X <- 0                   ; (0, N)
+07 STO 03         ; R03 <- n = 0
+08 0.99901        ; compteur ISG : i=0, limite 999, pas 01
+09 STO 02         ; R02 <- 0.99901           ; (0.99901, 0, N)
+10 RDN            ;                          ; (0, N)
+11 RDN            ; X = N                    ; (N)
+12 LBL 00         ; boucle "div" : X = N
+13 ENTER          ;                          ; (N, N)
+14 RCL 01         ; X=B                      ; (B, N, N)
+15 MOD            ; X = r = N mod B          ; (r, N, N)   LASTX <- B
+16 RCL 00         ; X=A                      ; (A, r, N, N)
+17 RCL 02         ; X = i.99901              ; (i.99901, A, r, N)
+18 INT            ; X = i                    ; (i, A, r, N)
+19 Y^X            ; X = A^i                  ; (A^i, r, N, N)
+20 *              ; X = r*A^i                ; (rA^i, N, N)
+21 RCL 03         ; X = n                    ; (n, rA^i, N, N)
+22 +              ; X = n + r*A^i = n'       ; (n', N, N)
+23 STO 03         ; R03 <- n'
+24 X<>Y           ;                          ; (N, n', N)
+25 RCL 01         ; X=B                      ; (B, N, n', N)
+26 /              ; X = Y/X = N/B            ; (N/B, n', N)
+27 INT            ; X = q = INT(N/B)         ; (q, n', N)
+28 X<>Y           ;                          ; (n', q, N)
+29 RDN            ; X = q = N'               ; (q, N, N)
+30 ISG 02         ; i += 1 (saute si i > 999 : jamais ici)
+31 X#0?           ; si q # 0 (vrai) -> boucle, sinon on sort
+32 GTO 00         ; q <> 0 -> reboucle
+33 RCL 03         ; X = n
+34 PRX            ; imprime n (nombre converti)
+35 END            ; fin

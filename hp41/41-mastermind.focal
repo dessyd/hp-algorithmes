@@ -1,0 +1,118 @@
+%% ===========================================================================
+%% MASTERMIND (ÉTENDU) — réponse r,g de la machine (chapitre 41)
+%% Source : algorithmes/41-mastermind.tex (organigramme « mast »).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   Placer d'abord (STO manuels) : n -> R01, m -> R02, X (code à trouver)
+%%   -> R03, avec n ≤ 9 et m ≤ 9 ; puis T R/S  (proposition T de n chiffres)
+%%   -> affiche P = r.g : r = chiffres exacts bien placés,
+%%      g = chiffres exacts mal placés (ex. P=1.2 -> r=1, g=2).
+%%
+%% Registres : R01=n R02=m R03=X R04=T R05=copie de X R06=S R07=Y R08=P
+%%             R09=t,s R10=x,y
+%%
+%% Principe : pour chaque chiffre (depuis la droite) t=T mod 10, x=X mod 10 ;
+%%   si x=t : P += 1 (chiffre exact) ; sinon S += 10^t, Y += 10^x.
+%%   Ensuite, chiffre par chiffre : k=min(s,y), P += k/10.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S) — R01=n R02=m R03=X préchargés
+02 STO 04         ; T -> R04          (pile : X=T)
+03 RCL 03
+04 STO 05         ; R05 = copie de X
+05 0
+06 STO 06         ; S = 0
+07 0
+08 STO 07         ; Y = 0
+09 0
+10 STO 08         ; P = 0   (reçoit r en unités et g en dixièmes)
+11 LBL 00         ; mast:chiffres
+12 RCL 04
+13 ENTER
+14 10
+15 MOD
+16 STO 09         ; t = T mod 10
+17 RCL 04
+18 10
+19 /
+20 INT
+21 STO 04         ; T = INT(T/10)
+22 RCL 05
+23 ENTER
+24 10
+25 MOD
+26 STO 10         ; x = X mod 10
+27 RCL 05
+28 10
+29 /
+30 INT
+31 STO 05         ; X = INT(X/10)
+32 RCL 09
+33 RCL 10
+34 X=Y?
+35 GTO 03         ; x=t -> P += 1 (LBL 03) puis test
+36 10
+37 RCL 09
+38 Y^X
+39 RCL 06
+40 +
+41 STO 06         ; S += 10^t
+42 10
+43 RCL 10
+44 Y^X
+45 RCL 07
+46 +
+47 STO 07         ; Y += 10^x
+48 LBL 01         ; mast:test
+49 RCL 05
+50 X#0?
+51 GTO 00         ; X≠0 -> chiffre suivant
+52 GTO 04         ; X=0 -> mast:restes
+53 LBL 03         ; chiffre exact : P += 1
+54 1
+55 RCL 08
+56 +
+57 STO 08
+58 GTO 01         ; -> mast:test
+59 LBL 04         ; mast:restes
+60 RCL 06
+61 ENTER
+62 10
+63 MOD
+64 STO 09         ; s = S mod 10
+65 RCL 06
+66 10
+67 /
+68 INT
+69 STO 06         ; S = INT(S/10)
+70 RCL 07
+71 ENTER
+72 10
+73 MOD
+74 STO 10         ; y = Y mod 10
+75 RCL 07
+76 10
+77 /
+78 INT
+79 STO 07         ; Y = INT(Y/10)
+80 RCL 09
+81 RCL 10
+82 X<Y?           ; y<s -> s>y
+83 GTO 05
+84 RCL 09         ; k=s
+85 GTO 06
+86 LBL 05
+87 RCL 10         ; k=y
+88 LBL 06         ; k = min(s,y) dans X
+89 10
+90 /
+91 RCL 08
+92 +
+93 STO 08         ; P += k/10
+94 RCL 07
+95 X#0?
+96 GTO 04         ; Y≠0 -> reste suivant
+97 RCL 08
+98 PRX            ; affiche P = r.g
+99 END

@@ -1,0 +1,84 @@
+%% ===========================================================================
+%% CHAPITRE 20 — Calcul d'une intégrale définie (méthode de Simpson)
+%%   I = ∫a..b f(x) dx ≈ Σ (e/3)·(f(a) + 4f(a+e) + f(c)),  e = (b-a)/(2n)
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   a ENTER^ b ENTER^ n R/S   (pile : X=n, Y=b, Z=a)  ou  XEQ "A"
+%%   Résultat : I dans X, imprimé par PRX.
+%%
+%% Sous-routine f : LBL 03 en tête du programme, X = x → X = f(x).
+%%   *** Exemple fourni : f(x) = SIN x — remplacer le corps de LBL 03 ***
+%%   *** par votre fonction (ex. X^2 pour f(x)=x²).               ***
+%%   Test : 0 ENTER^ 1 ENTER^ 10 R/S avec f=sin → I ≈ 0,4596976941
+%%           (valeur exacte 1 - cos 1 ; Simpson, n=10).
+%%
+%% Registres : R00=n, R01=a, R02=b, R03=e, R04=c, R05=I, R06=t, R07=scratch
+%% ===========================================================================
+
+01 LBL 03         ; sous-routine f : X = x → X = f(x)
+02 SIN            ; *** f(x) = sin x : remplacer ici par votre f ***
+03 RTN
+04 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+05 STO 00         ; pas 1 : n → R00   (X=n, Y=b, Z=a)
+06 RDN            ; X = b, Y = a
+07 STO 02         ;         b → R02
+08 RDN            ; X = a
+09 STO 01         ;         a → R01
+10 RCL 02         ; pas 2 : e = (b-a)/(2n)
+11 RCL 01
+12 -
+13 RCL 00
+14 2
+15 ×
+16 ÷
+17 STO 03         ;         e → R03
+18 RCL 01         ; pas 3 : c = a + 2e
+19 RCL 03
+20 2
+21 ×
+22 +
+23 STO 04         ;         c → R04
+24 0              ; pas 4 : I = 0, t = 0
+25 STO 05         ;         I → R05
+26 0
+27 STO 06         ;         t → R06
+28 LBL 00         ; pas 5 (int:boucle)
+29 RCL 01         ; X = a
+30 XEQ 03         ; X = f(a)
+31 STO 07         ;         R07 = f(a)
+32 RCL 01         ; pas 6 : R07 += 4·f(a+e)
+33 RCL 03
+34 +
+35 XEQ 03
+36 4
+37 ×
+38 ST+ 07
+39 RCL 04         ; pas 7 : R07 += f(c)
+40 XEQ 03
+41 ST+ 07
+42 RCL 07         ; pas 8 : I += (e/3)·R07
+43 RCL 03
+44 3
+45 ÷
+46 ×
+47 ST+ 05
+48 1              ; pas 9 : t += 1
+49 ST+ 06
+50 RCL 06         ; pas 10 : si t = n → fin
+51 RCL 00
+52 X=Y?           ; X = n, Y = t ; si n = t on ne saute pas :
+53 GTO 01         ;   → fin
+54 RCL 04         ; pas 11 : a := c
+55 STO 01
+56 RCL 03         ;         c := c + 2e
+57 2
+58 ×
+59 RCL 04
+60 +
+61 STO 04
+62 GTO 00         ; → int:boucle
+63 LBL 01         ; pas 12 (int:fin)
+64 RCL 05         ; montre I
+65 PRX
+66 END            ; fin (sert de RTN)

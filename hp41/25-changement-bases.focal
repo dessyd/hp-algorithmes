@@ -1,0 +1,105 @@
+%% ===========================================================================
+%% Changement de bases — Chapitre 25 du recueil « Guide pratique de
+%% programmation » (p. 28-29).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Principe : pour une base g, G = 10^(1+INT(LOG(g-1))) est la taille
+%% des paquets de chiffres décimaux représentant un chiffre de la base g.
+%%   Phase 1 : N (écrit en base g1, par paquets de G1 chiffres) -> n décimal
+%%             (n = 0, m = 1 ; tant que N <> 0 : q,r = divmod(N,G1) ;
+%%              N <- q ; n <- n + r*m ; m <- m*g1).
+%%   Phase 2 : n décimal -> N' (base g2, par paquets de G2 chiffres)
+%%             (N' = 0, m = 1 ; tant que n <> 0 : q,r = divmod(n,g2) ;
+%%              n <- q ; N' <- N' + r*m ; m <- m*G2).
+%%
+%% Utilisation :
+%%   N ENTER^ g1 ENTER^ g2 R/S     (pile : X=g2, Y=g1, Z=N)
+%%   Résultat : N' (écrit en base g2, groupes de G2 chiffres) dans X, imprimé
+%%   par PRX.  Ex. : 12041144 ENTER^ 7 ENTER^ 16 R/S.
+%%
+%% Registres : R00=G2, R01=g1, R02=G1, R03=m (facteur de boucle), R04=g2.
+%% Boucles : labels numériques 00 (phase 1), 01/02/03 (phase 2 et fin).
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A"), X=g2, Y=g1, Z=N
+02 STO 04         ; R04 = g2
+03 1              ; calcul de G2 = 10^(1+INT(LOG(g2-1)))
+04 -
+05 LOG
+06 INT
+07 1
+08 +
+09 10^X          ; X = G2
+10 STO 00         ; R00 = G2
+11 X<>Y           ; X = g1
+12 STO 01         ; R01 = g1
+13 1              ; calcul de G1 = 10^(1+INT(LOG(g1-1)))
+14 -
+15 LOG
+16 INT
+17 1
+18 +
+19 10^X          ; X = G1
+20 STO 02         ; R02 = G1
+21 RDN            ; X = G2, Y = N, Z = T0, T = G1
+22 X<>Y           ; X = N, Y = G2, Z = T0, T = G1
+23 0              ; X = 0, Y = N, Z = G2
+24 X<>Y           ; X = N, Y = 0 = n, Z = G2
+25 1
+26 STO 03         ; R03 = m = 1
+27 RDN            ; X = N, Y = n = 0, Z = G2, T = 1
+28 LBL 00         ; --- phase 1 : boucle, état X=N, Y=n, R03=m, R02=G1 ---
+29 X=0?           ; N = 0 ?
+30 GTO 01         ;   oui -> phase 2
+31 ENTER          ; X = N, Y = N, Z = n
+32 RCL 02         ; X = G1, Y = N, Z = N, T = n
+33 MOD            ; X = r = N mod G1, Y = N, Z = n   (LASTX <- G1)
+34 X<>Y           ; X = N, Y = r, Z = n
+35 LASTX          ; X = G1, Y = N, Z = r, T = n
+36 /              ; X = N/G1, Y = r, Z = n
+37 INT            ; X = q = INT(N/G1), Y = r, Z = n, T = n
+38 RDN            ; X = r, Y = n, Z = n, T = q
+39 X<>Y           ; X = n, Y = r, Z = n, T = q
+40 RDN            ; X = r, Y = n, Z = q, T = n
+41 RCL 03         ; X = m, Y = r, Z = n, T = q
+42 *              ; X = r*m, Y = n, Z = q
+43 +              ; X = n + r*m = n', Y = q, Z = q
+44 RCL 03         ; X = m, Y = n', Z = q
+45 RCL 01         ; X = g1, Y = m, Z = n'
+46 *              ; X = g1*m, Y = n'
+47 STO 03         ; R03 = m*g1, X = m', Y = n', Z = q
+48 RDN            ; X = n', Y = q, Z = q, T = m'
+49 X<>Y           ; X = q = N suivant, Y = n'
+50 GTO 00         ; boucle phase 1
+51 LBL 01         ; --- phase 2 : entrée X = 0, Y = n ---
+52 X<>Y           ; X = n, Y = 0 = N'
+53 1
+54 STO 03         ; R03 = m = 1
+55 RDN            ; X = n, Y = N' = 0, Z = ., T = 1
+56 LBL 02         ; --- phase 2 : boucle, état X=n, Y=N', R03=m ---
+57 X=0?           ; n = 0 ?
+58 GTO 03         ;   oui -> fin
+59 ENTER          ; X = n, Y = n, Z = N'
+60 RCL 04         ; X = g2, Y = n, Z = n, T = N'
+61 MOD            ; X = r = n mod g2, Y = n, Z = N'   (LASTX <- g2)
+62 X<>Y           ; X = n, Y = r, Z = N'
+63 LASTX          ; X = g2, Y = n, Z = r, T = N'
+64 /              ; X = n/g2, Y = r, Z = N'
+65 INT            ; X = q = INT(n/g2), Y = r, Z = N', T = N'
+66 RDN            ; X = r, Y = N', Z = N', T = q
+67 X<>Y           ; X = N', Y = r, Z = N', T = q
+68 RDN            ; X = r, Y = N', Z = q, T = N'
+69 RCL 03         ; X = m, Y = r, Z = N', T = q
+70 *              ; X = r*m, Y = N', Z = q
+71 +              ; X = N' + r*m = N'', Y = q, Z = q
+72 RCL 03         ; X = m, Y = N'', Z = q
+73 RCL 00         ; X = G2, Y = m, Z = N''
+74 *              ; X = G2*m, Y = N''
+75 STO 03         ; R03 = m*G2, X = m', Y = N''
+76 RDN            ; X = N'', Y = q, Z = q, T = m'
+77 X<>Y           ; X = q = n suivant, Y = N''
+78 GTO 02         ; boucle phase 2
+79 LBL 03         ; --- fin : X = 0, Y = N' ---
+80 X<>Y           ; X = N'
+81 PRX            ; imprime N'
+82 END            ; fin (sert de RTN)

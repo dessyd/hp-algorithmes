@@ -1,0 +1,220 @@
+%% ===========================================================================
+%% LEVER DU SOLEIL — culmination, lever et coucher (chapitre 35)
+%% Source : algorithmes/35-lever-soleil.tex (organigrammes « sole » et E).
+%% Cible : HP-41C/CV/CX (FOCAL). Mode DEG ; 57.29577951 = 180/π (rad -> deg).
+%%
+%% Utilisation :
+%%   Placer d'abord (STO manuels, 1ers pas de l'organigramme) :
+%%     λ (longitude) ->R01, φ (latitude) ->R02, z (zone horaire) ->R03,
+%%     j (jour) ->R04, m (mois) ->R05, a (année) ->R06   (degrés décimaux)
+%%   puis R/S (LBL "A")  ->  affiche en HMS : culmination, lever, coucher.
+%%   (|cos h|>1 : « SOLEIL JAMAIS LEVE », nuit ou jour polaire.)
+%%
+%% Registres : R00=ΔD R01=λ R02=φ R03=z R04=D R05=x(M,K) R06=h(θ,sinδ) R07=ε,cosδ
+%%             R08=u,cosh R09=term2 R16=D temporaire (sous-programme E)
+%%
+%% Principe : D0=INT(365.25a)+INT(30.6(m+1))+j, D=D0-723258-λ/360 ;
+%%   sous-programme E : M=357.7158+0.9856D, θ=280.3120+0.985647D,
+%%   K=sinM/29.91+sin2M/2865 (rad), θ+=K*180/π, ε=23.44,
+%%   u=sin2θ tan²(ε/2) - ½ sin4θ tan⁴(ε/2),
+%%   x=180-(u-K)*180/π (deg), sinδ=sinθ sinε,
+%%   cos h=(-sin50' - sinφ sinδ)/(cosφ cosδ), h=ACOS(cos h) ;
+%%   culmination z+(x-λ)/15, lever z+(x-λ-h)/15, coucher z+(x-λ+h)/15 (HMS),
+%%   avec ΔD=h/360 et E appliqué à D, D-ΔD, D+ΔD.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S) — R01..R06 préchargés
+02 DEG            ; degrés
+03 RCL 05
+04 3
+05 X>Y?           ; 3>m -> m<3 -> ajustements
+06 GTO 02
+07 GTO 03
+08 LBL 02
+09 RCL 06
+10 1
+11 -
+12 STO 06         ; a -> a-1
+13 RCL 05
+14 12
+15 +
+16 STO 05         ; m -> m+12
+17 LBL 03
+18 RCL 06
+19 365.25
+20 *
+21 INT
+22 RCL 05
+23 1
+24 +
+25 30.6
+26 *
+27 INT
+28 +
+29 RCL 04
+30 +              ; X = D0 = INT(365.25a)+INT(30.6(m+1))+j
+31 723258
+32 -
+33 RCL 01
+34 360
+35 /
+36 -
+37 STO 04         ; R04 = D = D0 - 723258 - λ/360
+38 RCL 04
+39 XEQ 01         ; E(D) -> x en R05, h en R06
+40 RCL 06
+41 360
+42 /
+43 STO 00         ; R00 = ΔD = h/360
+44 RCL 03
+45 RCL 05
+46 RCL 01
+47 -              ; X=x-λ
+48 15
+49 /
+50 +              ; X=z+(x-λ)/15
+51 HMS
+52 PSE            ; affiche la culmination (HMS)
+53 RCL 04
+54 RCL 00
+55 -
+56 XEQ 01         ; E(D-ΔD)
+57 RCL 03
+58 RCL 05
+59 RCL 01
+60 -
+61 RCL 06
+62 -              ; X=x-λ-h
+63 15
+64 /
+65 +
+66 HMS
+67 PSE            ; affiche le lever (HMS)
+68 RCL 04
+69 RCL 00
+70 +
+71 XEQ 01         ; E(D+ΔD)
+72 RCL 03
+73 RCL 05
+74 RCL 01
+75 -
+76 RCL 06
+77 +              ; X=x-λ+h
+78 15
+79 /
+80 +
+81 HMS
+82 PSE            ; affiche le coucher (HMS)
+83 END
+84 LBL 01         ; sous-programme E : D en X -> x (R05, deg), h (R06, deg)
+85 STO 16         ; R16 = D
+86 357.7158
+87 0.9856
+88 RCL 16
+89 *
+90 +
+91 STO 05         ; R05 = M = 357.7158 + 0.9856 D
+92 280.3120
+93 0.985647
+94 RCL 16
+95 *
+96 +
+97 STO 06         ; R06 = θ = 280.3120 + 0.985647 D
+98 RCL 05
+99 SIN
+100 29.91
+101 /
+102 RCL 05
+103 2
+104 *
+105 SIN
+106 2865
+107 /
+108 +
+109 STO 05        ; R05 = K = sinM/29.91 + sin2M/2865  (radians)
+110 RCL 05
+111 57.29577951
+112 *
+113 RCL 06
+114 +
+115 STO 06        ; R06 = θ = θ + K_r   (K_r = K converti en degrés)
+116 23.44
+117 STO 07        ; R07 = ε = 23.44°
+118 RCL 06
+119 2
+120 *
+121 SIN
+122 RCL 07
+123 2
+124 /
+125 TAN
+126 X^2
+127 *
+128 STO 08        ; R08 = sin(2θ)*tan²(ε/2)
+129 RCL 06
+130 4
+131 *
+132 SIN
+133 2
+134 /
+135 RCL 07
+136 2
+137 /
+138 TAN
+139 X^2
+140 X^2
+141 *
+142 RCL 08
+143 -
+144 STO 08        ; R08 = u = sin2θ tan²(ε/2) - ½ sin4θ tan⁴(ε/2)  (rad)
+145 RCL 08
+146 RCL 05
+147 -             ; X = g = u - K   (radians)
+148 57.29577951
+149 *             ; X = g en degrés
+150 180
+151 X<>Y
+152 -             ; X = 180 - g*180/π = x_r en degrés
+153 STO 05        ; R05 = x
+154 RCL 06
+155 SIN
+156 RCL 07
+157 SIN
+158 *
+159 STO 06        ; R06 = sinδ = sinθ sinε
+160 RCL 06
+161 ASIN
+162 COS
+163 STO 07        ; R07 = cosδ
+164 50
+165 60
+166 /
+167 SIN
+168 CHS           ; X = -sin 50'
+169 RCL 02
+170 SIN
+171 RCL 06
+172 *
+173 -             ; X = -sin50' - sinφ sinδ  (numérateur)
+174 RCL 02
+175 COS
+176 RCL 07
+177 *
+178 /             ; X = cos h = num/(cosφ cosδ)
+179 STO 08        ; R08 = cos h
+180 RCL 08
+181 ABS
+182 1
+183 X<Y?
+184 GTO 02        ; |cos h|>1 -> soleil jamais levé/couché
+185 RCL 08
+186 ACOS
+187 STO 06        ; R06 = h = ACOS(cos h)
+188 RTN           ; retour au programme principal
+189 LBL 02
+190 "SOLEIL JAMAIS LEVE"
+191 AVIEW
+192 PSE
+193 0
+194 STO 06        ; h = 0 (pas de lever/coucher)
+195 RTN

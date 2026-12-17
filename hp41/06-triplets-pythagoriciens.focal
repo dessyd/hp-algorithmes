@@ -1,0 +1,79 @@
+%% ===========================================================================
+%% TRIPLETS PYTHAGORICIENS — Chapitre 06 du recueil.
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   R/S (lance LBL "A")   ou XEQ "A"
+%%   -> boucle infinie : pour chaque couple (a,b) avec a > b, a+b impair et
+%%      PGCD(a,b) = 1, affiche p = a^2+b^2 (PSE), q = 2ab (PSE),
+%%      r = a^2-b^2 (PSE). Premier triplet : a=2, b=1 -> p=5, q=4, r=3.
+%%      R/S interrompt la liste.
+%%
+%% Principe : p = a^2+b^2, q = 2ab, r = a^2-b^2 où a et b sont premiers
+%% entre eux, a > b et a+b impair (k = (a+b)/2 non entier). Pour chaque
+%% a, b prend les valeurs 1, 2, ..., a-1. Le PGCD(a,b) est calculé sur
+%% la pile avec MOD (cf. chapitre 01).
+%%
+%% Registres : R01=a, R02=b.
+%% Boucles : labels 00 (a suivant), 01 (b suivant), 02 (PGCD).
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 1 STO 01       ; R01 = a = 1                      (étape 1)
+03 LBL 00         ; --- étape 2 : a += 1 ---
+04 RCL 01
+05 1
+06 +
+07 STO 01         ; R01 = a
+08 0 STO 02       ; R02 = b = 0                      (étape 3)
+09 LBL 01         ; --- étape 4 : b += 1 ---
+10 RCL 02
+11 1
+12 +
+13 STO 02         ; R02 = b
+14 RCL 01
+15 RCL 02         ; X = b, Y = a
+16 X=Y?           ; a = b ?
+17 GTO 00         ;   oui (a = b) -> a suivant        (étape 5)
+18 RCL 01
+19 RCL 02
+20 +
+21 2
+22 /              ; X = (a+b)/2
+23 ENTER
+24 FRAC           ; X = partie fractionnaire de k
+25 X=0?           ; k entier, c.-à-d. a+b pair ?
+26 GTO 01         ;   oui (a+b pair) -> b suivant    (étape 7)
+27 RCL 01
+28 RCL 02         ; X = b, Y = a
+29 LBL 02         ; --- PGCD(a,b) sur la pile (cf. ch. 01) ---
+30 MOD            ; X = a mod b
+31 ENTER
+32 LASTX
+33 X<>Y
+34 X#0?           ; reste <> 0 ?
+35 GTO 02         ;   oui -> boucle PGCD
+36 X<>Y           ; X = D = PGCD(a,b)                (étape 8)
+37 1              ; X = 1, Y = D
+38 X#Y?           ; D <> 1 ?
+39 GTO 01         ;   oui (D <> 1) -> b suivant      (étape 9)
+40 RCL 01
+41 X^2
+42 RCL 02
+43 X^2
+44 +
+45 PSE            ; p = a^2+b^2                       (étape 10)
+46 RCL 01
+47 RCL 02
+48 *
+49 2
+50 *
+51 PSE            ; q = 2ab                          (étape 11)
+52 RCL 01
+53 X^2
+54 RCL 02
+55 X^2
+56 -
+57 PSE            ; r = a^2-b^2                      (étape 12)
+58 GTO 01         ; b suivant                        (étape 13)
+59 END            ; fin (boucle infinie ; END = sécurité)

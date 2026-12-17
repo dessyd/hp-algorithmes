@@ -1,0 +1,253 @@
+%% ===========================================================================
+%% LE MEILLEUR CERCLE — ajustement circulaire par les moindres carrés
+%% (chapitre 31). Source : algorithmes/31-meilleur-cercle.tex (organigramme
+%% « cerc »). Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   R/S (LBL "A") puis, à chaque « X,Y ? » PROMPT : x ENTER^ y R/S
+%%   (x < 0 = fin des points)  ->  affiche a, b, c (PSE) du cercle
+%%   x^2 + y^2 + a x + b y + c = 0  minimisant S = sum(...)^2.
+%%
+%% Registres (convention du livre : STO A=R13, STO B=R14) :
+%%   matrice augmentée 3x4 rangée ligne par ligne en R01..R12 :
+%%     R01=S20 R02=S11 R03=S10 R04=-(S30+S12)
+%%     R05=S11 R06=S02 R07=S01 R08=-(S21+S03)
+%%     R09=S10 R10=S01 R11=S00 R12=-(S20+S02)     avec S_pq = sum x^p y^q
+%%   R13=x_i R14=y_i R15=det R16,R17=termes temporaires.
+%%
+%% Le pas « Résolvez le système » (confié au chap. 14 dans le recueil) est
+%% réalisé ici par la règle de Cramer sur la matrice augmentée R01..R12.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S)
+02 CLREG          ; vide toutes les mémoires
+03 LBL 00         ; cerc:donnees — boucle de saisie des couples (x,y)
+04 "X,Y ?"
+05 PROMPT         ; X=y Y=x
+06 X<>Y           ; X=x
+07 X<0?
+08 GTO 01         ; x<0 -> résolution du système
+09 STO 13         ; R13=x  (livre : STO A)
+10 RDN            ; X=y
+11 STO 14         ; R14=y  (livre : STO B)
+12 1
+13 RCL 11
+14 +
+15 STO 11         ; S00 (R11) += 1
+16 RCL 14
+17 RCL 07
+18 +
+19 STO 07         ; S01 (R07) += y
+20 RCL 14
+21 RCL 10
+22 +
+23 STO 10         ; S01 (R10) += y
+24 RCL 13
+25 RCL 03
+26 +
+27 STO 03         ; S10 (R03) += x
+28 RCL 13
+29 RCL 09
+30 +
+31 STO 09         ; S10 (R09) += x
+32 RCL 13
+33 RCL 14
+34 *
+35 RCL 02
+36 +
+37 STO 02         ; S11 (R02) += x*y
+38 RCL 13
+39 RCL 14
+40 *
+41 RCL 05
+42 +
+43 STO 05         ; S11 (R05) += x*y
+44 RCL 14
+45 X^2
+46 RCL 06
+47 +
+48 STO 06         ; S02 (R06) += y^2
+49 RCL 12
+50 RCL 14
+51 X^2
+52 -
+53 STO 12         ; R12 -= y^2
+54 RCL 13
+55 X^2
+56 RCL 01
+57 +
+58 STO 01         ; S20 (R01) += x^2
+59 RCL 12
+60 RCL 13
+61 X^2
+62 -
+63 STO 12         ; R12 -= x^2
+64 RCL 08         ; R8 -= x^2*y + y^3
+65 RCL 13
+66 X^2
+67 RCL 14
+68 *
+69 RCL 14
+70 X^2
+71 RCL 14
+72 *
+73 +
+74 -
+75 STO 08
+76 RCL 04         ; R4 -= x^3 + x*y^2
+77 RCL 13
+78 X^2
+79 RCL 13
+80 *
+81 RCL 13
+82 RCL 14
+83 X^2
+84 *
+85 +
+86 -
+87 STO 04
+88 GTO 00         ; couple (x,y) suivant
+89 LBL 01         ; résolution du système 3x3 (R01..R12) par Cramer
+90 RCL 01
+91 RCL 06
+92 RCL 11
+93 *
+94 RCL 07
+95 RCL 10
+96 *
+97 -
+98 *
+99 STO 16         ; t1 = m11*(m22*m33 - m23*m32)
+100 RCL 02
+101 RCL 05
+102 RCL 11
+103 *
+104 RCL 07
+105 RCL 09
+106 *
+107 -
+108 *
+109 STO 17         ; t2 = m12*(m21*m33 - m23*m31)
+110 RCL 03
+111 RCL 05
+112 RCL 10
+113 *
+114 RCL 06
+115 RCL 09
+116 *
+117 -
+118 *
+119 RCL 16
+120 RCL 17
+121 -
+122 +             ; X = t1 - t2 + t3 = det
+123 STO 15         ; R15 = det
+124 RCL 04         ; det_a : colonne 1 remplacee par le second membre
+125 RCL 06
+126 RCL 11
+127 *
+128 RCL 07
+129 RCL 10
+130 *
+131 -
+132 *
+133 STO 16         ; t1 = R4*(R6*R11 - R7*R10)
+134 RCL 02
+135 RCL 08
+136 RCL 11
+137 *
+138 RCL 07
+139 RCL 12
+140 *
+141 -
+142 *
+143 STO 17         ; t2 = R2*(R8*R11 - R7*R12)
+144 RCL 03
+145 RCL 08
+146 RCL 10
+147 *
+148 RCL 06
+149 RCL 12
+150 *
+151 -
+152 *
+153 RCL 16
+154 RCL 17
+155 -
+156 +             ; X = det_a
+157 RCL 15
+158 /
+159 PSE           ; affiche a = det_a/det
+160 RCL 01         ; det_b : colonne 2 remplacee par le second membre
+161 RCL 08
+162 RCL 11
+163 *
+164 RCL 07
+165 RCL 12
+166 *
+167 -
+168 *
+169 STO 16         ; t1 = R1*(R8*R11 - R7*R12)
+170 RCL 04
+171 RCL 05
+172 RCL 11
+173 *
+174 RCL 07
+175 RCL 09
+176 *
+177 -
+178 *
+179 STO 17         ; t2 = R4*(R5*R11 - R7*R9)
+180 RCL 03
+181 RCL 05
+182 RCL 12
+183 *
+184 RCL 08
+185 RCL 09
+186 *
+187 -
+188 *
+189 RCL 16
+190 RCL 17
+191 -
+192 +             ; X = det_b
+193 RCL 15
+194 /
+195 PSE           ; affiche b = det_b/det
+196 RCL 01         ; det_c : colonne 3 remplacee par le second membre
+197 RCL 06
+198 RCL 12
+199 *
+200 RCL 08
+201 RCL 10
+202 *
+203 -
+204 *
+205 STO 16         ; t1 = R1*(R6*R12 - R8*R10)
+206 RCL 02
+207 RCL 05
+208 RCL 12
+209 *
+210 RCL 08
+211 RCL 09
+212 *
+213 -
+214 *
+215 STO 17         ; t2 = R2*(R5*R12 - R8*R9)
+216 RCL 04
+217 RCL 05
+218 RCL 10
+219 *
+220 RCL 06
+221 RCL 09
+222 *
+223 -
+224 *
+225 RCL 16
+226 RCL 17
+227 -
+228 +             ; X = det_c
+229 RCL 15
+230 /
+231 PRX           ; affiche c = det_c/det
+232 END

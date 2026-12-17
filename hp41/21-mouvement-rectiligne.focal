@@ -1,0 +1,120 @@
+%% ===========================================================================
+%% CHAPITRE 21 — Mouvement rectiligne uniformément varié (v0 = 0)
+%%   e = a·t²/2,  v = a·t  ⇔  e = v²/(2a), e = v·t/2, t = v/a
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   1) Effacer R01-R04 (0 STO 01 ... 0 STO 04).
+%%   2) Entrer les 2 données connues : ex. e STO 01 et t STO 03.
+%%   3) R/S (LBL "A") → PRX de e, v, t, a (R01, R02, R03, R04).
+%%   Le code 4·[e≠0] + 2·[v≠0] + 1·[t≠0] choisit le sous-programme 1..6
+%%   (GTO IND 00) ; a (R04) n'est pas testé : avec exactement 2 données,
+%%   les codes 1, 2, 4 correspondent aux cas où a est une donnée.
+%%
+%% Registres : R01=e, R02=v, R03=t, R04=a, R05=poids (1,2,4), R06=code,
+%%   R00 = I (compteur d'adressage indirect, "STO I" du recueil → R00).
+%% Labels numériques : 00 boucle, 10 mult ; 01-06 sous-programmes 1-6
+%%   (atteints par GTO IND 00) ; 07/08/09 = sous-programmes A/B/C (XEQ) ;
+%%   12 = fin.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 1 STO 05       ; pas 3 : R05 = 1
+03 0 STO 06       ;         R06 = 0
+04 3 STO 00       ;         I = 3
+05 LBL 00         ; pas 4 (mru:rappel) : X = R(I)
+06 RCL IND 00
+07 X=0?           ; pas 5 : si R(I) = 0 → mult
+08 GTO 10
+09 RCL 05         ; sinon R06 += R05
+10 RCL 06
+11 +
+12 STO 06
+13 LBL 10         ; pas 6 (mru:mult) : R05 *= 2
+14 2 ST* 05
+15 1 ST- 00       ; pas 7 (mru:dec) : I -= 1
+16 RCL 00
+17 X#0?           ; répéter tant que I ≠ 0
+18 GTO 00
+19 RCL 06         ; pas 8 : I := code
+20 STO 00
+21 GTO IND 00     ; pas 9 : exécute le sous-programme I (LBL 01..06)
+22 LBL 01         ; sous-programme 1 : données t,a → e,v
+23 RCL 03         ; e = t²·a/2
+24 X^2
+25 RCL 04
+26 ×
+27 2
+28 ÷
+29 STO 01
+30 XEQ 07         ; A : v = √(2ae)
+31 GTO 12
+32 LBL 02         ; sous-programme 2 : données v,a → e,t
+33 RCL 02         ; e = v²/(2a)
+34 X^2
+35 RCL 04
+36 2
+37 ×
+38 ÷
+39 STO 01
+40 XEQ 08         ; B : t = 2e/v
+41 GTO 12
+42 LBL 03         ; sous-programme 3 : données v,t → e,a
+43 RCL 02         ; e = v·t/2
+44 RCL 03
+45 ×
+46 2
+47 ÷
+48 STO 01
+49 XEQ 09         ; C : a = v/t
+50 GTO 12
+51 LBL 04         ; sous-programme 4 : données e,a → v,t
+52 XEQ 07         ; A
+53 XEQ 08         ; B
+54 GTO 12
+55 LBL 05         ; sous-programme 5 : données e,t → v,a
+56 RCL 01         ; v = 2e/t
+57 2
+58 ×
+59 RCL 03
+60 ÷
+61 STO 02
+62 XEQ 09         ; C
+63 GTO 12
+64 LBL 06         ; sous-programme 6 : données e,v → t,a
+65 XEQ 08         ; B
+66 XEQ 09         ; C
+67 GTO 12
+68 LBL 07         ; sous-programme A : v = √(2·a·e) → R02
+69 RCL 04
+70 2
+71 ×
+72 RCL 01
+73 ×
+74 SQRT
+75 STO 02
+76 RTN
+77 LBL 08         ; sous-programme B : t = 2·e/v → R03
+78 RCL 01
+79 2
+80 ×
+81 RCL 02
+82 ÷
+83 STO 03
+84 RTN
+85 LBL 09         ; sous-programme C : a = v/t → R04
+86 RCL 02
+87 RCL 03
+88 ÷
+89 STO 04
+90 RTN
+91 LBL 12         ; pas 10 (mru:fin) : montre e, v, t, a
+92 RCL 01
+93 PRX
+94 RCL 02
+95 PRX
+96 RCL 03
+97 PRX
+98 RCL 04
+99 PRX
+100 END           ; fin (sert de RTN)

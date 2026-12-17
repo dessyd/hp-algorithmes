@@ -1,0 +1,228 @@
+%% ===========================================================================
+%% RESOLUTION D'UN SYSTEME LINEAIRE 4x4 — triangulation de la matrice
+%% augmentée 4x5 (méthode de Gauss), puis remontée.
+%% Chapitre 14 du recueil « Guide pratique de programmation » (p. 15).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   R/S (lance LBL "A") : saisir les 20 éléments a0..a19 de la matrice
+%%   augmentée 4x5 un par un, ligne par ligne (valeur puis R/S ; ils vont
+%%   dans R00..R19). Le calcul démarre ensuite.
+%%   Solution : x1 = R04, x2 = R09, x3 = R14, x4 = R19, affichés avec
+%%   3 pauses (PSE) ; le dernier (x4) reste dans X à l'arrêt.
+%%   Système 3x3 : poser la 4e ligne à 0 0 0 1 0 (alors x4 = 0).
+%%
+%% Registres (21 données simultanées : mémoires indispensables) :
+%%   R00..R19 = a0..a19, R90 = compteur de saisie.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 0.0019
+03 STO 90         ; compteur de saisie : k.0019 (k = 0..19)
+04 LBL 00         ; boucle de saisie
+05 STOP           ; entrez a_k, R/S
+06 RCL 90
+07 INT
+08 STO IND X      ; a_k -> R(k)   (R00..R19)
+09 ISG 90         ; k++ ; saute la ligne suivante si k > 19
+10 GTO 00         ; boucle de saisie (sautée quand k = 20)
+11 GTO 01         ; saisie terminée -> calcul
+12 LBL 01
+13 RCL 01
+14 RCL 00
+15 /
+16 STO 01         ; a1 <- a1/a0
+17 RCL 02
+18 RCL 00
+19 /
+20 STO 02         ; a2 <- a2/a0
+21 RCL 03
+22 RCL 00
+23 /
+24 STO 03         ; a3 <- a3/a0
+25 RCL 04
+26 RCL 00
+27 /
+28 STO 04         ; a4 <- a4/a0
+29 RCL 06
+30 RCL 05
+31 RCL 01
+32 *
+33 -
+34 STO 06         ; a6 <- a6 - a1*a5
+35 RCL 07
+36 RCL 05
+37 RCL 02
+38 *
+39 -
+40 STO 07         ; a7 <- a7 - a2*a5
+41 RCL 08
+42 RCL 05
+43 RCL 03
+44 *
+45 -
+46 STO 08         ; a8 <- a8 - a3*a5
+47 RCL 09
+48 RCL 05
+49 RCL 04
+50 *
+51 -
+52 STO 09         ; a9 <- a9 - a4*a5
+53 RCL 07
+54 RCL 06
+55 /
+56 STO 07         ; a7 <- a7/a6
+57 RCL 08
+58 RCL 06
+59 /
+60 STO 08         ; a8 <- a8/a6
+61 RCL 09
+62 RCL 06
+63 /
+64 STO 09         ; a9 <- a9/a6
+65 RCL 11
+66 RCL 10
+67 RCL 01
+68 *
+69 -
+70 STO 11         ; a11 <- a11 - a1*a10
+71 RCL 12
+72 RCL 10
+73 RCL 02
+74 *
+75 -
+76 STO 12         ; a12 <- a12 - a2*a10
+77 RCL 13
+78 RCL 10
+79 RCL 03
+80 *
+81 -
+82 STO 13         ; a13 <- a13 - a3*a10
+83 RCL 14
+84 RCL 10
+85 RCL 04
+86 *
+87 -
+88 STO 14         ; a14 <- a14 - a4*a10
+89 RCL 16
+90 RCL 15
+91 RCL 01
+92 *
+93 -
+94 STO 16         ; a16 <- a16 - a1*a15
+95 RCL 17
+96 RCL 15
+97 RCL 02
+98 *
+99 -
+100 STO 17        ; a17 <- a17 - a2*a15
+101 RCL 18
+102 RCL 15
+103 RCL 03
+104 *
+105 -
+106 STO 18        ; a18 <- a18 - a3*a15
+107 RCL 19
+108 RCL 15
+109 RCL 04
+110 *
+111 -
+112 STO 19        ; a19 <- a19 - a4*a15
+113 RCL 12
+114 RCL 11
+115 RCL 07
+116 *
+117 -
+118 STO 12        ; a12 <- a12 - a7*a11
+119 RCL 13
+120 RCL 11
+121 RCL 08
+122 *
+123 -
+124 STO 13        ; a13 <- a13 - a8*a11
+125 RCL 14
+126 RCL 11
+127 RCL 09
+128 *
+129 -
+130 STO 14        ; a14 <- a14 - a9*a11
+131 RCL 17
+132 RCL 16
+133 RCL 07
+134 *
+135 -
+136 STO 17        ; a17 <- a17 - a7*a16
+137 RCL 18
+138 RCL 16
+139 RCL 08
+140 *
+141 -
+142 STO 18        ; a18 <- a18 - a8*a16
+143 RCL 19
+144 RCL 16
+145 RCL 09
+146 *
+147 -
+148 STO 19        ; a19 <- a19 - a9*a16
+149 RCL 13
+150 RCL 12
+151 /
+152 STO 13        ; a13 <- a13/a12
+153 RCL 14
+154 RCL 12
+155 /
+156 STO 14        ; a14 <- a14/a12
+157 RCL 18
+158 RCL 17
+159 RCL 13
+160 *
+161 -
+162 STO 18        ; a18 <- a18 - a13*a17
+163 RCL 19
+164 RCL 17
+165 RCL 14
+166 *
+167 -
+168 STO 19        ; a19 <- a19 - a14*a17
+169 RCL 19
+170 RCL 18
+171 /
+172 STO 19        ; a19 <- a19/a18 = x4
+173 RCL 14
+174 RCL 19
+175 RCL 13
+176 *
+177 -
+178 STO 14        ; a14 <- a14 - a13*a19 = x3
+179 RCL 09
+180 RCL 14
+181 RCL 07
+182 *
+183 RCL 19
+184 RCL 08
+185 *
+186 +
+187 -
+188 STO 09        ; a9 <- a9 - (a7*a14 + a8*a19) = x2
+189 RCL 04
+190 RCL 09
+191 RCL 01
+192 *
+193 RCL 14
+194 RCL 02
+195 *
+196 +
+197 RCL 19
+198 RCL 03
+199 *
+200 +
+201 -
+202 STO 04        ; a4 <- a4 - (a1*a9 + a2*a14 + a3*a19) = x1
+203 RCL 04
+204 PSE           ; montre x1
+205 RCL 09
+206 PSE           ; montre x2
+207 RCL 14
+208 PSE           ; montre x3
+209 RCL 19        ; x4 reste dans X
+210 END           ; 3 pauses + arrêt

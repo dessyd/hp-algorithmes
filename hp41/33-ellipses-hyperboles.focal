@@ -1,0 +1,245 @@
+%% ===========================================================================
+%% ELLIPSES ET HYPERBOLES — éléments caractéristiques d'une conique (chapitre 33)
+%% Source : algorithmes/33-ellipses-hyperboles.tex (organigramme « ell »).
+%% Cible : HP-41C/CV/CX (FOCAL). Mode DEG (angles en degrés).
+%%
+%% Utilisation :
+%%   Placer d'abord les coefficients en registres (STO manuels, 1er pas de
+%%   l'organigramme) : a->R01  b''->R02  a'->R03  b'->R04  b->R05  a''->R06,
+%%   puis R/S (LBL "A") -> affiche δ, x0, y0, Δ, α, a, b, c, puis les
+%%   coordonnées (x,y) des 2 foyers, des 4 sommets et de 18 points de la
+%%   courbe (PSE). Flag 0 armé = hyperbole (δ<0), clair = ellipse.
+%%
+%% Registres (convention du livre : STO A..E = R13..R17) :
+%%   R00=δ R01=a R02=b'' R03=a' R04=b' R05=b R06=a'' R07=x0 R08=y0 R09=α
+%%   R12=c R13=A=Δ/δ R14=B/a1 R15=C/a2/φ R16=D/a R17=b
+%%   (le sous-programme E réutilise R13,R14 pour X,Y après le pas ell:points ;
+%%    à chaque XEQ 06 la pile doit contenir X=abscisse, Y=ordonnée du point)
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S) — R01..R06 préchargés
+02 DEG            ; angles en degrés
+03 CF 00          ; indicateur 0 : clair par défaut (ellipse)
+04 RCL 01
+05 RCL 03
+06 *
+07 RCL 02
+08 X^2
+09 -
+10 STO 00         ; R00 = δ = a*a' - (b'')^2
+11 RCL 00
+12 PSE            ; affiche δ
+13 RCL 00
+14 X<0?
+15 SF 00          ; δ<0 -> flag 0 armé (hyperbole)
+16 RCL 05
+17 RCL 02
+18 *
+19 RCL 03
+20 RCL 04
+21 *
+22 -
+23 STO 14         ; R14 = B = b*b'' - a'*b'   (livre : STO B)
+24 RCL 14
+25 RCL 00
+26 /
+27 STO 07         ; R07 = x0 = B/δ
+28 RCL 07
+29 PSE            ; affiche x0
+30 RCL 04
+31 RCL 02
+32 *
+33 RCL 01
+34 RCL 05
+35 *
+36 -
+37 STO 15         ; R15 = C = b'*b'' - a*b   (livre : STO C)
+38 RCL 15
+39 RCL 00
+40 /
+41 STO 08         ; R08 = y0 = C/δ
+42 RCL 08
+43 PSE            ; affiche y0
+44 RCL 04
+45 RCL 14
+46 *
+47 RCL 05
+48 RCL 15
+49 *
+50 +
+51 RCL 06
+52 RCL 00
+53 *
+54 +
+55 PSE            ; affiche Δ = b'*B + b*C + a''*δ
+56 RCL 00
+57 /              ; X = Δ/δ
+58 STO 13         ; R13 = A = Δ/δ   (livre : STO A)
+59 RCL 02
+60 X=0?
+61 GTO 02         ; b''=0 -> axes x,y (ell:axex)
+62 RCL 01
+63 RCL 03
+64 +
+65 X^2            ; X=(a+a')^2
+66 RCL 00
+67 4
+68 *
+69 -
+70 SQRT
+71 STO 16         ; R16 = D = sqrt((a+a')^2 - 4δ)   (livre : STO D)
+72 FS? 00
+73 CHS            ; hyperbole (flag 0) : D -> -D
+74 STO 16
+75 RCL 01
+76 RCL 03
+77 +
+78 RCL 16
+79 -
+80 2
+81 /
+82 STO 14         ; R14 = a1 = (a+a'-D)/2
+83 RCL 14
+84 RCL 16
+85 +
+86 STO 15         ; R15 = a2 = a1 + D
+87 RCL 14
+88 RCL 01
+89 -
+90 RCL 02
+91 /
+92 ATAN           ; X = α = ATAN((a1-a)/b'')
+93 STO 09         ; R09 = α
+94 RCL 09
+95 PSE            ; affiche α
+96 GTO 03         ; -> ell:points
+97 LBL 02         ; ell:axex — axes parallèles aux axes
+98 0
+99 STO 09         ; α = 0
+100 RCL 09
+101 PSE           ; affiche α=0
+102 RCL 01
+103 STO 14        ; a1 = a
+104 RCL 03
+105 STO 15        ; a2 = a'
+106 LBL 03        ; ell:points
+107 RCL 13
+108 RCL 14
+109 /
+110 CHS
+111 SQRT
+112 STO 16        ; R16 = a = sqrt(-A/a1)
+113 RCL 16
+114 PSE           ; affiche a (demi-grand axe)
+115 RCL 13
+116 RCL 15
+117 /             ; X = A/a2
+118 FC? 00
+119 CHS           ; ellipse (flag clair) : -A/a2 ; hyperbole : +A/a2
+120 SQRT
+121 STO 17        ; R17 = b   (livre : STO E)
+122 RCL 17
+123 PSE           ; affiche b
+124 RCL 16
+125 X^2
+126 RCL 17
+127 X^2
+128 FS? 00
+129 +             ; hyperbole : a^2+b^2
+130 FC? 00
+131 -             ; ellipse : a^2-b^2
+132 SQRT
+133 STO 12        ; R12 = c = sqrt(a^2±b^2)
+134 RCL 12
+135 PSE           ; affiche c
+136 0             ; foyers (c,0) et (-c,0) -> sous-programme E
+137 RCL 12
+138 XEQ 06
+139 0
+140 RCL 12
+141 CHS
+142 XEQ 06
+143 0
+144 STO 15        ; φ = 0   (livre : STO C)
+145 RCL 17        ; sommets du rectangle des axes : (a,b) (-a,b) (a,-b) (-a,-b)
+146 RCL 16
+147 XEQ 06
+148 RCL 17
+149 RCL 16
+150 CHS
+151 XEQ 06
+152 RCL 17
+153 CHS
+154 RCL 16
+155 XEQ 06
+156 RCL 17
+157 CHS
+158 RCL 16
+159 CHS
+160 XEQ 06
+161 FS? 00
+162 GTO 05        ; hyperbole -> ell:hyp
+163 LBL 04        ; ell:ell — point (a cosφ, b sinφ)
+164 RCL 15
+165 SIN
+166 RCL 17
+167 *
+168 RCL 15
+169 COS
+170 RCL 16
+171 *
+172 XEQ 06
+173 GTO 07        ; -> ell:angle
+174 LBL 05        ; ell:hyp — point (a/cosφ, b tanφ)
+175 RCL 15
+176 TAN
+177 RCL 17
+178 *
+179 RCL 16
+180 RCL 15
+181 COS
+182 /
+183 XEQ 06
+184 LBL 07        ; ell:angle
+185 RCL 15
+186 20
+187 +
+188 STO 15        ; φ += 20°
+189 RCL 15
+190 360
+191 X=Y?
+192 GTO 08        ; φ=360 -> fin (18 points envoyés)
+193 FS? 00
+194 GTO 05        ; hyperbole -> ell:hyp
+195 GTO 04        ; ellipse -> ell:ell
+196 LBL 06        ; sous-programme E : pile X,Y -> x,y (rotation α + translation (x0,y0))
+197 STO 13        ; R13 = X   (livre : STO A)
+198 RDN
+199 STO 14        ; R14 = Y   (livre : STO B)
+200 RCL 13
+201 RCL 09
+202 COS
+203 *
+204 RCL 14
+205 RCL 09
+206 SIN
+207 *
+208 -
+209 RCL 07
+210 +             ; X = x = X cosα - Y sinα + x0
+211 PSE           ; affiche x
+212 RCL 13
+213 RCL 09
+214 SIN
+215 *
+216 RCL 14
+217 RCL 09
+218 COS
+219 *
+220 +
+221 RCL 08
+222 +             ; X = y = X sinα + Y cosα + y0
+223 PSE           ; affiche y
+224 RTN           ; retour au programme principal
+225 LBL 08
+226 END

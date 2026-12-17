@@ -1,0 +1,247 @@
+%% ===========================================================================
+%% Méthode de Bairstow — Chapitre 29 du recueil « Guide pratique de
+%% programmation » (p. 33-35).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Principe : on extrait de P_n = x^n + a_1 x^(n-1) + ... + a_n un facteur
+%% quadratique F = x^2 + s*x + p (s = p = 1 au départ). Par double division
+%% synthétique (récurrences sur b_i et c_i), on obtient r0..r3, d'où
+%%   A = r1*r2 - r0*r3,  B = r0*(r2 - s*r3) + p*r1*r3,
+%%   C = r2*(r2 - s*r3) + p*r3^2,  Delta s = A/C,  Delta p = B/C ;
+%% on itère (s += Delta s, p += Delta p) tant que r0^2 + r1^2 > 10^-8.
+%% Puis on remplace P_n par son quotient Q_{n-2} (a_i <- b_i) et on
+%% recommence ; n = 2 -> facteur x^2+a1*x+a2, n = 1 -> facteur x+a1.
+%%
+%% Utilisation :
+%%   n R/S (lance LBL "A"), puis a_1, a_2, ..., a_n au PROMPT (R/S ou ENTER
+%%   après chaque coefficient).  Ex. x^3-6x^2+11x-6 :  3 R/S, -6, 11, -6.
+%%   Sortie (PRX) : s, p du facteur x^2+s*x+p trouvé, puis division et
+%%   facteurs restants (x^2+a1*x+a2 si n=2, x+a1 si n=1).
+%%   Degré initial n > 2 et n <= 19 (coefficients a_i dans R01..R0n).
+%%
+%% Registres : R00=n, R01..R0n = a_1..a_n, R20=s, R21=p, R22=RC (b_{i-1}),
+%%   R23=RD (b_{i-2}), R24=RE (c_{i-1}), R25=RF (c_{i-2}), R26=i,
+%%   R27=w (r2-s*r3), R31=A, R32=B, R33=C.
+%% Boucles : labels numériques 00 (saisie), 01 (init), 02 (itération),
+%%   03 (récurrence), 04 (fin), 05 (division), 06/07 (facteurs restants).
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A"), X = n
+02 STO 00         ; R00 = n
+03 1
+04 STO 26         ; i = 1
+05 LBL 00         ; --- boucle de saisie des coefficients ---
+06 PROMPT         ; X = a_i
+07 STO IND 26     ; R_i <- a_i
+08 RCL 26
+09 1
+10 +
+11 STO 26         ; i += 1
+12 RCL 00
+13 RCL 26
+14 X>Y?           ; i > n ?
+15 GTO 01         ;   oui -> init
+16 GTO 00         ;   non -> a_i suivant
+17 LBL 01         ; --- init : s = 1, p = 1 ---
+18 1
+19 STO 20         ; s = 1
+20 1
+21 STO 21         ; p = 1
+22 LBL 02         ; --- itération : init b, c, i ---
+23 1
+24 STO 22         ; RC = b_0 = 1
+25 0
+26 STO 23         ; RD = b_{-1} = 0
+27 1
+28 STO 24         ; RE = c_0 = 1
+29 0
+30 STO 25         ; RF = c_{-1} = 0
+31 0
+32 STO 26         ; i = 0
+33 LBL 03         ; --- récurrence : i += 1, b_i, c_i ---
+34 RCL 26
+35 1
+36 +
+37 STO 26         ; i += 1
+38 RCL 26
+39 RCL IND X      ; X = a_i
+40 RCL 22
+41 RCL 20
+42 *
+43 -
+44 RCL 23
+45 RCL 21
+46 *
+47 -              ; X = b_i = a_i - b_{i-1}*s - b_{i-2}*p
+48 RCL 22
+49 STO 23         ; RD <- b_{i-1} (old RC)
+50 X<>Y
+51 STO 22         ; RC <- b_i
+52 RCL 22         ; X = b_i
+53 RCL 24
+54 RCL 20
+55 *
+56 -
+57 RCL 25
+58 RCL 21
+59 *
+60 -              ; X = c_i = b_i - c_{i-1}*s - c_{i-2}*p
+61 RCL 24
+62 STO 25         ; RF <- c_{i-1} (old RE)
+63 X<>Y
+64 STO 24         ; RE <- c_i
+65 RCL 26
+66 RCL 00
+67 2
+68 -
+69 X>Y?           ; n-2 > i, c.-à-d. i < n-2 ?
+70 GTO 03         ;   oui -> récurrence suivante
+71 RCL 20
+72 RCL 25
+73 *
+74 RCL 24
+75 +
+76 STO 24         ; RE = r2 = c_{n-2} + s*r3   (RF = r3 = c_{n-3})
+77 RCL 00
+78 1
+79 -
+80 RCL IND X      ; X = a_{n-1}
+81 RCL 22
+82 RCL 20
+83 *
+84 -
+85 RCL 23
+86 RCL 21
+87 *
+88 -              ; X = r1 = a_{n-1} - b_{n-2}*s - b_{n-3}*p
+89 RCL 22
+90 STO 23         ; RD <- b_{n-2}
+91 X<>Y
+92 STO 22         ; RC <- r1 = b_{n-1}
+93 RCL 00
+94 RCL IND X      ; X = a_n
+95 RCL 22
+96 RCL 20
+97 *
+98 -
+99 RCL 23
+100 RCL 21
+101 *
+102 -             ; X = b_n = a_n - b_{n-1}*s - b_{n-2}*p
+103 RCL 22
+104 RCL 20
+105 *
+106 +             ; X = s*r1 + b_n = r0
+107 STO 23         ; RD = r0
+108 RCL 24
+109 RCL 20
+110 RCL 25
+111 *
+112 -
+113 STO 27         ; w = r2 - s*r3
+114 RCL 22
+115 RCL 24
+116 *
+117 RCL 23
+118 RCL 25
+119 *
+120 -
+121 STO 31         ; A = r1*r2 - r0*r3
+122 RCL 23
+123 RCL 27
+124 *
+125 RCL 21
+126 RCL 22
+127 RCL 25
+128 *
+129 *
+130 +
+131 STO 32         ; B = r0*w + p*r1*r3
+132 RCL 24
+133 RCL 27
+134 *
+135 RCL 21
+136 RCL 25
+137 X^2
+138 *
+139 +
+140 STO 33         ; C = r2*w + p*r3^2
+141 RCL 31
+142 RCL 33
+143 /
+144 RCL 20
+145 +
+146 STO 20         ; s += A/C = Delta s
+147 RCL 32
+148 RCL 33
+149 /
+150 RCL 21
+151 +
+152 STO 21         ; p += B/C = Delta p
+153 RCL 23
+154 X^2
+155 RCL 22
+156 X^2
+157 +
+158 0.00000001     ; X = 10^-8, Y = e = r0^2 + r1^2
+159 X<Y?           ; 10^-8 < e, c.-à-d. e > 10^-8 ?
+160 GTO 02         ;   oui -> itération suivante
+161 LBL 04         ; --- fin : on montre s et p ---
+162 RCL 20
+163 PRX            ; imprime s
+164 RCL 21
+165 PRX            ; imprime p (facteur x^2 + s*x + p)
+166 1
+167 STO 22         ; RC = b_0 = 1
+168 0
+169 STO 23         ; RD = b_{-1} = 0
+170 0
+171 STO 26         ; i = 0
+172 LBL 05         ; --- division : a_i <- b_i (quotient Q_{n-2}) ---
+173 RCL 26
+174 1
+175 +
+176 STO 26         ; i += 1
+177 RCL 26
+178 RCL IND X      ; X = a_i
+179 RCL 22
+180 RCL 20
+181 *
+182 -
+183 RCL 23
+184 RCL 21
+185 *
+186 -              ; X = b_i = a_i - b_{i-1}*s - b_{i-2}*p
+187 STO IND 26     ; a_i <- b_i
+188 RCL 22
+189 STO 23         ; RD <- b_{i-1}
+190 X<>Y
+191 STO 22         ; RC <- b_i
+192 RCL 26
+193 RCL 00
+194 2
+195 -
+196 X>Y?           ; i < n-2 ?
+197 GTO 05         ;   oui -> division suivante
+198 RCL 00
+199 2
+200 -
+201 STO 00         ; n <- n - 2
+202 RCL 00
+203 2
+204 X<Y?           ; 2 < n, c.-à-d. n > 2 ?
+205 GTO 01         ;   oui -> init (facteur quadratique suivant)
+206 RCL 00
+207 2
+208 X=Y?           ; n = 2 ?
+209 GTO 06         ;   oui -> a1, a2
+210 RCL 01
+211 PRX            ; n = 1 : a1 (facteur x + a1)
+212 GTO 07
+213 LBL 06         ; --- n = 2 : facteur x^2 + a1*x + a2 ---
+214 RCL 01
+215 PRX            ; a1
+216 RCL 02
+217 PRX            ; a2
+218 LBL 07
+219 END            ; fin (sert de RTN)

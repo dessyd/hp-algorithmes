@@ -1,0 +1,72 @@
+%% ===========================================================================
+%% CHAPITRE 19 — Le nombre e à plus de 10 chiffres (série e = 2 + Σ 1/k!)
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   R/S (LBL "A"), aucun argument.
+%%   Sortie : PRX de S (= 2718281828) puis PRX de s (= 45904512),
+%%   soit e ≈ 2,71828182845904512  (S·10^8 + s = e·10^17).
+%%
+%% Registres (5 variables persistantes, d'où STO/RCL inévitables ici) :
+%%   R01 = S (partie haute de la somme), R02 = s (partie basse)
+%%   R03 = T (partie haute du terme),  R04 = t (partie basse du terme)
+%%   R00 = i, compteur ("STO I" du recueil → R00 sur HP-41)
+%% Constantes : 10^9 (S, T initiaux), 10^8 (pas 5 et 8).
+%% Tous les calculs sont des entiers < 10^10 : exacts en mantisse 10 chiffres.
+%% Pile : gérée en boucle (X,Y) ; aucun STO/RCL de la pile dans la boucle.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+02 2 EEX 9 STO 01 ; pas 1 : S = 2·10^9
+03 0 STO 02       ;         s = 0
+04 1 EEX 9 STO 03 ;         T = 10^9
+05 0 STO 04       ;         t = 0
+06 1 STO 00       ;         i = 1  (STO I)
+07 LBL 00         ; pas 2 (exp:boucle)
+08 1 ST+ 00       ; i += 1
+09 RCL 03         ; X = T
+10 RCL 00         ; X = i, Y = T
+11 MOD            ; X = r = T mod i   (MOD : X <- Y mod X)
+12 ENTER          ; X = r, Y = r
+13 RCL 03         ; X = T, Y = r, Z = r
+14 X<>Y           ; X = r, Y = T
+15 -              ; X = T - r, Y = r
+16 RCL 00         ; X = i, Y = T-r, Z = r
+17 ÷              ; X = (T-r)/i
+18 INT            ; X = q = ENT(T/i), Y = r
+19 STO 03         ; pas 4 : T := q
+20 ST+ 01         ;         S += q   (X = q inchangé)
+21 X<>Y           ; X = r, Y = q
+22 1 EEX 8        ; X = 10^8, Y = r
+23 ×              ; X = 10^8·r
+24 ST+ 04         ; pas 5 : t += 10^8·r
+25 RCL 04         ; X = t
+26 RCL 00         ; X = i, Y = t
+27 ÷              ; X = t/i
+28 INT            ; X = q = ENT(t/i)
+29 STO 04         ; pas 6 : t := q
+30 ST+ 02         ;         s += q
+31 RCL 02         ; X = s
+32 1 EEX 8        ; X = 10^8, Y = s
+33 MOD            ; X = r = s mod 10^8
+34 ENTER          ; X = r, Y = r
+35 RCL 02         ; X = s, Y = r, Z = r
+36 X<>Y           ; X = r, Y = s
+37 -              ; X = s - r, Y = r
+38 1 EEX 8        ; X = 10^8, Y = s-r
+39 ÷              ; X = (s-r)/10^8
+40 INT            ; X = q = ENT(s/10^8), Y = r
+41 ST+ 01         ; pas 9 : S += q
+42 X<>Y           ; X = r, Y = q
+43 STO 02         ;         s := r
+44 RCL 03         ; X = T
+45 RCL 04         ; X = t, Y = T
+46 +              ; X = T + t
+47 1              ; X = 1, Y = T+t
+48 X<Y?           ; si 1 < T+t (T+t > 1) on ne saute pas :
+49 GTO 00         ;   → boucle (pas 10)
+50 RCL 01         ; pas 11 (exp:fin) : montre S
+51 PRX            ;   S = 2718281828
+52 RCL 02         ; montre s
+53 PRX            ;   s = 45904512
+54 END            ; fin (sert de RTN)

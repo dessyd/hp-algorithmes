@@ -1,0 +1,130 @@
+%% ===========================================================================
+%% PROBLÈME DU VERRE DE VIN — volume de la calotte sphérique (chapitre 39)
+%% Source : algorithmes/39-verre-de-vin.tex (organigramme « vin »).
+%% Cible : HP-41C/CV/CX (FOCAL). Mode RAD (PI = π pour le volume).
+%%
+%% Utilisation :
+%%   r ENTER^ h R/S   (rayon du bord r, hauteur h du verre triangulaire)
+%%   -> affiche Rm (rayon donnant le volume maximal) puis Im,
+%%      puis boucle « R ? » PROMPT : R choisi (R<0 = fin) -> affiche I.
+%%
+%% Registres : R00=R R01=r R02=h R03=a R04=R1 R05=R2 R06=Rm R09=p
+%%
+%% Principe : a=sqrt(r²+h²), R1=rh/(a+r), R2=ar/h, Rm=ahr/((a+2r)(a-r)) ;
+%%   selon R : petit (R<R1) u=4R³, moyen (R<R2) p=h+R-aR/r,
+%%   grand p=R-sqrt(R²-r²) ; u=p²(3R-p), I=πu/3.
+%% ===========================================================================
+
+01 LBL "A"        ; point d'entrée (R/S)
+02 RAD            ; PI = π
+03 STO 02         ; X=h -> R02        (pile : X=h Y=r)
+04 RDN
+05 STO 01         ; R01=r
+06 RCL 01
+07 X^2
+08 RCL 02
+09 X^2
+10 +
+11 SQRT
+12 STO 03         ; R03 = a = sqrt(r²+h²)
+13 RCL 01
+14 RCL 02
+15 *
+16 RCL 03
+17 RCL 01
+18 +
+19 /
+20 STO 04         ; R04 = R1 = r h/(a+r)
+21 RCL 03
+22 RCL 01
+23 *
+24 RCL 02
+25 /
+26 STO 05         ; R05 = R2 = a r / h
+27 RCL 03
+28 RCL 02
+29 *
+30 RCL 01
+31 *
+32 RCL 03
+33 2
+34 RCL 01
+35 *
+36 +
+37 RCL 03
+38 RCL 01
+39 -
+40 *
+41 /              ; X = a h r / ((a+2r)(a-r))
+42 STO 06         ; R06 = Rm
+43 RCL 06
+44 PRX            ; affiche Rm
+45 RCL 06
+46 XEQ 00         ; volume pour R=Rm -> affiche Im
+47 LBL 01         ; vin:choix — boucle sur R
+48 "R ?"
+49 PROMPT         ; X=R choisi
+50 X<0?
+51 GTO 02         ; R<0 -> fin
+52 XEQ 00         ; calcule et affiche I
+53 GTO 01         ; pour un nouveau R -> vin:choix
+54 LBL 00         ; sous-programme : R en X -> I affiché (PSE)
+55 STO 00         ; R00=R
+56 RCL 00
+57 RCL 04
+58 X>Y?           ; R4>R -> R<R1
+59 GTO 03         ; R<R1 -> vin:petit
+60 RCL 00
+61 RCL 05
+62 X>Y?           ; R5>R -> R<R2
+63 GTO 04         ; R<R2 -> vin:moyen
+64 RCL 00         ; grand : p = R - sqrt(R²-r²)
+65 X^2
+66 RCL 01
+67 X^2
+68 -
+69 SQRT
+70 RCL 00
+71 X<>Y
+72 -
+73 STO 09         ; R09 = p
+74 GTO 05
+75 LBL 04         ; vin:moyen : p = h + R - aR/r
+76 RCL 02
+77 RCL 00
+78 +
+79 RCL 03
+80 RCL 00
+81 *
+82 RCL 01
+83 /
+84 -
+85 STO 09         ; R09 = p
+86 GTO 05
+87 LBL 03         ; vin:petit : u = 4R³
+88 4
+89 RCL 00
+90 X^2
+91 RCL 00
+92 *
+93 *
+94 GTO 06
+95 LBL 05         ; vin:u : u = p²(3R-p)
+96 RCL 09
+97 X^2
+98 3
+99 RCL 00
+100 *
+101 RCL 09
+102 -
+103 *
+104 LBL 06         ; vin:volume : I = π u / 3
+105 ENTER          ; duplique u (PI remplacerait X)
+106 PI
+107 *
+108 3
+109 /
+110 PSE           ; affiche I
+111 RTN
+112 LBL 02
+113 END
