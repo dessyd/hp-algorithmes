@@ -29,11 +29,11 @@ sommets du rectangle des axes et de 18 points de la courbe.
   \pas{Placez $C = b' b'' - a b$ en \sto{C}.}
   \pas{Calculez et visualisez $y_0 = \dfrac{C}{\delta}$, placez $y_0$
        en \sto{8}.}
-  \pas{Visualisez $\Delta = b' B + b C + a''$.}
+  \pas{Visualisez $\Delta = b' B + b C + a''\,\delta$.}
   \pas{Placez $A = \dfrac{\Delta}{\delta}$ en \sto{A}.}
   \pas{Si $b'' = 0$, \allezau{ell:axex}.}
   \pas{Placez $D = \sqrt{(a + a')^{2} - 4\delta}$ en \sto{D}.}
-  \pas{Si l'indicateur binaire 1 est armé, remplacez $D$ par $-D$
+  \pas{Si l'indicateur binaire 0 est armé, remplacez $D$ par $-D$
        en \sto{D}.}
   \pas{Placez $B = a_1 = \dfrac{a + a' - D}{2}$ en \sto{B}.}
   \pas{Placez $C = a_2 = B + D$ en \sto{C}.}
@@ -43,9 +43,11 @@ sommets du rectangle des axes et de 18 points de la courbe.
   \pas[ell:axex]{Visualisez $\alpha = 0$, placez $\alpha$ en \sto{9}.}
   \pas{Placez $B = a_1 = a$ en \sto{B}.}
   \pas{Placez $C = a_2 = a'$ en \sto{C}.}
-  \pas[ell:points]{Visualisez $a = \sqrt{\dfrac{A}{a_1}}$, placez $a$
+  \pas[ell:points]{Visualisez $a = \sqrt{-\dfrac{A}{a_1}}$, placez $a$
        en \sto{D}.}
-  \pas{Visualisez $b = \sqrt{\dfrac{A}{a_2}}$, placez $b$ en \sto{E}.}
+  \pas{Visualisez $b = \sqrt{-\dfrac{A}{a_2}}$ (ellipse) ou, si
+       l'indicateur binaire 0 est armé, $b = \sqrt{\dfrac{A}{a_2}}$
+       (hyperbole) ; placez $b$ en \sto{E}.}
   \pas{Visualisez $c = \sqrt{a^{2} - b^{2}}$ ou, si l'indicateur binaire 0
        est armé, $c = \sqrt{a^{2} + b^{2}}$ ; placez $c$ en \sto{12}.}
   \pas{Envoyez les couples $(c, 0)$ et $(-c, 0)$ vers le sous-programme E.}

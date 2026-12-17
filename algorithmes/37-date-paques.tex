@@ -46,8 +46,9 @@ Pâques tombe le $P$ mars (si $P < 32$) ou le $P - 31$ avril autrement.
   \pas{Calculez $f = \ent{(d + \ent{a/11})/29}$ ; remplacez $f$ par 0 si
        l'indicateur binaire 0 est armé.}
   \pas{Remplacez $d$ par $d - f$ en \sto{3}.}
-  \pas{Calculez $w = \left(\ent{5j/4} + d - f - h\right) \bmod 7$.}
-  \pas{Calculez et montrez $P = 28 + d - f - w$ ; arrêt.}
+  \pas{Calculez $w = \left(\ent{5j/4} + d - h\right) \bmod 7$
+       ($d$ vaut déjà $d-f$ en \sto{3}).}
+  \pas{Calculez et montrez $P = 28 + d - w$ ; arrêt.}
 \end{organigramme}
 
 \end{algorithme}

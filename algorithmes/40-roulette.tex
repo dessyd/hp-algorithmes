@@ -17,7 +17,10 @@ noirs, ce qui se voit au display par l'emploi des notations FIX et ENGINEER.
   \pas{Calculez $n = \ent{37 \cdot s}$ et mettez $n$ en \sto{D}.}
   \pas{Calculez $m = n \bmod 18$.}
   \pas{Calculez $f = \FRAC\!\left(\dfrac{174421}{2^{m}}\right)$.}
-  \pas{Si $f < 0{,}5$, alors $n$ est un numéro noir, \allezau{roul:noir}.}
+  \pas{Si $f < 0{,}5$ et ($m \neq 0$ ou $n = 0$), alors $n$ est un numéro
+       noir, \allezau{roul:noir}.}
+  % n = 18 et n = 36 (m = 0, f = 0) passent ainsi dans la branche rouge ;
+  % le 0 est traité comme noir.
   \pas{Mettez la notation ENGINEER et DSP 0.}
   \pas{Si $n > 9$, mettez alors DSP 1 ; \allezau{roul:aff}.}
   \pas[roul:noir]{Mettez la notation FIX et DSP 0.}

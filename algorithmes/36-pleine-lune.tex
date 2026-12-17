@@ -45,4 +45,10 @@ sous la forme ~dd,mmjjjj~ (jour, mois, année).
   \pas{Montrez la date de la pleine lune (~dd,mmjjjj~) et arrêt.}
 \end{organigramme}
 
+\note{Dans cet organigramme, le mois $m$ n'intervient que par le test
+$m < 3$ (ajustement de l'année pour janvier et février) : le jour calculé
+ne dépend pas de $m$ pour $m \ge 3$. C'est une limitation de l'algorithme
+tel que publié ; pour une pleine lune de mois quelconque, il faudrait un
+offset mensuel supplémentaire.}
+
 \end{algorithme}

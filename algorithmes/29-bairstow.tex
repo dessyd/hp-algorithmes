@@ -65,7 +65,7 @@ c.-à-d. jusqu’à ce que l’erreur $r_0^{2} + r_1^{2}$ soit devenue
 suffisamment petite.
 
 \hpRubrique{Remarque 1}
-Du dernier système découle $s = \dfrac{A}{C}$, $p = \dfrac{B}{C}$, avec
+Du dernier système découle $\Delta s = \dfrac{A}{C}$, $\Delta p = \dfrac{B}{C}$, avec
 \[
   A = r_1 r_2 - r_0 r_3, \qquad
   B = r_0 (r_2 - s r_3) + p r_1 r_3, \qquad
@@ -86,7 +86,7 @@ Le quotient $Q_{n-4} = x^{n-4} + c_1 x^{n-5} + \dots + c_{n-4}$ et le
 reste $x r_3 + r_2$ peuvent, pour $n > 3$, être calculés au moyen des
 formules :
 \[
-  c_i = b_i - c_{i-1}\,s - c_{i-2}\,p \quad (i = 1, 2, \dots, n),
+  c_i = b_i - c_{i-1}\,s - c_{i-2}\,p \quad (i = 1, 2, \dots, n-2),
   \qquad c_0 = 1,\ c_{-1} = 0,
 \]
 \[
@@ -129,8 +129,7 @@ remplacer $P_n$ par $Q_{n-2}$ et recommencer pour un nouveau $P_n$.
   \pas{Additionnez $\Delta s$ à $s$ dans \sto{A} et $\Delta p$ à $p$
        dans \sto{B}.}
   \pas{Si $e = r_0^{2} + r_1^{2} > 10^{-8}$, \allezau{bair:iter}.}
-  \pas[bair:fin]{Visualisez $s$ et $p$ et arrêt (facteur
-       $x^{2} + sx + p$).}
+  \pas[bair:fin]{Visualisez $s$ et $p$ (facteur $x^{2} + sx + p$).}
   \pas{Mettez $b_{i-1} = b_0 = 1$ dans \sto{C} et $b_{i-2} = b_{-1} = 0$
        dans \sto{D}.}
   \pas{Mettez $i = 0$ dans \sto{I}.}
