@@ -4,35 +4,27 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Programme testé dans l'émulateur
 %% talent-factory/hp41-calculator-emulator (7/7 jeux de test OK).
 %%
-%% Version optimisée :
-%%   - MOD remplace ÷ INT × X<>Y −  (9 pas par boucle au lieu de 15)
-%%   - LBL 00 / GTO 00 (labels numériques, opcodes courts) au lieu de "B"
-%%   - le END final fait office de RTN (14 lignes, 25 octets)
+%% Version stack-only (aucun registre) :
+%%   - MOD, LBL 00/GTO 00 (opcodes courts), END = RTN
+%%   - 11 lignes, 16 octets
 %%
 %% Utilisation :
-%%   R01 = a, R02 = b  (b > 0), lancer par R/S (LBL "A") ou XEQ "A".
-%%   Résultat D = PGCD(a,b) dans X (et R01), imprimé par PRX.
+%%   a ENTER^ b R/S   (pile : X=b, Y=a)   ou  XEQ "A"
+%%   Résultat D = PGCD(a,b) dans X, imprimé par PRX.
 %%
-%% Organigramme correspondant (ch. 01) :
-%%   1. a en STO 1, b en STO 2
-%%   2. r = a MOD b        (MOD : X <- Y mod X, donc RCL 01 puis RCL 02)
-%%   3. a <- b (STO 1)
-%%   4. b <- r (STO 2)
-%%   5. si r <> 0, aller au pas 2
-%%   6. montrer D de STO 1 et arrêt
+%% Principe : MOD calcule Y mod X. Boucle sur la pile :
+%%   (X=b, Y=a) -> MOD donne r = a mod b -> on reconstruit (X=r, Y=b)
+%%   avec ENTER LASTX X<>Y ; si r <> 0 on boucle, sinon D = Y = b.
 %% ===========================================================================
 
 01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
-02 LBL 00         ; boucle (label numérique = opcode court)
-03 RCL 01         ; X = a
-04 RCL 02         ; X = b, Y = a
-05 MOD            ; X = r = a mod b
-06 RCL 02         ; X = b, Y = r
-07 STO 01         ; a <- b
-08 X<>Y           ; X = r
-09 STO 02         ; b <- r
-10 X#0?           ; si r <> 0 :
-11 GTO 00         ;   boucle au pas 2
-12 RCL 01         ; D = a (dernier b non nul)
-13 PRX            ; imprime D
-14 END            ; fin (sert de RTN)
+02 LBL 00         ; boucle
+03 MOD            ; X = r = Y mod X = a mod b   (LASTX <- b)
+04 ENTER          ; X = r, Y = r
+05 LASTX          ; X = b, Y = r
+06 X<>Y           ; X = r, Y = b   (prochain couple diviseur/dividende)
+07 X#0?           ; si r <> 0 :
+08 GTO 00         ;   boucle
+09 X<>Y           ; X = b = D
+10 PRX            ; imprime D
+11 END            ; fin (sert de RTN)
