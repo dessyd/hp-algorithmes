@@ -159,6 +159,7 @@
 % \begin{algorithme}[clé]{Titre} ... \end{algorithme}
 \newenvironment{algorithme}[2][]{%
   \ifblank{#1}{}{\label{algo:#1}}%
+  \clearpage
   \section{#2}%
 }{%
   \par
