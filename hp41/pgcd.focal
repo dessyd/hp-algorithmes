@@ -4,8 +4,10 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Programme testé dans l'émulateur
 %% talent-factory/hp41-calculator-emulator (7/7 jeux de test OK).
 %%
-%% Version optimisée avec MOD (remplace ÷ INT × X<>Y − par un seul MOD) :
-%% la boucle fait 9 pas au lieu de 15.
+%% Version optimisée :
+%%   - MOD remplace ÷ INT × X<>Y −  (9 pas par boucle au lieu de 15)
+%%   - LBL 00 / GTO 00 (labels numériques, opcodes courts) au lieu de "B"
+%%   - le END final fait office de RTN (14 lignes, 25 octets)
 %%
 %% Utilisation :
 %%   R01 = a, R02 = b  (b > 0), lancer par R/S (LBL "A") ou XEQ "A".
@@ -21,7 +23,7 @@
 %% ===========================================================================
 
 01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
-02 LBL "B"        ; boucle
+02 LBL 00         ; boucle (label numérique = opcode court)
 03 RCL 01         ; X = a
 04 RCL 02         ; X = b, Y = a
 05 MOD            ; X = r = a mod b
@@ -30,8 +32,7 @@
 08 X<>Y           ; X = r
 09 STO 02         ; b <- r
 10 X#0?           ; si r <> 0 :
-11 GTO "B"        ;   boucle au pas 2
+11 GTO 00         ;   boucle au pas 2
 12 RCL 01         ; D = a (dernier b non nul)
 13 PRX            ; imprime D
-14 RTN
-15 END
+14 END            ; fin (sert de RTN)

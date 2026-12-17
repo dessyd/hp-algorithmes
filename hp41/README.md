@@ -13,11 +13,13 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
   d'entrée est `A`) ou `XEQ "A"`.
 - **Sortie** : `D = PGCD(a,b)` dans X et R01, imprimé par `PRX`.
 - **Fichiers** : `pgcd.focal` (listing lisible), `pgcd.raw` (binaire bare
-  V41/Free42, 29 octets — importable par `hp41 --import-raw pgcd.raw`, Free42,
+  V41/Free42, 25 octets — importable par `hp41 --import-raw pgcd.raw`, Free42,
   V41 ou carte magnétique).
-- **Version optimisée MOD** : la boucle utilise `MOD` (X ← Y mod X) au lieu
-  de `÷ INT × X<>Y −` : 9 pas par itération au lieu de 15, 15 lignes au lieu
-  de 21, 29 octets au lieu de 37.
+- **Optimisations** : `MOD` (X ← Y mod X) au lieu de `÷ INT × X<>Y −`
+  (9 pas par boucle au lieu de 15) ; `LBL 00` / `GTO 00` (opcodes courts
+  0xD5 / 0xD0 0x00) au lieu des labels alpha "B" ; le `END` final sert de
+  `RTN`. Total : 14 lignes, 25 octets (contre 21 lignes / 37 octets pour la
+  première version).
 
 ### Tests effectués dans l'émulateur (talent-factory v4.3, CLI `hp41`)
 
@@ -31,7 +33,7 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
 | 7 | 13 | 1 | 1 |
 | 100 | 75 | 25 | 25 |
 
-7/7 conformes (version MOD). Le programme a été injecté dans le state JSON de
-l'émulateur (champ `state.program`, ops `Lbl`/`RclReg`/`Mod`/`StoReg`/
-`XySwap`/`Test(XNeZero)`/`Gto`/`PRX`/`Rtn`) puis lancé par R/S (F5). Sémantique
-vérifiée : `MOD` calcule Y mod X (12 ENTER 8 MOD → 4).
+7/7 conformes (version MOD + LBL 00/GTO 00, END final sans RTN). Le programme
+a été injecté dans le state JSON de l'émulateur (champ `state.program`, ops
+`Lbl`/`RclReg`/`Mod`/`StoReg`/`XySwap`/`Test(XNeZero)`/`Gto`/`PRX`) puis lancé
+par R/S (F5). Sémantique vérifiée : `MOD` calcule Y mod X (12 ENTER 8 MOD → 4).
