@@ -1,0 +1,53 @@
+% ===========================================================================
+% Calendrier perpétuel (jour de la semaine d'une date j/m/a)
+% Source : extrait « Calendrier perpétuel », p. 12.
+% ===========================================================================
+\begin{algorithme}[cal]{Calendrier perpétuel}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Le calendrier perpétuel a pour but de déduire d'une date donnée $j/m/a$ le
+jour de la semaine correspondant $D$. Nous représenterons les jours de la
+semaine ainsi :
+\[
+  \text{LU} = 1,\ \text{MA} = 2,\ \text{ME} = 3,\ \text{JE} = 4,\ \text{VE} = 5,\
+  \text{SA} = 6,\ \text{DI} = 0.
+\]
+La longueur irrégulière en jours de mois successifs est compensée en
+considérant les mois de janvier et février comme les mois 13 et 14 de l'année
+précédente. Il est tenu compte de l'existence de deux calendriers : le
+Julien, valable jusqu'à et y compris le 4/10/1582 (dans une partie de
+l'Europe), le Grégorien, valable du 15/10/1582 à l'an 20000 (idem). Les dates
+entre le 4 et le 15 octobre 1582 n'existent pas.
+
+Le jour de la semaine demandé est le reste de la division par 7 de :
+\[
+  \text{Julien :}\quad
+  D_j = j + \ent{\frac{13m - 2}{5}} + \ent{\frac{5a}{4}},
+\]
+\[
+  \text{Grégorien :}\quad
+  D_g = D_j + 2 - \ent{\frac{a}{100}} + \ent{\frac{a}{400}}
+        - \ent{\frac{a}{40000}}.
+\]
+
+\begin{organigramme}
+  \pas{Mettez $j$ en \sto{1}, $m$ en \sto{2}, $a$ en \sto{3}.}
+  \pas{Posez $k = 10\,000\,a + 100\,m + j$ et mettez $k$ dans \sto{4}.}
+  \pas{Mettez $c = 0$ dans \sto{5}.}
+  \pas{Si $m > 2$, \allezau{cal:date}.}
+  \pas{Additionnez 12 à $m$ dans \sto{2} et soustrayez 1 de $a$ dans
+       \sto{3}.}
+  \pas[cal:date]{Si $k < 15821005$, \allezau{cal:jour}.}
+  \pas{Si $k < 15821015$, proclamez « Date inexistante ! » et arrêt.}
+  \pas{Mettez
+       $c = 2 - \ent{a/100} + \ent{a/400} - \ent{a/40000}$
+       dans \sto{5}.}
+  \pas[cal:jour]{Calculez
+       $b = c + j + \ent{\dfrac{13m - 2}{5}} + \ent{\dfrac{5a}{4}}$.}
+  \pas{Calculez le reste $D$ de la division de $b$ par 7.}
+  \pas{Montrez $D$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

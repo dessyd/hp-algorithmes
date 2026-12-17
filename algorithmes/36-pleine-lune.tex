@@ -1,0 +1,49 @@
+% ===========================================================================
+% Pleine lune
+% Source : extrait « Pleine lune », p. 43.
+% ===========================================================================
+\begin{algorithme}[lune]{Pleine lune}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Ce programme calcule à un jour près la date de la pleine lune pour un mois
+donné $m$ et une année $j$ ($0 \le j \le 2100$). La date trouvée est affichée
+sous la forme ~dd,mmjjjj~ (jour, mois, année).
+
+\begin{organigramme}
+  \pas{Mettez $m$ en \sto{1}, $j$ en \sto{2} et ~0,mmjjjj~ en \sto{0}.}
+  \pas{Si $m < 3$, soustrayez 1 à $j$ dans \sto{2}.}
+  \pas{Prenez $d = 0$ en \sto{3} ; si $j < 1583$, \allezau{lune:greg}.}
+  \pas{Prenez $d = 13$ en \sto{3} et $J = 1900$ en \sto{4}.}
+  \pas[lune:cent]{Si $j \ge J$, \allezau{lune:greg}.}
+  \pas{Otez 1 à $d$ dans \sto{3} et 100 à $J$ dans \sto{4},
+       \allezau{lune:cent}.}
+  \pas[lune:greg]{$a$ et $b$ sont le quotient et le reste de la division de
+       $j + 4712$ par 76.}
+  \pas{Soustrayez $\ent{a/4}$ à $d$ dans \sto{3}.}
+  \pas{$x$ et $r$ sont le quotient et le reste de la division de $b$ par 4 ;
+       placez $x$ et $r$ en \sto{5}, \sto{6}.}
+  \pas{Calculez
+       $y = \ent{\dfrac{3\left(x + \ent{\frac{x}{10}}\right) + 1}{4} + 15x + 9}$.}
+  \pas{Remplacez $y$ par $y \bmod 30$ et mettez $y$ en \sto{5}.}
+  \pas{$k$ et $n$ sont le quotient et le reste de la division de $y$ par 10.}
+  \pas{Placez $L = n - r$ en \sto{6}.}
+  \pas{Calculez $z = 11k + 9 - y$.}
+  \pas{Placez $K = z \bmod 3$ en \sto{7}.}
+  \pas{Si $L \ge 0$, \allezau{lune:mod3}.}
+  \pas{Ajoutez 10 à $L$ en \sto{6}.}
+  \pas{Si $K = 2$, prenez alors $K = 0$ en \sto{7}.}
+  \pas[lune:mod3]{Calculez $M = (K + L) \bmod 3$.}
+  \pas{Calculez $h = 10M + L$.}
+  \pas{Si $h = 0$, prenez alors $h = 30$.}
+  \pas{Additionnez $h$ à $d$ en \sto{3}.}
+  \pas{Calculez $t = M - 2$.}
+  \pas{Si $t \le 0$, ajoutez 12 à $t$.}
+  \pas{Si $t \le 6$, remplacez $t$ par $2\ent{t/2}$.}
+  \pas{Additionnez $45 - t$ à $d$ dans \sto{3}.}
+  \pas{Remplacez $d$ par $d \bmod 30$.}
+  \pas{Montrez la date de la pleine lune (~dd,mmjjjj~) et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

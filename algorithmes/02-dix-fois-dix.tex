@@ -1,0 +1,44 @@
+% ===========================================================================
+% Dix fois dix — produit exact de deux nombres de 10 chiffres
+% Source : extrait « Dix fois dix », p. 3.
+% ===========================================================================
+\begin{algorithme}[dix]{Dix fois dix}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour obtenir le produit exact de deux nombres naturels $A$ et $B$, chacun
+avec au maximum 10 chiffres (le nombre de chiffres que l'afficheur peut
+contenir), on considère $A$ et $B$ comme des sommes
+\[
+  A = 10^{5} a_{1} + a_{0} \quad (a_{0} < 10^{5}), \qquad
+  B = 10^{5} b_{1} + b_{0} \quad (b_{0} < 10^{5})
+\]
+et l'on applique la règle de distribution. On calcule successivement :
+\[
+  P = a_{0} b_{0} = 10^{5} p_{1} + p_{0},
+\]
+\[
+  Q = a_{0} b_{1} + a_{1} b_{0} + p_{1} = 10^{5} q_{1} + q_{0},
+\]
+\[
+  R = a_{1} b_{1} + q_{1}, \qquad S = 10^{5} q_{0} + p_{0},
+\]
+et l'on montre les deux parties $R$ et $S$ du résultat $10^{10} R + S$.
+
+\begin{organigramme}
+  \pas{Calculez quotient et reste, $a_{1}$ et $a_{0}$, de la division de $A$
+       par $10^{5}$ et conservez-les dans \sto{0} et \sto{1}.}
+  \pas{Calculez quotient et reste, $b_{1}$ et $b_{0}$, de la division de $B$
+       par $10^{5}$ et conservez-les dans \sto{2} et \sto{3}.}
+  \pas{Calculez $P = a_{0} b_{0}$.}
+  \pas{Calculez quotient et reste, $p_{1}$ et $p_{0}$, de la division de $P$
+       par $10^{5}$ et conservez-les dans \sto{4} et \sto{5}.}
+  \pas{Calculez $Q = a_{0} b_{1} + a_{1} b_{0} + p_{1}$.}
+  \pas{Calculez quotient et reste, $q_{1}$ et $q_{0}$, de la division de $Q$
+       par $10^{5}$ et conservez-les dans \sto{6} et \sto{7}.}
+  \pas{Calculez et montrez $R = a_{1} b_{1} + q_{1}$ (pause).}
+  \pas{Calculez et montrez $S = 10^{5} q_{0} + p_{0}$ (arrêt).}
+\end{organigramme}
+
+\end{algorithme}

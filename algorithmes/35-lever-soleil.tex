@@ -1,0 +1,74 @@
+% ===========================================================================
+% Lever du soleil (culmination, lever et coucher du soleil)
+% Source : extrait « Lever du soleil », p. 42.
+% ===========================================================================
+\begin{algorithme}[sole]{Lever du soleil}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Ce programme calcule, à partir de la longitude $\lambda$, de la latitude
+$\varphi$ et de la zone horaire $z$ d'un lieu, et ceci pour chaque date
+dans la période 1900--2100, le moment où le soleil culmine, le coucher et
+le lever du soleil :
+\[
+  D_0 = \ent{365{,}25\,a} + \ent{30{,}6\,(m+1)} + j, \qquad
+  D = D_0 - 723\,258 - \frac{\lambda}{360},
+\]
+\[
+  \text{culmination : } z + \frac{x - \lambda}{15}, \qquad
+  \text{lever : } z + \frac{x - \lambda - h}{15}, \qquad
+  \text{coucher : } z + \frac{x - \lambda + h}{15}
+\]
+(sous forme HMS), où $x$ et $h$ sont fournis par le sous-programme E
+appliqué à $D$, à $D' = D - \Delta D$ et à $D'' = D + \Delta D$, avec
+$\Delta D = \dfrac{h}{360}$.
+
+\begin{organigramme}
+  \pas{Mettez la longitude $\lambda$, la latitude $\varphi$ et la zone
+       horaire $z$ dans \sto{1}, \sto{2}, \sto{3} (en degrés décimaux).}
+  \pas{Placez les éléments de la date $j$, $m$, $a$ (jour, mois, année)
+       dans \sto{4}, \sto{5}, \sto{6}.}
+  \pas{Si $m < 3$, remplacez $a$ par $a - 1$ dans \sto{6} et $m$ par
+       $m + 12$ dans \sto{5}.}
+  \pas{Calculez $D_0 = \ent{365{,}25\,a} + \ent{30{,}6\,(m+1)} + j$.}
+  \pas{Calculez $D = D_0 - 723\,258 - \dfrac{\lambda}{360}$ et mettez $D$
+       dans \sto{4}.}
+  \pas{Envoyez $D$ vers le sous-programme E.}
+  \pas{Mettez $\Delta D = \dfrac{h}{360}$ dans \sto{0}.}
+  \pas{Montrez le moment de culmination $z + \dfrac{x - \lambda}{15}$
+       (sous forme HMS).}
+  \pas{Envoyez $D' = D - \Delta D$ vers le sous-programme E.}
+  \pas{Montrez le moment du lever du soleil
+       $z + \dfrac{x - \lambda - h}{15}$ (sous forme HMS).}
+  \pas{Envoyez $D'' = D + \Delta D$ vers le sous-programme E.}
+  \pas{Montrez le moment du coucher du soleil
+       $z + \dfrac{x - \lambda + h}{15}$ (sous forme HMS) et arrêt.}
+\end{organigramme}
+
+\sousprogramme{E}
+\begin{organigramme}
+  \pas{Calculez, pour $D$, les nombres
+       $M = 357{,}7158 + 0{,}9856\,D$ et
+       $\theta = 280{,}3120 + 0{,}985647\,D$ ; mettez-les en \sto{5},
+       \sto{6}.}
+  \pas{Calculez
+       $K = \dfrac{\sin M}{29{,}91} + \dfrac{\sin 2M}{2865}$
+       et mettez $K$ en \sto{5}.}
+  \pas{Transformez $K$ en radians et trouvez $K_r$.}
+  \pas{Mettez $\theta = \theta + K_r$ dans \sto{6} et
+       $\varepsilon = 23{,}44$ dans \sto{7}.}
+  \pas{Calculez
+       $u = \sin(2\theta)\,\tan^{2}\!\dfrac{\varepsilon}{2}
+           - \dfrac{1}{2}\,\sin(4\theta)\,\tan^{4}\!\dfrac{\varepsilon}{2}$.}
+  \pas{Calculez $-g = K - u$ et $x_r = \pi - g$.}
+  \pas{Transformez $x_r$ en degrés et trouvez $x$ ; mettez $x$ en \sto{5}.}
+  \pas{Calculez $\sin\delta = \sin\theta \cdot \sin\varepsilon$ (en \sto{6})
+       et $\cos\delta$ (en \sto{7}).}
+  \pas{Calculez
+       $\cos h = \dfrac{-\sin 50' - \sin\varphi \cdot \sin\delta}
+                       {\cos\varphi \cdot \cos\delta}$.}
+  \pas{Mettez $h$ en \sto{6} et retournez au programme principal.}
+\end{organigramme}
+
+\end{algorithme}

@@ -1,0 +1,49 @@
+% ===========================================================================
+% Prisme
+% Source : extrait « Prisme », p. 46.
+% ===========================================================================
+\begin{algorithme}[prism]{Prisme}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour un prisme d'angle au sommet $A$ et d'indice de réfraction $n$, si un des
+angles $i_0$ (incidence), $r$ (réfraction à la première face), $i$ (incidence
+à la seconde face), $r_0$ (réfraction émergente) ou $D$ (déviation totale) est
+connu, on peut calculer les autres en employant le système :
+\[
+  r + i = A, \qquad r_0 + i_0 = A + D, \qquad
+  \sin i_0 = n \sin r, \qquad \sin r_0 = n \sin i,
+\]
+l'angle $A$ et l'indice de réfraction $n$ étant donnés.
+
+\begin{organigramme}
+  \pas{Placez le $A$ et le $n$ donnés en \sto{1}, \sto{2}.}
+  \pas{Suivant que $i_0$, $r$, $i$, $r_0$ ou $D$ est connu, allez au
+       \pasref{prism:i0}, au \pasref{prism:r}, au \pasref{prism:i}, au
+       \pasref{prism:r0} ou au \pasref{prism:D}.}
+  \pas[prism:i0]{Placez $i_0$ en \sto{3}.}
+  \pas{Calculez $r$ tel que $\sin r = \dfrac{\sin i_0}{n}$ et placez $r$
+       en \sto{4}.}
+  \pas{Calculez $i = A - r$ et placez $i$ en \sto{5}.}
+  \pas{Calculez $r_0$ tel que $\sin r_0 = n \sin i$ et placez $r_0$
+       en \sto{6}.}
+  \pas{Calculez $D = r_0 + i_0 - A$ et placez $D$ en \sto{7}.}
+  \pas{Visualisez $i_0$, $r$, $i$, $r_0$ et $D$ de \sto{3}, \sto{4}, \sto{5},
+       \sto{6}, \sto{7} et arrêt.}
+  \pas[prism:r]{Placez $r$ en \sto{4}.}
+  \pas{Calculez $i_0$ tel que $\sin i_0 = n \sin r$ et \allezau{prism:i0}.}
+  \pas[prism:i]{Placez $i$ en \sto{5}.}
+  \pas{Calculez $r = A - i$ et \allezau{prism:r}.}
+  \pas[prism:r0]{Placez $r_0$ en \sto{6}.}
+  \pas{Calculez $i$ tel que $\sin i = \dfrac{\sin r_0}{n}$ et
+       \allezau{prism:i}.}
+  \pas[prism:D]{Placez $D$ en \sto{7}.}
+  \pas{Calculez $i_0$ en employant l'équation $f(i_0) = r_0 + i_0 - A - D = 0$,
+       pour laquelle
+       $f'(i_0) = 1 - \dfrac{\cos i \cdot \cos i_0}{\cos r \cdot \cos r_0}$
+       (voir le programme de résolution d'une équation).}
+  \pas{\allezau{prism:i0}.}
+\end{organigramme}
+
+\end{algorithme}

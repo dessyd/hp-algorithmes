@@ -1,0 +1,42 @@
+% ===========================================================================
+% Le plus grand commun diviseur (algorithme d'Euclide)
+% Source : extrait « Le plus grand commun diviseur », pp. 1–2.
+% ===========================================================================
+\begin{algorithme}[pgcd]{Le plus grand commun diviseur}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Le calcul du plus grand commun diviseur $D = \mathrm{PGCD}(a, b)$ de deux
+nombres naturels $a$ et $b$ est basé sur la propriété suivante : si $r$ est
+le reste de la division de $a$ par $b$,
+\[
+  \text{si } r = 0 \text{ alors } D = b, \qquad
+  \text{si } r > 0 \text{ alors } D = \mathrm{PGCD}(b, r).
+\]
+Dans le dernier cas, le calcul du PGCD du couple $(a, b)$ se réduit au
+calcul du couple $(b, r)$, qui contient des nombres plus petits : en
+continuant ainsi, on finira par obtenir une division sans reste.
+
+Pour les organigrammes dessinés, on emploie les conventions suivantes : un
+cercle indique le début ou la fin, un rectangle une série d'instructions à
+exécuter à ce moment, un losange un test conditionnel (la réponse au test
+est toujours OUI ou NON) et une flèche donne l'ordre d'exécution.
+
+\begin{organigramme}
+  \pas{Mettez $a$ en \sto{1} et $b$ en \sto{2}.}
+  \pas[pgcd:boucle]{Calculez $q = \ent{\frac{a}{b}}$ et $r = a - bq$.}
+  \pas{Remplacez $a$ par $b$ dans \sto{1}.}
+  \pas{Remplacez $b$ par $r$ dans \sto{2}.}
+  \pas{Si $r \ne 0$, \allezau{pgcd:boucle}.}
+  \pas{Montrez $D$ de \sto{1} et arrêt.}
+\end{organigramme}
+
+\note{Le source propose d'abord un organigramme succinct de cinq pas (où le
+remplacement de $a$ par $b$ est omis), puis l'organigramme complet reproduit
+ci-dessus ; il fournit en outre un listing BASIC de neuf lignes
+(\texttt{LBL "PGCD"} ; \texttt{MOD} ; \texttt{LASTX} ; \texttt{X<>Y} ;
+\texttt{X\#0?} ; \texttt{GTO 00} ; \texttt{X<>Y} ; \texttt{END}) réalisant le
+même algorithme directement sur la pile.}
+
+\end{algorithme}

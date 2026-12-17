@@ -1,0 +1,43 @@
+% ===========================================================================
+% Le nombre e à plus de 10 chiffres
+% Source : extrait « Le nombre e à plus de 10 chiffres », pp. 19–20.
+% ===========================================================================
+\begin{algorithme}[exp]{Le nombre $e$ à plus de 10 chiffres}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+En introduisant 1 et en appuyant sur la touche $e^{x}$, on trouve
+$e = 2{,}718281828$ (10 chiffres).
+
+Pour trouver plus de chiffres, on emploie le développement en série :
+\[
+  e = 2 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \frac{1}{5!} + \dots
+\]
+Nous allons calculer, en supprimant le signe décimal, les termes
+consécutifs et leurs sommes avec 18 chiffres.
+
+\begin{organigramme}
+  \pas{Commencez par introduire les deux parties de la somme initiale :
+       $S = 2 \cdot 10^{9}$ et $s = 0$ dans \sto{1} et \sto{2} ; puis les
+       deux parties du terme initial : $T = 10^{9}$ et $t = 0$ dans
+       \sto{3} et \sto{4}. Mettez $i = 1$ dans \sto{I}.}
+  \pas[exp:boucle]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Cherchez le quotient $q$ et le reste $r$ de la division de $T$ par $i$.}
+  \pas{Remplacez $T$ par $q$ et ajoutez $q$ à $S$.}
+  \pas{Ajoutez $10^{8} \cdot r$ à $t$.}
+  \pas{Cherchez le quotient $q$ de la division de $t$ par $i$.}
+  \pas{Remplacez $t$ par $q$ et ajoutez $q$ à $s$.}
+  \pas{Cherchez le quotient $q$ et le reste $r$ de la division de $s$
+       par $10^{8}$.}
+  \pas{Remplacez $s$ par $r$ et ajoutez $q$ à $S$.}
+  \pas{Si $T + t > 1$, \allezau{exp:boucle}.}
+  \pas[exp:fin]{Montrez $S$ et $s$ et arrêt.}
+\end{organigramme}
+
+Il faut trouver $S = 2718281828$ et $s = 45904524$, donc
+\[
+  e = 2{,}71828182845904524.
+\]
+
+\end{algorithme}

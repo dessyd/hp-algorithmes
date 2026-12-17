@@ -1,0 +1,45 @@
+% ===========================================================================
+% Calcul d'un déterminant
+% Source : extrait « Calcul d'un déterminant », p. 14.
+% ===========================================================================
+\begin{algorithme}[det]{Calcul d'un déterminant}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous nous limitons au calcul d'un déterminant d'ordre 4 :
+\[
+\begin{pmatrix}
+  a_{1}  & a_{2}  & a_{3}  & a_{4}  \\
+  a_{5}  & a_{6}  & a_{7}  & a_{8}  \\
+  a_{9}  & a_{10} & a_{11} & a_{12} \\
+  a_{13} & a_{14} & a_{15} & a_{16}
+\end{pmatrix}
+\]
+En remplaçant une rangée par $1, 0, 0, 0$, on peut également calculer un
+déterminant d'ordre 3. La méthode est la triangulation, c'est-à-dire la
+réduction du déterminant à un déterminant triangulaire équivalent.
+
+\begin{organigramme}
+  \pas{Mettez les 16 éléments dans 16 mémoires, par exemple \sto{1},
+       \sto{2}, \dots, \sto{16} ; on les désignera en abrégé par
+       $a_{1}, a_{2}, \dots, a_{16}$.}
+  \pas{Mettez aussi $a_{1}$ dans \sto{0} et divisez $a_{2}$, $a_{3}$,
+       $a_{4}$ par $a_{1}$.}
+  \pas{Soustrayez $a_{2} a_{5}$ de $a_{6}$, $a_{3} a_{5}$ de $a_{7}$ et
+       $a_{4} a_{5}$ de $a_{8}$.}
+  \pas{Multipliez $a_{6}$ par $a_{0}$ et divisez $a_{7}$ et $a_{8}$
+       par $a_{6}$.}
+  \pas{Soustrayez $a_{2} a_{9}$ de $a_{10}$, $a_{3} a_{9}$ de $a_{11}$,
+       $a_{4} a_{9}$ de $a_{12}$, $a_{2} a_{13}$ de $a_{14}$,
+       $a_{3} a_{13}$ de $a_{15}$ et $a_{4} a_{13}$ de $a_{16}$.}
+  \pas{Soustrayez $a_{7} a_{10}$ de $a_{11}$, $a_{8} a_{10}$ de $a_{12}$,
+       $a_{7} a_{14}$ de $a_{15}$ et $a_{8} a_{14}$ de $a_{16}$.}
+  \pas{Multipliez $a_{11}$ par $a_{0}$ et divisez $a_{12}$ par $a_{11}$.}
+  \pas{Soustrayez $a_{12} a_{15}$ de $a_{16}$.}
+  \pas{Multipliez $a_{0}$ par $a_{16}$ : la valeur du déterminant se
+       trouve en $a_{0}$.}
+  \pas[det:fin]{Montrez $a_{0}$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

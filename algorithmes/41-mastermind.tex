@@ -1,0 +1,51 @@
+% ===========================================================================
+% Mastermind (étendu)
+% Source : extrait « Mastermind (étendu) », p. 49.
+% ===========================================================================
+\begin{algorithme}[mast]{Mastermind (étendu)}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Après que MAC (la machine) a choisi un nombre $X$ de $n$ chiffres tous dans
+l'intervalle $[1, m]$ (voir programme précédent), l'utilisateur doit trouver ce
+nombre en mettant une série de nombres $T$ de $n$ chiffres dans la machine.
+MAC donne après chaque nombre test les informations suivantes : $r$, $g$, où
+$r$ est le nombre de chiffres de $T$ exacts (c'est-à-dire exacts et à la bonne
+place) et $g$ le nombre de chiffres exacts mais pas à la bonne place.
+Exemples :
+\[
+  X = 123,\ T = 145 \Rightarrow r,g = 1,0; \qquad
+  X = 11222,\ T = 33111 \Rightarrow r,g = 0,2; \qquad
+  X = 11122,\ T = 33311 \Rightarrow r,g = 0,2.
+\]
+L'organigramme montre comment MAC trouve $r$ et $g$. On suppose $n$, $m$ et
+$X$ déjà placés en \sto{1}, \sto{2}, \sto{3}.
+
+\begin{organigramme}
+  \pas{Mettez le $T$ choisi dans \sto{4}.}
+  \pas{Mettez $X$ de \sto{3} également en \sto{5} et continuez avec ce
+       $X$.}
+  \pas{Prenez $S = 0$ dans \sto{6}.}
+  \pas{Prenez $Y = 0$ dans \sto{7}.}
+  \pas{Prenez $P = 0$ dans \sto{8} ($P$ recevra les deux chiffres $r$ et
+       $g$).}
+  \pas[mast:chiffres]{Prenez $t = T \bmod 10$ (dernier chiffre de $T$) et
+       remplacez $T$ par $\ent{T/10}$ dans \sto{4}.}
+  \pas{Prenez $x = X \bmod 10$ (dernier chiffre de $X$) et remplacez $X$ par
+       $\ent{X/10}$ dans \sto{5}.}
+  \pas{Si $x = t$, ajoutez 1 à $P$ dans \sto{8} et \allezau{mast:test}.}
+  \pas{Ajoutez $10^{t}$ à $S$ en \sto{6}.}
+  \pas{Ajoutez $10^{x}$ à $Y$ en \sto{7}.}
+  \pas[mast:test]{Si $X \ne 0$, \allezau{mast:chiffres}.}
+  \pas[mast:restes]{Prenez $s = S \bmod 10$ (dernier chiffre de $S$) et
+       remplacez $S$ par $\ent{S/10}$ dans \sto{6}.}
+  \pas{Prenez $y = Y \bmod 10$ (dernier chiffre de $Y$) et remplacez $Y$ par
+       $\ent{Y/10}$ dans \sto{7}.}
+  \pas{Prenez $k = \min(s, y)$ et ajoutez $\dfrac{k}{10}$ à $P$ dans
+       \sto{8}.}
+  \pas{Si $Y \ne 0$, \allezau{mast:restes}.}
+  \pas{Visualisez $P$ ($r$, $g$) et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

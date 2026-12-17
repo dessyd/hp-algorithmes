@@ -1,0 +1,53 @@
+% ===========================================================================
+% Polynôme à racines données
+% Source : extrait « Polynôme à racines données », p. 17.
+% ===========================================================================
+\begin{algorithme}[rac]{Polynôme à racines données}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Le polynôme
+\[
+  P(x) = (x - a)(x - b) \dots (x - m)
+\]
+a pour racines $a, b, \dots, m$ et est le produit des facteurs $x - a$,
+$x - b$, \dots, $x - m$. Posons
+\[
+  P_{1}(x) = x^{k} + a_{1} x^{k-1} + \dots + a_{k-1} x + a_{k}
+\]
+et
+\[
+  P_{2}(x) = x^{k+1} + b_{1} x^{k} + \dots + b_{k} x + b_{k+1},
+\]
+$P_{2}$ ayant été trouvé en multipliant $P_{1}$ par $x - a$. On trouve les
+relations :
+\[
+  b_{i} = a_{i} - a\, a_{i-1} \qquad (i = 1, 2, \dots, k+1)
+\]
+avec $a_{0} = 1$ et $a_{k+1} = 0$. Si l'on commence par $P_{1} = 1$, on
+trouve ainsi $P_{2} = (x - a)$ ; si l'on remplace $P_{1}$ par ce $P_{2}$,
+on trouve un nouveau $P_{2} = (x - a)(x - b)$, etc.
+
+\begin{organigramme}
+  \pas{Mettez toutes les mémoires (registres) à zéro.}
+  \pas{Prenez $a_{0} = 1$ dans \sto{0} et $k = 0$ dans \sto{E}.}
+  \pas[rac:racine]{Mettez la racine donnée $a$ dans \sto{D}.}
+  \pas{Additionnez 1 à $k$ dans \sto{E}.}
+  \pas{Prenez $i = k$ dans \sto{I}.}
+  \pas[rac:coeff]{Soustrayez $a\, a_{i-1}$ de $a_{i}$ dans \sto{i}.}
+  \pas{Soustrayez 1 de $i$ dans \sto{I}.}
+  \pas{Si $i \ne 0$, \allezau{rac:coeff}.}
+  \pas{Si $i = 0$, passez au pas suivant.}
+  \pas{S'il y a encore une racine, \allezau{rac:racine}.}
+  \pas[rac:fin]{Les coefficients du polynôme trouvé se trouvent dans
+       \sto{0}, \sto{1}, \dots, \sto{k} ($k$ est le degré du polynôme) ;
+       montrez-les avec l'instruction PAUSE et arrêt après le dernier.}
+\end{organigramme}
+
+\note{Le pas 9 du texte source porte « Si $i = 0$, arrêt », ce qui est
+manifestement une coquille : le programme se poursuit au pas 10 tant qu'il
+reste des racines ; l'arrêt n'intervient qu'après le dernier coefficient
+affiché (pas 11).}
+
+\end{algorithme}

@@ -1,0 +1,50 @@
+% ===========================================================================
+% Orbite d'une planète (anomalies, rayon vecteur, vitesse)
+% Source : extrait « Orbite d'une planète », pp. 40–41.
+% ===========================================================================
+\begin{algorithme}[orb]{Orbite d'une planète}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Si la moitié du grand axe $a$, l'excentricité $e$, la période $T$ et le
+moment $\tau$ de passage au périhélie d'une planète sont connus, ce
+programme permet, pour chaque instant $t$, de calculer l'anomalie moyenne
+$M$, l'anomalie excentrique $E$, l'anomalie vraie $u$, le rayon $r$ ainsi
+que la vitesse locale $v$ :
+\[
+  n = \frac{2\pi}{T}, \qquad \mu = n^{2} a^{3}, \qquad
+  K = \sqrt{\frac{1+e}{1-e}}, \qquad M = n\,(t - \tau),
+\]
+\[
+  E - e \sin E = M \quad \text{(équation de Kepler)}, \qquad
+  \tan\frac{u}{2} = K \tan\frac{E}{2},
+\]
+\[
+  r = a\,(1 - e \cos E), \qquad
+  v^{2} = \mu\left( \frac{2}{r} - \frac{1}{a} \right).
+\]
+
+\begin{organigramme}
+  \pas{Placez $a$, $e$, $T$, $\tau$ en \sto{1}, \sto{2}, \sto{3}, \sto{4}.}
+  \pas{Remplacez $T$ par $n = \dfrac{2\pi}{T}$ en \sto{3}.}
+  \pas{Placez $\mu = n^{2} a^{3}$ en \sto{5}.}
+  \pas{Placez $K = \sqrt{\dfrac{1+e}{1-e}}$ en \sto{6}.}
+  \pas[orb:temps]{Placez le $t$ choisi en \sto{0}.}
+  \pas{Remplacez $t$ par $M = n\,(t - \tau)$ en \sto{0}.}
+  \pas{Calculez $E$ en employant l'équation de Kepler
+       $E - e \sin E = M$ ; placez $E$ en \sto{7}.}
+  \pas{Calculez $u$ par $\tan\dfrac{u}{2} = K \tan\dfrac{E}{2}$ et
+       visualisez $u$.}
+  \pas{Calculez $r = a\,(1 - e \cos E)$ et visualisez $r$.}
+  \pas{Calculez $v$ par
+       $v^{2} = \mu\left(\dfrac{2}{r} - \dfrac{1}{a}\right)$ et visualisez
+       $v$.}
+  \pas{Pour tout nouveau $t$, \allezau{orb:temps}.}
+\end{organigramme}
+
+\note{La résolution de l'équation de Kepler $E - e\sin E = M$ est confiée
+      au programme de résolution d'une équation (voir le chapitre
+      correspondant).}
+
+\end{algorithme}

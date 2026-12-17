@@ -1,0 +1,36 @@
+% ===========================================================================
+% Calcul avec fractions (somme et produit, résultat simplifié)
+% Source : extrait « Calcul avec fractions », p. 4.
+% ===========================================================================
+\begin{algorithme}[frac]{Calcul avec fractions}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+La somme de deux fractions $\frac{a}{b}$ et $\frac{c}{d}$, avec des
+numérateurs et dénominateurs entiers, est
+\[
+  \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd},
+\]
+et le produit est
+\[
+  \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}.
+\]
+Il faut simplifier les deux résultats : pour ce faire, on divise le
+numérateur et le dénominateur par leur PGCD. La soustraction et la
+division de deux fractions peuvent être ramenées facilement à une addition
+et à une multiplication.
+
+\begin{organigramme}
+  \pas{Mettez les données $a$, $b$, $c$, $d$ dans \sto{1}, \sto{2},
+       \sto{3} et \sto{4}.}
+  \pas{Si le produit est demandé, \allezau{frac:produit}.}
+  \pas{Calculez $t = ad + bc$ et mettez $t$ dans \sto{5}.}
+  \pas{\allezau{frac:commun}.}
+  \pas[frac:produit]{Calculez $t = ac$ et mettez $t$ dans \sto{5}.}
+  \pas[frac:commun]{Calculez $n = bd$ et mettez $n$ dans \sto{6}.}
+  \pas{Cherchez le PGCD $D$ de $t$ et $n$ (voir l'algorithme « PGCD »).}
+  \pas{Montrez $\frac{t}{D}$ et $\frac{n}{D}$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

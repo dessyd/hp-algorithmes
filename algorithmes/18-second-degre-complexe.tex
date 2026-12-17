@@ -1,0 +1,64 @@
+% ===========================================================================
+% Équation du second degré à coefficients complexes
+% Source : extrait « Equation du second degré à coefficients complexes »,
+%          p. 19.
+% ===========================================================================
+\begin{algorithme}[deg2]{Équation du second degré à coefficients complexes}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour résoudre l'équation du second degré
+\[
+  A z^{2} + B z + C = 0, \qquad
+  A = a_{1} + i a_{2},\quad B = b_{1} + i b_{2},\quad C = c_{1} + i c_{2},
+\]
+on élimine $A$ par division. Les coefficients $E$, $F$ de la nouvelle
+équation
+\[
+  z^{2} + E z + F = 0
+\]
+seront calculés par la trigonométrie (employer la touche coordonnées
+polaires). Le discriminant est maintenant le nombre complexe
+$D = E^{2} - 4F$ et les racines sont données par
+\[
+  z = \frac{1}{2}\left(-E \pm \sqrt{D}\right).
+\]
+
+\begin{organigramme}
+  \pas{Mettez les nombres $a_{1}, a_{2}, b_{1}, b_{2}, c_{1}, c_{2}$ dans
+       \sto{1}, \sto{2}, \dots, \sto{6}.}
+  \pas{Calculez à partir de $a_{1}$ et $a_{2}$ les nombres $a$ et $\alpha$
+       pour lesquels
+       $a_{1} + i a_{2} = a(\cos\alpha + i\sin\alpha)$
+       (touche coordonnées polaires) et mettez $a$ et $\alpha$ à la place
+       de $a_{1}$ et $a_{2}$ dans \sto{1} et \sto{2}.}
+  \pas{Calculez à partir de $b_{1}$ et $b_{2}$ le $b$ et le $\beta$
+       correspondants.}
+  \pas{Calculez $e = \frac{b}{a}$ et
+       $\varepsilon = \beta - \alpha + 180^{\circ}$.}
+  \pas{Transformez $e$ et $\varepsilon$ en coordonnées cartésiennes
+       $e_{1}$ et $e_{2}$ (de $-E$) et mettez ces nombres dans \sto{3}
+       et \sto{4}.}
+  \pas{Calculez à partir de $e^{2}$ et $2\varepsilon$ les coordonnées
+       rectangulaires $K_{1}$ et $K_{2}$ de $E^{2}$ et mettez-les dans
+       \sto{7} et \sto{8}.}
+  \pas{Calculez à partir de $c_{1}$ et $c_{2}$ le $c$ et le $\gamma$
+       correspondants.}
+  \pas{Calculez $f = \frac{c}{a}$ et $\varphi = \gamma - \alpha$.}
+  \pas{Transformez $4f$ et $\varphi$ en coordonnées rectangulaires
+       $4f_{1}$ et $4f_{2}$ (de $4F$) et soustrayez les coordonnées de même
+       nom contenues dans \sto{7} et \sto{8}.}
+  \pas[deg2:racine]{Transformez les coordonnées rectangulaires $d_{1}$ et
+       $d_{2}$ (de $D$, dans \sto{7} et \sto{8}) en coordonnées polaires
+       $d$ et $\delta$ ; remplacez $d$ par $\sqrt{d}$ et $\delta$ par
+       $\frac{\delta}{2}$ ; retransformez ces nombres en coordonnées
+       rectangulaires $m_{1}$ et $m_{2}$ (de $\sqrt{D}$) et mettez-les dans
+       \sto{1} et \sto{2}.}
+  \pas{Montrez les composantes de la première racine :
+       $\frac{e_{1} + m_{1}}{2}$ ; $\frac{e_{2} + m_{2}}{2}$.}
+  \pas[deg2:fin]{Montrez les composantes de la deuxième racine :
+       $\frac{e_{1} - m_{1}}{2}$ ; $\frac{e_{2} - m_{2}}{2}$, et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

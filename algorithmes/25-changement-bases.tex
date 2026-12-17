@@ -1,0 +1,48 @@
+% ===========================================================================
+% Changement de bases
+% Source : extrait « Changement de bases », pp. 28–29.
+% ===========================================================================
+\begin{algorithme}[base]{Changement de bases}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+L'organigramme ci-dessous permet d'écrire un nombre naturel $N$, écrit
+dans une base $g_1$ (p. ex. $12\,041\,144\,201$), dans une autre base
+(p. ex. $7\,08\,06\,08\,13\,16$). Un rôle important est dévolu, pour
+chaque $g$, à la puissance de 10
+\[
+  G = 10^{\,1 + \ent{\log_{10}(g - 1)}}
+\]
+qui compte le nombre de chiffres des groupes de chiffres dans les deux
+versions de $N$. L'input est $N$, $g_1$, $g_2$ ; l'output est $N'$.
+
+\begin{organigramme}
+  \pas{Placez $g_2$, $g_1$, $G_1$, $N$ respectivement dans \sto{0},
+       \sto{1}, \sto{2}, \sto{3}.}
+  \pas{Prenez $n = 0$ dans \sto{4} (notation de $N$ en base 10).}
+  \pas{Prenez $m = 1$ dans \sto{5} (facteur à utiliser).}
+  \pas[base:testN]{Si $N = 0$, \allezau{base:phase2}.}
+  \pas{Calculez le quotient $q$ et le reste $r$ de la division de $N$ par $G_1$.}
+  \pas{Remplacez $N$ par $q$ dans \sto{3}.}
+  \pas{Ajoutez $r \cdot m$ à $n$ dans \sto{4}.}
+  \pas{Remplacez $m$ par $m \cdot g_1$ dans \sto{5}.}
+  \pas{\allezau{base:testN}.}
+  \pas[base:phase2]{Mettez $G_2$, $g_2$, $n$ respectivement dans \sto{1},
+       \sto{2}, \sto{3}.}
+  \pas{Prenez $N' = 0$ dans \sto{4} (notation de $n$ en base $g_2$).}
+  \pas{Prenez $m = 1$ dans \sto{5} (facteur à utiliser).}
+  \pas[base:testn]{Si $n = 0$, \allezau{base:fin}.}
+  \pas{Calculez le quotient $q$ et le reste $r$ de la division de $n$ par $g_2$.}
+  \pas{Remplacez $n$ par $q$ dans \sto{3}.}
+  \pas{Ajoutez $r \cdot m$ à $N'$ dans \sto{4}.}
+  \pas{Remplacez $m$ par $m \cdot G_2$ dans \sto{5}.}
+  \pas{\allezau{base:testn}.}
+  \pas[base:fin]{Montrez $N'$ et arrêt.}
+\end{organigramme}
+
+\note{Le pas 18 de la source renvoie « à la ligne 11 » ; il s'agit
+manifestement du test du pas \pasref{base:testn}, sinon la boucle
+repartirait à zéro à chaque itération.}
+
+\end{algorithme}

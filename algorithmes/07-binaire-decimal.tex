@@ -1,0 +1,44 @@
+% ===========================================================================
+% Système binaire et décimal (conversion d'un système de numération à l'autre)
+% Source : extrait « Système binaire et décimal », pp. 7–8.
+% ===========================================================================
+\begin{algorithme}[bin]{Système binaire et décimal}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour convertir un nombre naturel $N$, écrit dans le système décimal (binaire),
+en un nombre $n$, égal dans le système binaire (décimal), on pose
+\[
+  A = 10,\ B = 2 \quad (\text{de 10 vers 2}), \qquad
+  A = 2,\ B = 10 \quad (\text{de 2 vers 10}).
+\]
+Les chiffres successifs s'obtiennent par des divisions successives par $B$ en
+négligeant la partie décimale ; à côté de chaque quotient figurent le reste
+$r$ de la division et un numéro $i$ :
+\[
+  r = N - B\,\ent{\frac{N}{B}}, \qquad N \leftarrow \ent{\frac{N}{B}}.
+\]
+Le nombre converti $n$ est la somme des $r_{i}\,A^{i}$ (somme des puissances
+$A^{i}$ pour lesquelles $r = 1$ lorsque $B = 2$) ; par exemple
+$149_{10} = 10010101_{2}$. On peut donc établir un organigramme commun aux
+deux conversions.
+
+\begin{organigramme}
+  \pas{Mettez $N$ dans \sto{1} et $n = 0$ dans \sto{2}.}
+  \pas{Selon le sens de la conversion : si vous allez de 10 vers 2, prenez
+       $A = 10$, $B = 2$ ; si vous allez de 2 vers 10, prenez $A = 2$,
+       $B = 10$.}
+  \pas{Mettez $A$ en \sto{3}, $B$ en \sto{4}.}
+  \pas{Mettez $i = 0$ en \sto{5}.}
+  \pas[bin:div]{Calculez le reste de la division de $N$ par $B$ :
+       $r = N - B\,\ent{N/B}$.}
+  \pas{Remplacez $N$ par le quotient $\ent{N/B}$ dans \sto{1}.}
+  \pas[bin:test]{Si $r = 0$, \allezau{bin:compte}.}
+  \pas{Additionnez $A^{i}$ à $n$ dans \sto{2}.}
+  \pas[bin:compte]{Additionnez 1 à $i$ dans \sto{5}.}
+  \pas{Si $N \ne 0$, \allezau{bin:div}.}
+  \pas[bin:fin]{Montrez $n$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

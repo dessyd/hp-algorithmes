@@ -1,0 +1,76 @@
+% ===========================================================================
+% Ellipses et hyperboles (éléments caractéristiques d'une conique)
+% Source : extrait « Ellipses et hyperboles », pp. 38–39.
+% ===========================================================================
+\begin{algorithme}[ell]{Ellipses et hyperboles}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+De l'équation
+\[
+  a\,x^{2} + 2 b''\,x y + a'\,y^{2} + 2 b'\,x + 2 b\,y + a'' = 0
+\]
+d'une ellipse ou d'une hyperbole dans un système orthonormé, on calcule : le
+déterminant carré $\delta$, les coordonnées $(x_0, y_0)$ du centre, le
+déterminant cubique $\Delta$, la pente $\alpha$ de l'axe des foyers, les
+nombres $a$, $b$, $c$ de l'équation réduite ($a$ et $b$ différents des
+coefficients de même nom), les coordonnées des deux foyers, des quatre
+sommets du rectangle des axes et de 18 points de la courbe.
+
+\begin{organigramme}
+  \pas{Placez $a$, $b''$, $a'$, $b'$, $b$, $a''$ en \sto{1}, \sto{2},
+       \sto{3}, \sto{4}, \sto{5}, \sto{6}.}
+  \pas{Calculez et visualisez $\delta = a a' - (b'')^{2}$, placez $\delta$
+       en \sto{0}.}
+  \pas{Armez l'indicateur binaire 0 si $\delta < 0$.}
+  \pas{Placez $B = b b'' - a' b'$ en \sto{B}.}
+  \pas{Calculez et visualisez $x_0 = \dfrac{B}{\delta}$, placez $x_0$
+       en \sto{7}.}
+  \pas{Placez $C = b' b'' - a b$ en \sto{C}.}
+  \pas{Calculez et visualisez $y_0 = \dfrac{C}{\delta}$, placez $y_0$
+       en \sto{8}.}
+  \pas{Visualisez $\Delta = b' B + b C + a''$.}
+  \pas{Placez $A = \dfrac{\Delta}{\delta}$ en \sto{A}.}
+  \pas{Si $b'' = 0$, \allezau{ell:axex}.}
+  \pas{Placez $D = \sqrt{(a + a')^{2} - 4\delta}$ en \sto{D}.}
+  \pas{Si l'indicateur binaire 1 est armé, remplacez $D$ par $-D$
+       en \sto{D}.}
+  \pas{Placez $B = a_1 = \dfrac{a + a' - D}{2}$ en \sto{B}.}
+  \pas{Placez $C = a_2 = B + D$ en \sto{C}.}
+  \pas{Calculez $\tan(\alpha) = \dfrac{a_1 - a}{b''}$.}
+  \pas{Visualisez $\alpha$, placez $\alpha$ en \sto{9},
+       \allezau{ell:points}.}
+  \pas[ell:axex]{Visualisez $\alpha = 0$, placez $\alpha$ en \sto{9}.}
+  \pas{Placez $B = a_1 = a$ en \sto{B}.}
+  \pas{Placez $C = a_2 = a'$ en \sto{C}.}
+  \pas[ell:points]{Visualisez $a = \sqrt{\dfrac{A}{a_1}}$, placez $a$
+       en \sto{D}.}
+  \pas{Visualisez $b = \sqrt{\dfrac{A}{a_2}}$, placez $b$ en \sto{E}.}
+  \pas{Visualisez $c = \sqrt{a^{2} - b^{2}}$ ou, si l'indicateur binaire 0
+       est armé, $c = \sqrt{a^{2} + b^{2}}$ ; placez $c$ en \sto{12}.}
+  \pas{Envoyez les couples $(c, 0)$ et $(-c, 0)$ vers le sous-programme E.}
+  \pas{Prenez $\varphi = 0$ en \sto{C}.}
+  \pas{Envoyez les couples $(a, b)$, $(-a, b)$, $(a, -b)$, $(-a, -b)$ vers le
+       sous-programme E.}
+  \pas{Si l'indicateur binaire 0 est armé, \allezau{ell:hyp}.}
+  \pas[ell:ell]{Envoyez le couple $(a \cos\varphi, b \sin\varphi)$ vers le
+       sous-programme E.}
+  \pas{Allez au \pasref{ell:angle}.}
+  \pas[ell:hyp]{Envoyez le couple
+       $\left(\dfrac{a}{\cos\varphi}, b \tan\varphi\right)$ vers le
+       sous-programme E.}
+  \pas[ell:angle]{Additionnez $20^\circ$ à $\varphi$ en \sto{C}.}
+  \pas{Si l'indicateur binaire 0 est armé, \allezau{ell:hyp}, autrement
+       \allezau{ell:ell}.}
+\end{organigramme}
+
+\sousprogramme{E}
+\begin{organigramme}
+  \pas{Mettez les valeurs $X$, $Y$ en \sto{A}, \sto{B}.}
+  \pas{Visualisez $x = X \cos\alpha - Y \sin\alpha + x_0$.}
+  \pas{Visualisez $y = X \sin\alpha + Y \cos\alpha + y_0$.}
+  \pas{Retour au programme principal.}
+\end{organigramme}
+
+\end{algorithme}

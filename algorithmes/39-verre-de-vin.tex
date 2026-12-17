@@ -1,0 +1,42 @@
+% ===========================================================================
+% Problème du verre de vin
+% Source : extrait « Problème du verre de vin », p. 47.
+% ===========================================================================
+\begin{algorithme}[vin]{Problème du verre de vin}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Du verre de vin à section triangulaire sont donnés les éléments $r$ (rayon du
+bord) et $h$ (hauteur). On demande le volume $I$ du liquide qui s'écoule quand
+une sphère de rayon $R$ glisse dans le verre ; ce volume est celui de la
+calotte sphérique immergée, de flèche $p$ :
+\[
+  I = \frac{\pi}{3}\, p^{2}\,(3R - p).
+\]
+On demande également le rayon $R_m$ pour lequel le volume $I$ est le plus grand,
+ainsi que ce volume $I_m$.
+
+\begin{organigramme}
+  \pas{Mettez le $r$ et le $h$ donnés en \sto{1}, \sto{2}.}
+  \pas{Calculez $a = \sqrt{r^{2} + h^{2}}$ et mettez $a$ en \sto{3}.}
+  \pas{Calculez le rayon critique $R_1 = \dfrac{rh}{a + r}$ et mettez $R_1$
+       en \sto{4}.}
+  \pas{Calculez le rayon critique $R_2 = \dfrac{ar}{h}$ et mettez $R_2$
+       en \sto{5}.}
+  \pas{Calculez $R_m = \dfrac{ahr}{(a + 2r)(a - r)}$, mettez $R_m$ en
+       \sto{6} et visualisez.}
+  \pas[vin:choix]{Mettez le $R$ choisi en \sto{0}.}
+  \pas{Si $R < R_1$, \allezau{vin:petit}.}
+  \pas{Si $R < R_2$, \allezau{vin:moyen}.}
+  \pas{Calculez la flèche $p = R - \sqrt{R^{2} - r^{2}}$ et
+       \allezau{vin:u}.}
+  \pas[vin:moyen]{Calculez la flèche $p = h + R - \dfrac{aR}{r}$.}
+  \pas[vin:u]{Calculez $u = p^{2}(3R - p)$ et \allezau{vin:volume}.}
+  \pas[vin:petit]{Calculez $u = 4R^{3}$.}
+  \pas[vin:volume]{Calculez $I = \dfrac{\pi u}{3}$.}
+  \pas{Montrez $I$ et arrêt.}
+  \pas{Pour un nouveau $R$, \allezau{vin:choix}.}
+\end{organigramme}
+
+\end{algorithme}

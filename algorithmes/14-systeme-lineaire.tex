@@ -1,0 +1,47 @@
+% ===========================================================================
+% Résolution d'un système linéaire
+% Source : extrait « Résolution d'un système linéaire », p. 15.
+% ===========================================================================
+\begin{algorithme}[sys]{Résolution d'un système linéaire}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous nous limitons à la résolution d'un système linéaire dont la matrice
+augmentée est :
+\[
+\begin{pmatrix}
+  a_{0}  & a_{1}  & a_{2}  & a_{3}  & a_{4}  \\
+  a_{5}  & a_{6}  & a_{7}  & a_{8}  & a_{9}  \\
+  a_{10} & a_{11} & a_{12} & a_{13} & a_{14} \\
+  a_{15} & a_{16} & a_{17} & a_{18} & a_{19}
+\end{pmatrix}
+\]
+Comme pour le calcul d'un déterminant, on peut en déduire la résolution d'un
+système $3 \times 3$. On applique la méthode de triangulation de la matrice.
+
+\begin{organigramme}
+  \pas{Mettez les 20 éléments de la matrice dans \sto{0}, \sto{1}, \dots,
+       \sto{19} ; on les désignera en abrégé par
+       $a_{0}, a_{1}, \dots, a_{19}$.}
+  \pas{Divisez $a_{1}$, $a_{2}$, $a_{3}$, $a_{4}$ par $a_{0}$.}
+  \pas{Soustrayez $a_{1} a_{5}$ de $a_{6}$, $a_{2} a_{5}$ de $a_{7}$,
+       $a_{3} a_{5}$ de $a_{8}$ et $a_{4} a_{5}$ de $a_{9}$.}
+  \pas{Divisez $a_{7}$, $a_{8}$, $a_{9}$ par $a_{6}$.}
+  \pas{Soustrayez $a_{1} a_{10}$ de $a_{11}$, $a_{2} a_{10}$ de $a_{12}$,
+       $a_{3} a_{10}$ de $a_{13}$, $a_{4} a_{10}$ de $a_{14}$,
+       $a_{1} a_{15}$ de $a_{16}$, $a_{2} a_{15}$ de $a_{17}$,
+       $a_{3} a_{15}$ de $a_{18}$ et $a_{4} a_{15}$ de $a_{19}$.}
+  \pas{Soustrayez $a_{7} a_{11}$ de $a_{12}$, $a_{8} a_{11}$ de $a_{13}$,
+       $a_{9} a_{11}$ de $a_{14}$, $a_{7} a_{16}$ de $a_{17}$,
+       $a_{8} a_{16}$ de $a_{18}$ et $a_{9} a_{16}$ de $a_{19}$.}
+  \pas{Divisez $a_{13}$ et $a_{14}$ par $a_{12}$.}
+  \pas{Soustrayez $a_{13} a_{17}$ de $a_{18}$ et $a_{14} a_{17}$ de $a_{19}$.}
+  \pas{Divisez $a_{19}$ par $a_{18}$.}
+  \pas{Soustrayez $a_{13} a_{19}$ de $a_{14}$, $a_{7} a_{14} + a_{8} a_{19}$
+       de $a_{9}$ et $a_{1} a_{9} + a_{2} a_{14} + a_{13} a_{19}$ de $a_{4}$.}
+  \pas[sys:fin]{Montrez la solution dans \sto{4}, \sto{9}, \sto{14},
+       \sto{19} (3 pauses + arrêt).}
+\end{organigramme}
+
+\end{algorithme}

@@ -1,0 +1,151 @@
+% ===========================================================================
+% Méthode de Bairstow
+% Source : extrait « Méthode de Bairstow », pp. 33–35.
+% ===========================================================================
+\begin{algorithme}[bair]{Méthode de Bairstow}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Les racines d’un polynôme
+\[
+  P_n = x^{n} + a_1 x^{n-1} + \dots + a_n
+\]
+de degré $n > 2$, à coefficients réels, sont déterminées ici par paires,
+en trouvant le facteur $F = x^{2} + sx + p$ de $P_n$, également à
+coefficients réels.
+
+Si l’on divise $P_n$ par un polynôme $F$ supposé connu (p. ex. avec
+$s = p = 1$) et si l’on divise à nouveau le quotient obtenu $Q_{n-2}$ par
+$F$, on trouve :
+\[
+  P_n = F \cdot Q_{n-2} + x r_1 + r_0, \qquad
+  Q_{n-2} = F \cdot Q_{n-4} + x r_3 + r_2,
+\]
+et donc également
+\[
+  P_n = F^{2} Q_{n-4} + F\,(x r_3 + r_2) + x r_1 + r_0
+\]
+dans laquelle $r_3$, $r_2$, $r_1$, $r_0$ dépendent de $s$ et $p$, mais
+pas $P_n$.
+
+Si l’on calcule la dérivée partielle de la dernière expression suivant
+$s$ et $p$, et si l’on remplace $x$ par une racine de $F$, on obtient
+\[
+  x(x r_3 + r_2) + x\,\frac{\partial r_1}{\partial s}
+    + \frac{\partial r_0}{\partial s} = 0, \qquad
+  x r_3 + r_2 + x\,\frac{\partial r_1}{\partial p}
+    + \frac{\partial r_0}{\partial p} = 0,
+\]
+deux expressions qui, parce que $x^{2} = -sx - p$, sont linéaires en
+$x$ et qui sont valables pour les deux racines (supposées inégales) de
+$F$. On en conclut que :
+\[
+  \frac{\partial r_1}{\partial s} = s r_3 - r_2, \quad
+  \frac{\partial r_0}{\partial s} = p r_3, \quad
+  \frac{\partial r_1}{\partial p} = -r_3, \quad
+  \frac{\partial r_0}{\partial p} = -r_2.
+\]
+Si l’on remplace ces résultats dans les expressions
+\[
+  r_1 + \frac{\partial r_1}{\partial s}\,\Delta s
+      + \frac{\partial r_1}{\partial p}\,\Delta p = 0, \qquad
+  r_0 + \frac{\partial r_0}{\partial s}\,\Delta s
+      + \frac{\partial r_0}{\partial p}\,\Delta p = 0
+\]
+— qui indiquent, en première approximation, que les valeurs de $r_1$ et
+$r_0$ appartenant à $s + \Delta s$ et $p + \Delta p$ sont nulles —, on
+obtient le système suivant :
+\[
+  (s r_3 - r_2)\,\Delta s - r_3\,\Delta p = -r_1, \qquad
+  p r_3\,\Delta s - r_2\,\Delta p = -r_0,
+\]
+d’où $\Delta s$ et $\Delta p$ peuvent être calculés. On procède par
+itérations jusqu’à ce que les $\Delta$ soient devenus assez petits,
+c.-à-d. jusqu’à ce que l’erreur $r_0^{2} + r_1^{2}$ soit devenue
+suffisamment petite.
+
+\hpRubrique{Remarque 1}
+Du dernier système découle $s = \dfrac{A}{C}$, $p = \dfrac{B}{C}$, avec
+\[
+  A = r_1 r_2 - r_0 r_3, \qquad
+  B = r_0 (r_2 - s r_3) + p r_1 r_3, \qquad
+  C = r_2 (r_2 - s r_3) + p r_3^{2}.
+\]
+
+\hpRubrique{Remarque 2}
+Le quotient $Q_{n-2} = x^{n-2} + b_1 x^{n-3} + \dots + b_{n-2}$ et le
+reste $x r_1 + r_0$ peuvent être calculés au moyen des formules :
+\[
+  b_i = a_i - b_{i-1}\,s - b_{i-2}\,p \quad (i = 1, 2, \dots, n),
+  \qquad b_0 = 1,\ b_{-1} = 0,
+\]
+\[
+  r_1 = b_{n-1}, \qquad r_0 = b_n + s r_1.
+\]
+Le quotient $Q_{n-4} = x^{n-4} + c_1 x^{n-5} + \dots + c_{n-4}$ et le
+reste $x r_3 + r_2$ peuvent, pour $n > 3$, être calculés au moyen des
+formules :
+\[
+  c_i = b_i - c_{i-1}\,s - c_{i-2}\,p \quad (i = 1, 2, \dots, n),
+  \qquad c_0 = 1,\ c_{-1} = 0,
+\]
+\[
+  r_3 = c_{n-3}, \qquad r_2 = c_{n-2} + s r_3.
+\]
+
+\hpRubrique{Remarque 3}
+Dès que l’on a trouvé un facteur quadratique $F$ de $P_n$, on peut
+remplacer $P_n$ par $Q_{n-2}$ et recommencer pour un nouveau $P_n$.
+
+\begin{organigramme}
+  \pas{Mettez les données $a_1, a_2, \dots, a_n$ dans \sto{1}, \sto{2},
+       \dots, \sto{n}.}
+  \pas{Mettez le degré $n$ dans \sto{0}.}
+  \pas[bair:init]{Mettez $s = 1$ dans \sto{A} et $p = 1$ dans \sto{B}.}
+  \pas[bair:iter]{Mettez $b_{i-1} = b_0 = 1$ dans \sto{C} et
+       $b_{i-2} = b_{-1} = 0$ dans \sto{D}.}
+  \pas{Mettez $c_{i-1} = c_0 = 1$ dans \sto{E} et $c_{i-2} = c_{-1} = 0$
+       dans \sto{F}.}
+  \pas{Mettez $i = 0$ dans \sto{I}.}
+  \pas[bair:rec]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Calculez $b_i = a_i - b_{i-1}\,s - b_{i-2}\,p$.}
+  \pas{Remplacez $b_{i-1}$ et $b_{i-2}$ respectivement par $b_i$ et
+       $b_{i-1}$ dans \sto{C}, \sto{D}.}
+  \pas{Calculez $c_i = b_i - c_{i-1}\,s - c_{i-2}\,p$.}
+  \pas{Remplacez $c_{i-1}$ et $c_{i-2}$ respectivement par $c_i$ et
+       $c_{i-1}$ dans \sto{E}, \sto{F}.}
+  \pas{Si $i < n - 2$, \allezau{bair:rec}.}
+  \pas{Calculez $r_3 = c_{n-3}$ dans \sto{F} et $r_2 = c_{n-2} + s r_3$
+       dans \sto{E}.}
+  \pas{Calculez $r_1 = b_{n-1} = a_{n-1} - b_{n-2}\,s - b_{n-3}\,p$.}
+  \pas{Remplacez $b_{n-2}$ et $b_{n-3}$ respectivement par $b_{n-1}$ et
+       $b_{n-2}$ dans \sto{C}, \sto{D}.}
+  \pas{Calculez $r_0 = s r_1 + b_n = s r_1 + a_n - b_{n-1}\,s
+       - b_{n-2}\,p$ dans \sto{D}.}
+  \pas{Calculez $A = r_1 r_2 - r_0 r_3$.}
+  \pas{Calculez $B = r_0 (r_2 - s r_3) + p r_1 r_3$.}
+  \pas{Calculez $C = r_2 (r_2 - s r_3) + p r_3^{2}$.}
+  \pas{Calculez $\Delta s = A/C$ et $\Delta p = B/C$.}
+  \pas{Additionnez $\Delta s$ à $s$ dans \sto{A} et $\Delta p$ à $p$
+       dans \sto{B}.}
+  \pas{Si $e = r_0^{2} + r_1^{2} > 10^{-8}$, \allezau{bair:iter}.}
+  \pas[bair:fin]{Visualisez $s$ et $p$ et arrêt (facteur
+       $x^{2} + sx + p$).}
+  \pas{Mettez $b_{i-1} = b_0 = 1$ dans \sto{C} et $b_{i-2} = b_{-1} = 0$
+       dans \sto{D}.}
+  \pas{Mettez $i = 0$ dans \sto{I}.}
+  \pas[bair:div]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Calculez $b_i = a_i - b_{i-1}\,s - b_{i-2}\,p$.}
+  \pas{Remplacez $a_i$ par $b_i$.}
+  \pas{Remplacez $b_{i-1}$ et $b_{i-2}$ respectivement par $b_i$ et
+       $b_{i-1}$ dans \sto{C}, \sto{D}.}
+  \pas{Si $i < n - 2$, \allezau{bair:div}.}
+  \pas{Remplacez $n$ par $n - 2$ dans \sto{0}.}
+  \pas{Si $n > 2$, \allezau{bair:init}.}
+  \pas{Si $n = 2$, visualisez alors $a_1$ et $a_2$ et arrêt (facteur
+       $x^{2} + a_1 x + a_2$).}
+  \pas{Si $n = 1$, visualisez alors $a_1$ et arrêt (facteur $x + a_1$).}
+\end{organigramme}
+
+\end{algorithme}

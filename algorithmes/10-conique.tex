@@ -1,0 +1,52 @@
+% ===========================================================================
+% Dessin d'une conique (points d'une conique d'équation générale)
+% Source : extrait « Dessin d'une conique », p. 10.
+% ===========================================================================
+\begin{algorithme}[con]{Dessin d'une conique}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous admettons que l'équation
+\[
+  A\,x^{2} + B\,x\,y + C\,y^{2} + D\,x + E\,y + F = 0
+\]
+d'une conique par rapport à un système d'axes est donnée. Le calcul d'un
+nombre de points de la courbe revient à calculer les valeurs de $y$ qui se
+rapportent à une valeur donnée de $x$.
+
+Si $C \ne 0$, il faut calculer $y$ à partir de
+\[
+  C\,y^{2} + (B\,x + E)\,y + (A\,x^{2} + D\,x + F) = 0.
+\]
+Si l'on pose
+\[
+  b = B\,x + E, \qquad a = A\,x^{2} + D\,x + F, \qquad d = b^{2} - 4\,a\,C,
+\]
+alors on peut calculer les 2 valeurs de $y$ par
+\[
+  y_{1} = \frac{-b + \sqrt{d}}{2C}, \qquad
+  y_{2} = \frac{-b - \sqrt{d}}{2C}
+  \qquad (\text{si } d \ge 0).
+\]
+Si $C = 0$, la seule valeur de $y$ est
+\[
+  y = -\frac{a}{b}.
+\]
+
+\begin{organigramme}
+  \pas{Mettez $A$, $B$, $C$, $D$, $E$, $F$ dans \sto{1}, \sto{2}, \sto{3},
+       \sto{4}, \sto{5}, \sto{6}.}
+  \pas[con:x]{Mettez le $x$ donné en \sto{0}.}
+  \pas{Calculez $a = A\,x^{2} + D\,x + F$ et mettez $a$ en \sto{7}.}
+  \pas{Calculez $b = B\,x + E$ et mettez $b$ en \sto{8}.}
+  \pas{Si $C = 0$, \allezau{con:lineaire}.}
+  \pas{Calculez $d = b^{2} - 4\,a\,C$ et mettez $d$ en \sto{9}.}
+  \pas{Calculez et montrez
+       $y_{1} = \dfrac{-b + \sqrt{d}}{2C}$ (si $d < 0$ on trouve ERROR).}
+  \pas{Calculez et montrez $y_{2} = y_{1} - \dfrac{\sqrt{d}}{C}$. Arrêt.}
+  \pas[con:lineaire]{Calculez et montrez $y = -\dfrac{a}{b}$ et arrêt.}
+  \pas{Pour un autre $x$, \allezau{con:x}.}
+\end{organigramme}
+
+\end{algorithme}

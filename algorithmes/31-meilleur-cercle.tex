@@ -1,0 +1,54 @@
+% ===========================================================================
+% Le meilleur cercle (ajustement circulaire par les moindres carrés)
+% Source : extrait « Le meilleur cercle », p. 37.
+% ===========================================================================
+\begin{algorithme}[cerc]{Le meilleur cercle}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Le meilleur cercle
+\[
+  x^{2} + y^{2} + a\,x + b\,y + c = 0
+\]
+par un nombre donné de points $(x_i, y_i)$ du plan (base orthonormée) est
+défini ici comme étant le cercle pour lequel
+\[
+  S = \sum_{i} \left( x_i^{2} + y_i^{2} + a\,x_i + b\,y_i + c \right)^{2}
+\]
+est minimum, donc pour lequel les dérivées partielles de $S$ suivant $a$,
+$b$, $c$ sont nulles. Le système linéaire y afférent, avec $a$, $b$, $c$
+comme inconnues, a pour matrice augmentée
+\[
+  \begin{pmatrix}
+    S_{20} & S_{11} & S_{10} & -S_{30}-S_{12} \\
+    S_{11} & S_{02} & S_{01} & -S_{21}-S_{03} \\
+    S_{10} & S_{01} & S_{00} & -S_{20}-S_{02}
+  \end{pmatrix}
+  \qquad \text{avec } S_{pq} = \sum_{i} x_i^{p}\, y_i^{q}.
+\]
+
+\begin{organigramme}
+  \pas{Videz toutes les mémoires.}
+  \pas[cerc:donnees]{Mettez les données $(x_i, y_i)$ dans \sto{A}, \sto{B}.}
+  \pas{Additionnez 1 à $S_{00}$ dans \sto{11}.}
+  \pas{Additionnez $y_i$ à $S_{01}$ dans \sto{7} et \sto{10}.}
+  \pas{Additionnez $x_i$ à $S_{10}$ dans \sto{3} et \sto{9}.}
+  \pas{Additionnez $x_i y_i$ à $S_{11}$ dans \sto{2} et \sto{5}.}
+  \pas{Additionnez $y_i^{2}$ à $S_{02}$ dans \sto{6} et retranchez
+       $y_i^{2}$ de \sto{12}.}
+  \pas{Additionnez $x_i^{2}$ à $S_{20}$ dans \sto{1} et retranchez
+       $x_i^{2}$ de \sto{12}.}
+  \pas{Soustrayez $x_i^{2} y_i + y_i^{3}$ de \sto{8}.}
+  \pas{Soustrayez $x_i^{3} + x_i y_i^{2}$ de \sto{4}.}
+  \pas{S'il reste encore un couple $(x_i, y_i)$, \allezau{cerc:donnees}.}
+  \pas{Résolvez le système (coefficients en \sto{1}, \sto{2}, \dots,
+       \sto{12}).}
+  \pas{Visualisez $a$, $b$, $c$.}
+\end{organigramme}
+
+\note{La résolution du système linéaire $3 \times 3$ (coefficients rangés
+      ligne par ligne en \sto{1} à \sto{12}) est confiée au programme de
+      résolution des systèmes linéaires.}
+
+\end{algorithme}

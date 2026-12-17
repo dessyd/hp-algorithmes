@@ -1,0 +1,29 @@
+% ===========================================================================
+% Roulette
+% Source : extrait « Roulette », p. 48.
+% ===========================================================================
+\begin{algorithme}[roul]{Roulette}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+L'organigramme suivant montre une méthode pour distinguer les nombres rouges
+(1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36) des nombres
+noirs, ce qui se voit au display par l'emploi des notations FIX et ENGINEER.
+
+\begin{organigramme}
+  \pas{Placez le nombre initial choisi $s$ (SEED) dans \sto{E} ($s$ a
+       beaucoup de décimales).}
+  \pas[roul:tirage]{Remplacez $s$ par $\FRAC(997 \cdot s)$ dans \sto{E}.}
+  \pas{Calculez $n = \ent{37 \cdot s}$ et mettez $n$ en \sto{D}.}
+  \pas{Calculez $m = n \bmod 18$.}
+  \pas{Calculez $f = \FRAC\!\left(\dfrac{174421}{2^{m}}\right)$.}
+  \pas{Si $f < 0{,}5$, alors $n$ est un numéro noir, \allezau{roul:noir}.}
+  \pas{Mettez la notation ENGINEER et DSP 0.}
+  \pas{Si $n > 9$, mettez alors DSP 1 ; \allezau{roul:aff}.}
+  \pas[roul:noir]{Mettez la notation FIX et DSP 0.}
+  \pas[roul:aff]{Montrez $n$ de \sto{D}.}
+  \pas{Pour un nouveau numéro, \allezau{roul:tirage}.}
+\end{organigramme}
+
+\end{algorithme}

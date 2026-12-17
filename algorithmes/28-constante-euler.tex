@@ -1,0 +1,58 @@
+% ===========================================================================
+% Constante d'Euler – Série harmonique
+% Source : extrait « Constante d'Euler – Série harmonique », pp. 31–32.
+% ===========================================================================
+\begin{algorithme}[euler]{Constante d’Euler – Série harmonique}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+La constante d’Euler est définie par :
+\[
+  C = \lim_{n \to \infty}\!\left(1 + \frac{1}{2} + \frac{1}{3} + \dots
+       + \frac{1}{n} - \ln(n)\right).
+\]
+On peut la calculer en utilisant l’approximation suivante :
+\[
+  S_n = \sum_{i=1}^{n} \frac{1}{i}
+      = \ln(n) + C + \frac{1}{2n} - \frac{1}{12n^{2}} + \frac{1}{120n^{4}}
+        - \frac{1}{252n^{6}}
+\]
+en prenant p. ex. $n = 10$. $C$ étant connu avec un nombre de décimales
+suffisantes (ici 9), la formule permet de calculer la somme partielle $S_n$
+pour de plus grandes valeurs de $n$. Cela nécessite deux organigrammes.
+
+\hpRubrique{Premier organigramme : calcul de C}
+
+\begin{organigramme}
+  \pas{Prenez $C = 0$ dans \sto{1}.}
+  \pas{Prenez $n = 10$ dans \sto{2}.}
+  \pas{Prenez $i = n$ dans \sto{0}.}
+  \pas[euler:add]{Remplacez $C$ par $C + \dfrac{1}{i}$ dans \sto{1}.}
+  \pas{Soustrayez 1 de $i$ dans \sto{0}.}
+  \pas{Si $i \ne 0$, \allezau{euler:add}.}
+  \pas{Soustrayez $\ln(n)$ de $C$ dans \sto{1}.}
+  \pas{Soustrayez $\dfrac{1}{2n}$ de $C$ dans \sto{1}.}
+  \pas{Ajoutez $\dfrac{1}{12n^{2}}$ à $C$ dans \sto{1}.}
+  \pas{Soustrayez $\dfrac{1}{120n^{4}}$ de $C$ dans \sto{1}.}
+  \pas{Ajoutez $\dfrac{1}{252n^{6}}$ à $C$ dans \sto{1}.}
+  \pas[euler:fin]{Visualisez $C$ de \sto{1}.}
+\end{organigramme}
+
+\hpRubrique{Second organigramme : calcul de la somme}
+
+\begin{organigramme}
+  \pas{Mettez le $n$ choisi dans \sto{2}.}
+  \pas{Calculez $S = C + \ln(n)$ ($C$ lu dans \sto{1}).}
+  \pas{Ajoutez $\dfrac{1}{2n}$ à $S$.}
+  \pas{Soustrayez $\dfrac{1}{12n^{2}}$ de $S$.}
+  \pas{Ajoutez $\dfrac{1}{120n^{4}}$ à $S$.}
+  \pas{Soustrayez $\dfrac{1}{252n^{6}}$ de $S$.}
+  \pas{Visualisez $S_n = S$.}
+\end{organigramme}
+
+\note{La formule imprimée comporte le terme $\frac{1}{252n^{6}}$ ; le pas 6
+du second organigramme imprime $256n^{6}$ dans la source — nous retenons
+$252$, coefficient de Bernoulli $B_6$.}
+
+\end{algorithme}

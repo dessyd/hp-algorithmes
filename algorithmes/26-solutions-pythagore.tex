@@ -1,0 +1,52 @@
+% ===========================================================================
+% Solutions de x²+y²=z² dans N
+% Source : extrait « Solutions de x²+y²=z² dans N », pp. 29–30.
+% ===========================================================================
+\begin{algorithme}[sol]{Solutions de
+  \texorpdfstring{$x^{2}+y^{2}=z^{2}$}{x2 + y2 = z2} dans N}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour que des nombres naturels $x$, $y$, $z$ satisfassent à
+\[
+  \frac{1}{x^{2}} + \frac{1}{y^{2}} = \frac{1}{z^{2}},
+\]
+il doit exister un nombre naturel $t$ pour lequel
+\[
+  x^{2} + y^{2} = t^{2} \quad\text{et}\quad z \cdot t = x \cdot y.
+\]
+Si l'on pose $\operatorname{PGCD}(x, y) = d$, $x = da$, $y = db$, alors
+$a$ et $b$ sont réciproquement indivisibles et l'on doit avoir $t = dc$,
+$a^{2} + b^{2} = c^{2}$, $zc = dab$, d'où $d = cD$, $x = acD$, $y = bcD$,
+$t = c^{2}D$, $z = abD$. On peut se limiter aux solutions pour lesquelles
+$D = 1$. Alors $x = ac$, $y = bc$, $z = ab$, où $a$, $b$, $c$ sont des
+nombres pythagoriciens réciproquement indivisibles. Il est connu que
+l'on peut trouver $a$, $b$, $c$ de la forme
+\[
+  a = p^{2} - q^{2}, \qquad b = 2pq, \qquad c = p^{2} + q^{2}
+\]
+où $p$ et $q$ sont réciproquement indivisibles, $p > q$ et $p + q$ impair.
+
+\begin{organigramme}
+  \pas{Prenez $p = 0$ dans \sto{1}.}
+  \pas[sol:p]{Ajoutez 1 à $p$ dans \sto{1}.}
+  \pas{Prenez $q = 0$ dans \sto{2}.}
+  \pas[sol:q]{Ajoutez 1 à $q$ dans \sto{2}.}
+  \pas{Si $p = q$, \allezau{sol:p}.}
+  \pas{Si $p + q$ est pair, \allezau{sol:q}.}
+  \pas{Cherchez $d = \operatorname{PGCD}(p, q)$.}
+  \pas{Si $d > 1$, \allezau{sol:q}.}
+  \pas{Calculez $a = p^{2} - q^{2}$ dans \sto{3}.}
+  \pas{Calculez $b = 2 \cdot p \cdot q$ dans \sto{4}.}
+  \pas{Calculez $c = p^{2} + q^{2}$ dans \sto{5}.}
+  \pas{Visualisez $x = ac$, $y = bc$, $z = ab$.}
+  \pas{\allezau{sol:q}.}
+\end{organigramme}
+
+\note{L'équation imprimée en tête du chapitre est
+$\frac{1}{x^{2}} + \frac{1}{y^{2}} = \frac{1}{z^{2}}$ ; les solutions
+$x = ac$, $y = bc$, $z = ab$ sont construites à partir des triplets
+pythagoriciens $a^{2} + b^{2} = c^{2}$ du titre.}
+
+\end{algorithme}

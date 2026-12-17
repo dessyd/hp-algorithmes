@@ -1,0 +1,54 @@
+% ===========================================================================
+% Date de Pâques
+% Source : extrait « Date de Pâques », pp. 44–45.
+% ===========================================================================
+\begin{algorithme}[paques]{Date de Pâques}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pâques tombe le premier dimanche après la pleine lune du printemps (qui
+commence le 21 mars). Aux premières formules pour le calcul de cette date
+(544), valables jusqu'en 1582, on fait les corrections $k$, $h$, $f$, dites
+grégoriennes, valables pour $j \ge 1583$. Pour les années juliennes
+($j < 1583$), $k = h = f = 0$. Formules :
+\[
+  a = j \bmod 19, \qquad s = \ent{\frac{j}{100}},
+\]
+\[
+  k = -\ent{\frac{8s - 37}{25}}, \qquad
+  h = \ent{\frac{3s - 5}{4}} + \ent{\frac{s}{40}},
+\]
+\[
+  d = (19a + 15 + h + k) \bmod 30,
+\]
+\[
+  f = \ent{\frac{d + \ent{a/11}}{29}},
+\]
+\[
+  w = \left(\ent{\frac{5j}{4}} + d - f - h\right) \bmod 7,
+\]
+\[
+  P = 28 + d - f - w.
+\]
+Pâques tombe le $P$ mars (si $P < 32$) ou le $P - 31$ avril autrement.
+
+\begin{organigramme}
+  \pas{Placez $j$ dans \sto{0}.}
+  \pas{Annulez l'indicateur binaire 0.}
+  \pas{Si $j < 1583$, armez l'indicateur binaire 0.}
+  \pas{Calculez $a = j \bmod 19$ et placez $a$ en \sto{1}.}
+  \pas{Calculez $s = \ent{j/100}$ et placez $s$ en \sto{2}.}
+  \pas{Calculez $k = -\ent{(8s - 37)/25}$ ; remplacez $k$ par 0 si
+       l'indicateur binaire 0 est armé ; mettez $k$ en \sto{3}.}
+  \pas{Calculez $h = \ent{(3s - 5)/4} + \ent{s/40}$ ; remplacez $h$ par 0 si
+       l'indicateur binaire 0 est armé ; mettez $h$ en \sto{2}.}
+  \pas{Calculez $d = (19a + 15 + h + k) \bmod 30$ ; mettez $d$ en \sto{3}.}
+  \pas{Calculez $f = \ent{(d + \ent{a/11})/29}$ ; remplacez $f$ par 0 si
+       l'indicateur binaire 0 est armé.}
+  \pas{Remplacez $d$ par $d - f$ en \sto{3}.}
+  \pas{Calculez $w = \left(\ent{5j/4} + d - f - h\right) \bmod 7$.}
+  \pas{Calculez et montrez $P = 28 + d - f - w$ ; arrêt.}
+\end{organigramme}
+
+\end{algorithme}

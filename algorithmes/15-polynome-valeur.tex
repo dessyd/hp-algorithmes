@@ -1,0 +1,41 @@
+% ===========================================================================
+% Valeur numérique d'un polynôme
+% Source : extrait « Valeur numérique d'un polynôme », p. 16.
+% ===========================================================================
+\begin{algorithme}[pol]{Valeur numérique d'un polynôme}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+La valeur numérique d'un polynôme
+\[
+  P(x) = a_{n} x^{n} + a_{n-1} x^{n-1} + \dots + a_{1} x + a_{0}
+\]
+pour une valeur donnée de $x$ se calcule au mieux en transformant le
+polynôme en
+\[
+  P(x) = (\dots((a_{n} x + a_{n-1}) x + a_{n-2}) x + \dots + a_{1}) x + a_{0}.
+\]
+L'ordre des opérations est alors fort avantageux pour une calculatrice
+de poche.
+
+\begin{organigramme}
+  \pas{Mettez $a_{0}, a_{1}, \dots, a_{n}$ dans \sto{0}, \sto{1}, \dots,
+       \sto{n}.}
+  \pas{Mettez l'ordre $n$ dans \sto{E}.}
+  \pas[pol:x]{Mettez le $x$ donné dans \sto{D}.}
+  \pas{Prenez $i = n$ dans \sto{I}.}
+  \pas{Prenez $A = 0$ dans \sto{A} (superflu avec les calculatrices HP).}
+  \pas[pol:boucle]{Appelez $a_{i}$ et ajoutez-le à $A$.}
+  \pas{Appelez $x$ et multipliez $A$ par $x$.}
+  \pas{Soustrayez 1 de $i$ dans \sto{I}.}
+  \pas{Si $i \ne 0$, \allezau{pol:boucle}.}
+  \pas{Additionnez $a_{0}$ à $A$.}
+  \pas[pol:fin]{Montrez $P(x) = A$ et arrêt.}
+  \pas{Pour une nouvelle valeur de $x$, retournez au \pasref{pol:x}.}
+\end{organigramme}
+
+\note{Sur les calculatrices HP, on remplira le STACK avec les valeurs de
+$x$, ce qui remplace \sto{D} par le STACK.}
+
+\end{algorithme}

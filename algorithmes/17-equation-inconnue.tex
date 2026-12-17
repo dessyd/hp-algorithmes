@@ -1,0 +1,37 @@
+% ===========================================================================
+% Résoudre une équation à une inconnue
+% Source : extrait « Résoudre une équation à une inconnue », p. 18.
+% ===========================================================================
+\begin{algorithme}[eq]{Résoudre une équation à une inconnue}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous admettons que l'équation s'écrit
+\[
+  f(x) = 0,
+\]
+où $f(x)$ peut se déduire de $x$ de façon élémentaire et où l'on peut
+également calculer de façon élémentaire la dérivée $f'(x)$ de $x$. En
+partant d'une valeur approchée $x$ de la racine, on trouve une meilleure
+approximation :
+\[
+  X = x - \frac{f(x)}{f'(x)}.
+\]
+
+\begin{organigramme}
+  \pas[eq:depart]{Mettez le $x$ donné dans \sto{1}.}
+  \pas{Calculez $f(x)$.}
+  \pas{Placez $f(x)$ dans \sto{2}.}
+  \pas{Calculez $f'(x)$.}
+  \pas{Divisez $f(x)$ par $f'(x)$ dans \sto{2}.}
+  \pas{Soustrayez le nombre contenu dans \sto{2} de $x$ dans \sto{1}.}
+  \pas{Montrez le nouveau $x$ (pause ou arrêt).}
+  \pas{Si le nouveau $x$ n'est pas satisfaisant, retournez au
+       \pasref{eq:depart}.}
+\end{organigramme}
+
+On applique le pas 8 jusqu'à ce que $x$ ne varie plus (de façon
+significative).
+
+\end{algorithme}

@@ -1,0 +1,47 @@
+% ===========================================================================
+% Fractions continues
+% Source : extrait « Fractions continues », pp. 30–31.
+% ===========================================================================
+\begin{algorithme}[fc]{Fractions continues}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Le membre droit de
+\[
+  \pi = 3 + \cfrac{1}{7 + \cfrac{1}{15 + \cfrac{1}{\ddots}}}
+\]
+est la fraction continue du nombre $\pi$. Les nombres $3, 7, 15, \dots$
+sont les indices successifs $a_i$. En tronquant la fraction continue aux
+signes plus successifs, on obtient les fractions $\dfrac{t_i}{n_i}$ de
+$\pi$. Elles se calculent par récurrence :
+\[
+  t_i = t_{i-2} + a_i\, t_{i-1} \quad (t_{-1} = 0,\ t_0 = 1),
+\qquad
+  n_i = n_{i-2} + a_i\, n_{i-1} \quad (n_{-1} = 1,\ n_0 = 0).
+\]
+L'organigramme permet, pour un nombre réel donné, de trouver les
+premiers indices $a_i$ et les $\dfrac{t_i}{n_i}$ correspondants. On
+interrompt la liste quand l'erreur $r - \dfrac{t_i}{n_i}$ devient très
+petite.
+
+\begin{organigramme}
+  \pas{Mettez $t_{i-2} = t_{-1} = 0$, $t_{i-1} = t_0 = 1$,
+       $n_{i-2} = n_{-1} = 1$, $n_{i-1} = n_0 = 0$ dans \sto{1}, \sto{2},
+       \sto{3}, \sto{4}.}
+  \pas{Mettez $r$ dans \sto{5}.}
+  \pas{Prenez $R = r$ dans \sto{6}.}
+  \pas[fc:calc]{Calculez $a_i = \ent{r}$, mettez-le dans \sto{7} et montrez-le.}
+  \pas{Calculez $t_i$ et montrez-le.}
+  \pas{Remplacez $t_{i-2}$ et $t_{i-1}$ respectivement par $t_{i-1}$ et
+       $t_i$ dans \sto{1} et \sto{2}.}
+  \pas{Calculez $n_i$ et montrez-le.}
+  \pas{Remplacez $n_{i-2}$ et $n_{i-1}$ respectivement par $n_{i-1}$ et $n_i$
+       dans \sto{3} et \sto{4}.}
+  \pas{Calculez l'erreur $f_i = R - \dfrac{t_i}{n_i}$ et montrez-la.}
+  \pas{Interrompez la liste quand $f_i < 3 \cdot 10^{-9}$.}
+  \pas{Remplacez $r$ par $\dfrac{1}{\FRAC(r)}$ dans \sto{5}.}
+  \pas{\allezau{fc:calc}.}
+\end{organigramme}
+
+\end{algorithme}

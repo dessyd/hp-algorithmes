@@ -24,10 +24,10 @@
 \usepackage[hidelinks]{hyperref}
 
 % Titre abrégé affiché dans les en-têtes des pages verso :
-\hpShortTitle{Algorithmes de calcul}
+\hpShortTitle{Guide pratique de programmation}
 
-\title{Algorithmes de calcul}
-\author{D'après les publications Hewlett-Packard des années 1970}
+\title{Guide pratique de programmation}
+\author{D'après le « Guide Pratique de Programmation » Hewlett-Packard (édition 80-81)}
 \date{Décembre 2026}
 
 \begin{document}
@@ -43,9 +43,9 @@
   {\sffamily\small Collection d'algorithmes pour calculatrices programmables\par}
   \vspace{18mm}
   \rule{\textwidth}{1pt}\par\vspace{4mm}
-  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont ALGORITHMES\par}
+  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont GUIDE PRATIQUE\par}
   \vspace{4mm}
-  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont DE CALCUL\par}
+  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont DE PROGRAMMATION\par}
   \vspace{4mm}
   \rule{\textwidth}{1pt}\par\vspace{10mm}
   {\sffamily\large\color{cyan} Recueil d'organigrammes des années 1970\par}
@@ -62,15 +62,52 @@
 \clearpage
 
 % ---------------------------------------------------------------------------
-% Les algorithmes — un fichier par algorithme, dans l'ordre voulu
+% Les algorithmes — un fichier par chapitre, dans l'ordre du guide original
+% (Guide Pratique de Programmation, édition 80-81)
 % ---------------------------------------------------------------------------
-\input{algorithmes/01-integrale-definie}
-\input{algorithmes/02-mouvement-rectiligne}
-\input{algorithmes/03-rangement-nombres}
-\input{algorithmes/04-nombre-aleatoire}
-\input{algorithmes/05-racine-carree}
+\input{algorithmes/01-pgcd}
+\input{algorithmes/02-dix-fois-dix}
+\input{algorithmes/03-calcul-fractions}
+\input{algorithmes/04-decomposition-premiers}
+\input{algorithmes/05-liste-premiers}
+\input{algorithmes/06-triplets-pythagoriciens}
+\input{algorithmes/07-binaire-decimal}
+\input{algorithmes/08-regle-horner}
+\input{algorithmes/09-triangle}
+\input{algorithmes/10-conique}
+\input{algorithmes/11-fraction-decimale}
+\input{algorithmes/12-calendrier-perpetuel}
+\input{algorithmes/13-determinant}
+\input{algorithmes/14-systeme-lineaire}
+\input{algorithmes/15-polynome-valeur}
+\input{algorithmes/16-polynome-racines}
+\input{algorithmes/17-equation-inconnue}
+\input{algorithmes/18-second-degre-complexe}
+\input{algorithmes/19-nombre-e}
+\input{algorithmes/20-integrale-definie}
+\input{algorithmes/21-mouvement-rectiligne}
+\input{algorithmes/22-rangement-nombres}
+\input{algorithmes/23-nombre-quelconque}
+\input{algorithmes/24-racine-carree}
+\input{algorithmes/25-changement-bases}
+\input{algorithmes/26-solutions-pythagore}
+\input{algorithmes/27-fractions-continues}
+\input{algorithmes/28-constante-euler}
+\input{algorithmes/29-bairstow}
+\input{algorithmes/30-courbe-chien}
+\input{algorithmes/31-meilleur-cercle}
+\input{algorithmes/32-meilleure-parabole}
+\input{algorithmes/33-ellipses-hyperboles}
+\input{algorithmes/34-orbite-planete}
+\input{algorithmes/35-lever-soleil}
+\input{algorithmes/36-pleine-lune}
+\input{algorithmes/37-date-paques}
+\input{algorithmes/38-prisme}
+\input{algorithmes/39-verre-de-vin}
+\input{algorithmes/40-roulette}
+\input{algorithmes/41-mastermind}
 
-% Nouvel algorithme : décommentez et renommez, ou recopiez 00-modele.tex
-% \input{algorithmes/06-nouvel-algorithme}
+% Nouvel algorithme : copiez 00-modele.tex vers algorithmes/NN-slug.tex,
+% remplissez-le, puis ajoutez ici la ligne \input{algorithmes/NN-slug}
 
 \end{document}

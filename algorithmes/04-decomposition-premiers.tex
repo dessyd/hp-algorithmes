@@ -1,0 +1,40 @@
+% ===========================================================================
+% Décomposition en nombres premiers
+% Source : extrait « Décomposition en nombres premiers », p. 5.
+% ===========================================================================
+\begin{algorithme}[prem]{Décomposition en nombres premiers}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Pour décomposer un nombre naturel $N$ en nombres premiers, on divisera
+successivement $N$ par
+\[
+  2,\ 3,\ 5,\ 7,\ 9,\ \dots,\ d
+  \qquad \text{tant que } d^{2} \le N \le (d+2)^{2}.
+\]
+Si aucune de ces divisions n'est exacte, alors $N$ est un nombre premier et
+il n'a pas de décomposition. Si $D$ est par contre un facteur de $N$, il
+faut montrer $D$ ; on peut également remplacer $N$ par $\frac{N}{D}$ pour
+accélérer le calcul.
+
+\begin{organigramme}
+  \pas{Mettez $N$ dans \sto{1}.}
+  \pas{Mettez $d = 1$ dans \sto{2}.}
+  \pas{Prenez $e = 1$ et exécutez les pas \ref{pas:prem:sept} à
+       \ref{pas:prem:dix} y compris.}
+  \pas{Prenez à nouveau $e = 1$ et exécutez les pas \ref{pas:prem:sept} à
+       \ref{pas:prem:dix} y compris.}
+  \pas[prem:cinq]{Prenez $e = 2$ et exécutez les pas \ref{pas:prem:sept} à
+       \ref{pas:prem:dix} y compris.}
+  \pas{\allezau{prem:cinq}.}
+  \pas[prem:sept]{Additionnez $e$ à $d$ dans \sto{2}.}
+  \pas[prem:huit]{Si $N < d^{2}$, \allezau{prem:treize}.}
+  \pas{Si $\frac{N}{d}$ est entier, \allezau{prem:onze}.}
+  \pas[prem:dix]{Retournez au programme principal.}
+  \pas[prem:onze]{Remplacez $N$ par $\frac{N}{d}$ dans \sto{1}.}
+  \pas{Montrez $d$ et \allezau{prem:huit}.}
+  \pas[prem:treize]{Montrez $N$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

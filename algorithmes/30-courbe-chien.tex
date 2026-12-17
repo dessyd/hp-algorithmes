@@ -1,0 +1,60 @@
+% ===========================================================================
+% Courbe du chien (problème de poursuite)
+% Source : extrait « Courbe du chien », p. 36.
+% ===========================================================================
+\begin{algorithme}[chien]{Courbe du chien}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Un chien et un lièvre commencent à courir en même temps. Le lièvre part d'un
+point $(k, q)$ d'un système d'axes orthonormés et court à une vitesse $a$ vers
+le Nord, le long de la droite $x = k$. Le chien part de l'origine et court à
+une vitesse $b \ne a$ vers le lièvre. Si $(x, y)$ et $(k, Y)$ sont les
+coordonnées du chien et du lièvre, on demande de déduire $x$, $y$, $Y$ et le
+temps employé $t$ ; $Y_{\max}$ est également demandé.
+
+En posant $m = \dfrac{a}{b}$ et
+\[
+  K = k\left( \frac{q}{k} + \sqrt{1 + \left(\frac{q}{k}\right)^{2}} \right),
+\]
+la trajectoire du chien s'obtient, pour $E = \dfrac{k-x}{K}$, par
+\[
+  y = C + \frac{K}{2}\left(
+        \frac{E^{1-m}}{m-1} + \frac{E^{m+1}}{m+1} \right),
+\]
+où
+\[
+  C = Y_{\max} = -\frac{K}{2}\left(
+        \frac{(k/K)^{1-m}}{m-1} + \frac{(k/K)^{m+1}}{m+1} \right).
+\]
+La position du lièvre et le temps écoulé se déduisent de
+\[
+  X = E^{-m}, \qquad z = \frac{X^{2}-1}{2X}, \qquad
+  Y = y + z\,E\,K, \qquad t = \frac{Y-q}{a}.
+\]
+
+\begin{organigramme}
+  \pas{Mettez les données $a$, $b$, $k$, $q$ dans \sto{1}, \sto{0}, \sto{2},
+       \sto{3}.}
+  \pas{Mettez $m = \dfrac{a}{b}$, $m-1$, $m+1$ dans \sto{4}, \sto{5}, \sto{6}.}
+  \pas{Calculez
+       $K = k\left( \frac{q}{k} + \sqrt{1 + \left(\frac{q}{k}\right)^{2}} \right)$
+       et mettez $K$ en \sto{7}.}
+  \pas{Calculez
+       $Y_{\max} = C = -\frac{K}{2}\left(
+         \frac{(k/K)^{1-m}}{m-1} + \frac{(k/K)^{m+1}}{m+1} \right)$.}
+  \pas{Montrez $Y_{\max}$ et arrêt.}
+  \pas[chien:choix]{Calculez, à partir du $x$ choisi,
+       $E = \dfrac{k-x}{K}$, et mettez $E$ dans \sto{E}.}
+  \pas{Montrez
+       $y = C + \frac{K}{2}\left(
+         \frac{E^{1-m}}{m-1} + \frac{E^{m+1}}{m+1} \right)$.}
+  \pas{Calculez $X = E^{-m}$.}
+  \pas{Calculez $z = \dfrac{X^{2}-1}{2X}$.}
+  \pas{Montrez $Y = y + z\,E\,K$.}
+  \pas{Montrez $t = \dfrac{Y-q}{a}$ et arrêt.}
+  \pas{Pour un nouvel $x$, \allezau{chien:choix}.}
+\end{organigramme}
+
+\end{algorithme}

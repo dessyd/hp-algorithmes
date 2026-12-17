@@ -1,0 +1,52 @@
+% ===========================================================================
+% La meilleure parabole (ajustement parabolique par les moindres carrés)
+% Source : extrait « La meilleure parabole », p. 38.
+% ===========================================================================
+\begin{algorithme}[parab]{La meilleure parabole}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+La meilleure parabole
+\[
+  a\,x^{2} + b\,x + c - y = 0
+\]
+par un nombre donné de points $(x_i, y_i)$ du plan (base orthonormée) est
+définie ici comme étant la parabole pour laquelle
+\[
+  S = \sum_{i} \left( a\,x_i^{2} + b\,x_i + c - y_i \right)^{2}
+\]
+est minimum, donc pour laquelle les dérivées partielles de $S$ suivant
+$a$, $b$, $c$ sont nulles. Le système linéaire y afférent, avec $a$, $b$,
+$c$ comme inconnues, a pour matrice augmentée
+\[
+  \begin{pmatrix}
+    S_{40} & S_{30} & S_{20} & S_{21} \\
+    S_{30} & S_{20} & S_{10} & S_{11} \\
+    S_{20} & S_{10} & S_{00} & S_{01}
+  \end{pmatrix}
+  \qquad \text{avec } S_{pq} = \sum_{i} x_i^{p}\, y_i^{q}.
+\]
+
+\begin{organigramme}
+  \pas{Videz toutes les mémoires.}
+  \pas[parab:donnees]{Mettez les données $(x_i, y_i)$ dans \sto{A}, \sto{B}.}
+  \pas{Additionnez 1 à $S_{00}$ dans \sto{11}.}
+  \pas{Additionnez $y_i$ à $S_{10}$ dans \sto{7} et \sto{10}.}
+  \pas{Additionnez $x_i$ à $S_{01}$ dans \sto{12}.}
+  \pas{Additionnez $x_i y_i$ à $S_{11}$ dans \sto{8}.}
+  \pas{Additionnez $x_i^{2}$ à $S_{20}$ dans \sto{3}, \sto{6} et \sto{9}.}
+  \pas{Additionnez $x_i^{2} y_i$ à $S_{21}$ dans \sto{4}.}
+  \pas{Additionnez $x_i^{3}$ à $S_{30}$ dans \sto{2} et \sto{5}.}
+  \pas{Additionnez $x_i^{4}$ à $S_{40}$ dans \sto{1}.}
+  \pas{S'il reste encore un couple $(x_i, y_i)$, \allezau{parab:donnees}.}
+  \pas{Résolvez le système (coefficients en \sto{1}, \sto{2}, \dots,
+       \sto{12}).}
+  \pas{Visualisez $a$, $b$, $c$.}
+\end{organigramme}
+
+\note{La résolution du système linéaire $3 \times 3$ (coefficients rangés
+      ligne par ligne en \sto{1} à \sto{12}) est confiée au programme de
+      résolution des systèmes linéaires.}
+
+\end{algorithme}

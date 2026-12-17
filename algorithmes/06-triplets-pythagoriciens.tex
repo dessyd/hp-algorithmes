@@ -1,0 +1,44 @@
+% ===========================================================================
+% Triplets pythagoriciens
+% Source : extrait « Triplets pythagoriciens », p. 7.
+% ===========================================================================
+\begin{algorithme}[pyth]{Triplets pythagoriciens}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Des nombres naturels réciproquement indivisibles $p$, $q$, $r$, pour
+lesquels
+\[
+  p^{2} = q^{2} + r^{2},
+\]
+peuvent être calculés par
+\[
+  p = a^{2} + b^{2}, \qquad q = 2ab, \qquad r = a^{2} - b^{2},
+\]
+où $a$ et $b$ sont réciproquement indivisibles, avec $a > b$ et $a + b$
+impair. Pour établir une liste de ces triplets, on commencera par les plus
+petites valeurs de $a$ et $b$ : pour chaque $a$, on attribuera à $b$ les
+valeurs $1, 2, \dots, a-1$. Pour chaque couple $(a, b)$, il faut contrôler
+si $a + b$ est impair et si le PGCD $D$ de $a$ et $b$ est égal à 1. Si la
+réponse aux deux questions est affirmative, il faut montrer le triplet
+concerné, qui est une solution ; dans le cas contraire, on recommence avec
+le couple $(a, b)$ suivant.
+
+\begin{organigramme}
+  \pas{Mettez $a = 1$ dans \sto{1}.}
+  \pas[pyth:deux]{Additionnez 1 à $a$ dans \sto{1}.}
+  \pas{Mettez $b = 0$ dans \sto{2}.}
+  \pas[pyth:quatre]{Additionnez 1 à $b$ dans \sto{2}.}
+  \pas{Si $a = b$, \allezau{pyth:deux}.}
+  \pas{Calculez $k = \frac{a+b}{2}$.}
+  \pas{Si $k$ est entier, \allezau{pyth:quatre}.}
+  \pas{Cherchez le PGCD $D$ de $a$ et $b$ (voir l'algorithme « PGCD »).}
+  \pas{Si $D \ne 1$, \allezau{pyth:quatre}.}
+  \pas{Calculez $p = a^{2} + b^{2}$ et montrez $p$ (pause).}
+  \pas{Calculez $q = 2ab$ et montrez $q$ (pause).}
+  \pas{Calculez $r = a^{2} - b^{2}$ et montrez $r$ (pause).}
+  \pas{\allezau{pyth:quatre}.}
+\end{organigramme}
+
+\end{algorithme}

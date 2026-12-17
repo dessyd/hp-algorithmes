@@ -1,0 +1,30 @@
+% ===========================================================================
+% Résoudre un triangle (3 côtés donnés, règle du cosinus)
+% Source : extrait « Résoudre un triangle », p. 9.
+% ===========================================================================
+\begin{algorithme}[tri]{Résoudre un triangle}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous nous bornons au cas où les 3 côtés $a$, $b$, $c$ sont donnés. Les angles
+$A$, $B$, $C$ sont calculés au moyen de la règle du cosinus :
+\[
+  \cos A = \frac{b^{2} + c^{2} - a^{2}}{2\,b\,c},
+\]
+ainsi que les 2 autres formules analogues (permutation cyclique des
+côtés).
+
+\begin{organigramme}
+  \pas{Mettez $a$, $b$, $c$ dans \sto{1}, \sto{2}, \sto{3}.}
+  \pas[tri:debut]{Calculez $t = b^{2} + c^{2} - a^{2}$.}
+  \pas{Calculez $n = 2\,b\,c$.}
+  \pas{Calculez $\cos A = \dfrac{t}{n}$.}
+  \pas{Calculez $A$ et montrez $A$ (arrêt).}
+  \pas{Effectuez sur $a$, $b$, $c$ une permutation cyclique : placez $a$ de
+       \sto{1} dans \sto{0}, $b$ de \sto{2} dans \sto{1}, $c$ de \sto{3} dans
+       \sto{2}, $a$ de \sto{0} dans \sto{3}.}
+  \pas{\allezau{tri:debut}.}
+\end{organigramme}
+
+\end{algorithme}
