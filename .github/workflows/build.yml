@@ -32,7 +32,7 @@ jobs:
             sh scripts/check.sh
 
       - name: Publier le PDF en artefact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: algorithmes-pdf
           path: main.pdf
