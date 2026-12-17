@@ -1,0 +1,48 @@
+% ===========================================================================
+% Calcul d'une intégrale définie (méthode de Simpson)
+% Source : extrait « Calcul d'une intégrale définie », pp. 27–28.
+% ===========================================================================
+\begin{algorithme}[integrale]{Calcul d'une intégrale définie}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Nous admettons qu'il s'agit de l'intégrale
+\[
+  I = \int_{a}^{b} f(x)\,dx \qquad (a < b)
+\]
+et que $f(x)$ peut être déduit de $x$ de façon élémentaire.
+
+Une valeur approchée de $I$ est :
+\[
+  \frac{b-a}{6}\left( f(a) + 4 f\!\left(\frac{a+b}{2}\right) + f(b) \right)
+\]
+Cette valeur approchée est d'autant meilleure que $b-a$ est petit. Voilà
+pourquoi l'on divisera l'intervalle d'intégration en $n$ intervalles
+suffisamment petits de longueur $\dfrac{b-a}{n}$, l'on intégrera dans chaque
+intervalle au moyen de la formule précédente et l'on additionnera les
+résultats. On peut choisir le nombre $n$.
+
+\begin{organigramme}
+  \pas{Mettez $a$ dans \sto{1}, $b$ dans \sto{2}, $n$ dans \sto{0}.}
+  \pas{Calculez $e = \dfrac{b-a}{2n}$ et mettez $e$ en \sto{3}.}
+  \pas{Calculez $c = a + 2e$ et mettez $c$ en \sto{4}.}
+  \pas{Mettez $I = 0$ dans \sto{5} et $t = 0$ dans \sto{6}.}
+  \pas[int:boucle]{Calculez $f(a)$ et mettez ce nombre en \sto{7}.}
+  \pas{Calculez $4 f(a+e)$ et ajoutez ce nombre à \sto{7}.}
+  \pas{Calculez $f(c)$ et ajoutez ce nombre à \sto{7}.}
+  \pas{Calculez
+        $J = \dfrac{e}{3}\bigl( f(a) + 4 f(a+e) + f(c) \bigr)$
+        et ajoutez ce nombre à \sto{5}.}
+  \pas{Ajoutez 1 à $t$ dans \sto{6}.}
+  \pas{Si $t = n$, \allezau{int:fin}.}
+  \pas{Autrement, remplacez $a$ par $c$ dans \sto{1} et $c$ par $c + 2e$
+       dans \sto{4}.}
+  \pas{Allez au \pasref{int:boucle}.}
+  \pas[int:fin]{Montrez $I$ de \sto{5} et arrêt.}
+\end{organigramme}
+
+Puisque l'on emploie $f$ plusieurs fois, on effectuera le calcul $f(x)$
+de $x$ au moyen d'une sous-routine (SUBROUTINE).
+
+\end{algorithme}

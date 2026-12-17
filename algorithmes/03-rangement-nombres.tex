@@ -1,0 +1,42 @@
+% ===========================================================================
+% Rangement de nombres
+% Source : extrait « Rangement de nombres », pp. 33–34.
+% ===========================================================================
+\begin{algorithme}[rangement]{Rangement de nombres}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+On présume que l'on dispose des mémoires 0, 1, \ldots, 19 pour stocker un
+nombre quelconque de nombres naturels inégaux dans l'intervalle $[0, 199]$,
+rangés dans un ordre croissant. On peut stocker jusqu'à 10 de ces nombres
+dans une mémoire, sous une forme codée, ceci grâce à une propriété des
+sommes des puissances négatives de deux, laquelle est englobée dans cet
+organigramme.
+
+\begin{organigramme}
+  \pas[rang:nouveau]{Écrivez le nombre choisi $n$ sous la forme
+       $n = 10i + j$ \ ($j < 10$).}
+  \pas{Mettez $i$ dans \sto{I} et calculez $z = 2^{-j}$.}
+  \pas{Prenez $s_i$ de \sto{I} et calculez $f = \FRAC\,(s_i / 2z)$.}
+  \pas{Si $\ent{2f} = 0$, ajoutez $z$ à $s_i$ dans \sto{I}
+       ($n$ n'apparaissait pas encore).}
+  \pas{Attendez (éventuellement) pour un $n$ suivant.}
+  \pas{À l'introduction d'un nouveau $n$, allez au \pasref{rang:nouveau}.}
+  \pas{Pour montrer la liste dans l'ordre, débutez avec $i = 0$ dans
+       \sto{I} et $c = 0$ dans \sto{C}.}
+  \pas[rang:lecture]{Placez $E = s_i$ de \sto{i} dans \sto{E} et prenez
+       $j = 0$ dans \sto{D}.}
+  \pas[rang:decode]{Calculez $k = \ent{E}$ et $f = \FRAC\,(E)$.}
+  \pas{Remplacez $E$ par $2f$ dans \sto{E}.}
+  \pas{Si $k = 0$, allez au \pasref{rang:compte}.}
+  \pas{Montrez $N = 10i + j$.}
+  \pas{Additionnez 1 à $C$ dans \sto{C}.}
+  \pas[rang:compte]{Si $E = 0$, allez au \pasref{rang:avance}.}
+  \pas{Ajoutez 1 à $j$ dans \sto{D} et allez au \pasref{rang:decode}.}
+  \pas[rang:avance]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Si $i < 20$, allez au \pasref{rang:lecture}.}
+  \pas{Montrez $C$ et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

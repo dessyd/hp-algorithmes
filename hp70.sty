@@ -1,0 +1,235 @@
+% ---------------------------------------------------------------------------
+% hp70.sty — Mise en page « algorithmes HP années 1970 »
+% Compilation : XeLaTeX ou LuaLaTeX (polices via fontspec).
+%
+% Style inspiré du « HP-67 Owner's Handbook and Programming Guide »
+% (Hewlett-Packard, 1978) : corps serif proche du Times, titres sans-serif
+% gras, en-têtes courants à la façon des manuels HP, listes de pas
+% numérotés en gras sans-serif.
+%
+% Commandes et environnements fournis :
+%   \begin{algorithme}[clé]{Titre} ... \end{algorithme}
+%       Nouvel algorithme : section numérotée, entrée dans la table des
+%       matières, marque d'en-tête. La clé optionnelle crée le label
+%       \label{algo:clé} (clé unique dans tout le document).
+%   \machine{modèle}     Ligne « Calculatrice : … » sous le titre.
+%   \probleme            Intertitre « PROBLÈME ».
+%   \resume              Intertitre « RÉSUMÉ ».
+%   \hpRubrique{Texte}   Intertitre libre en capitales sans-serif.
+%   \sousprogramme{nom}  Intertitre entrant « Sous-programme nom. ».
+%   \note{Texte}         Note de l'éditeur, en petits caractères italiques.
+%   \begin{organigramme} ... \end{organigramme}
+%       Liste de pas numérotés repartant de 1 à chaque organigramme.
+%   \pas{Texte}                       Pas numéroté simple.
+%   \pas[ancre]{Texte}                Pas numéroté portant l'ancre
+%                                      \label{pas:ancre} (ancre unique
+%                                      dans tout le document).
+%   \pasref{ancre}       « pas N » (référence croisée vers un pas).
+%   \allezau{ancre}      « allez au pas N ».
+%   \sto{n}              Registre mémoire, ex. « STO 3 » (utilisable dans
+%                       et hors des mathématiques).
+%   \rcl{n}              Rappel mémoire « RCL n ».
+%   \FRAC                Partie fractionnaire FRAC.
+%   \ent{x}              Partie entière [x] de la notation d'époque.
+% ---------------------------------------------------------------------------
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hp70}[2026/12/13 v1.0 Mise en page algorithmes HP annees 1970]
+
+% ---------------------------------------------------------------------------
+% Packages requis (tous inclus dans TeX Live / MacTeX complet)
+% ---------------------------------------------------------------------------
+\RequirePackage{etoolbox}
+\RequirePackage{amsmath}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+
+% ---------------------------------------------------------------------------
+% Mise en page A4 recto-verso
+%   marge intérieure élargie + marge de reliure pour la reliure du dos
+% ---------------------------------------------------------------------------
+\RequirePackage[
+  a4paper,
+  twoside,
+  inner=25mm,
+  outer=20mm,
+  top=25mm,
+  bottom=25mm,
+  headheight=15pt,
+  bindingoffset=5mm
+]{geometry}
+
+% ---------------------------------------------------------------------------
+% Polices — reproduire le manuel HP-67 (1978) : corps serif de la famille
+% Times, titres sans-serif type Helvetica, mathématiques Times.
+% Chaîne de chargement, identique sur macOS, TeX Live complet et CI :
+%   1. TeX Gyre (Termes / Heros / Termes Math), si le paquet est installé ;
+%   2. à défaut, polices système Times New Roman / Helvetica (macOS,
+%      Windows) ;
+%   3. en dernier recours, Latin Modern, avec avertissement.
+% Installation recommandée (BasicTeX) :
+%   sudo tlmgr install tex-gyre tex-gyre-math unicode-math
+% ---------------------------------------------------------------------------
+% --- Corps serif : TeX Gyre Termes, sinon Times New Roman, sinon Latin Modern
+\IfFontExistsTF{texgyretermes-regular.otf}{%
+  \setmainfont{texgyretermes}[
+    Extension      = .otf,
+    UprightFont    = *-regular,
+    ItalicFont     = *-italic,
+    BoldFont       = *-bold,
+    BoldItalicFont = *-bolditalic
+  ]%
+}{%
+  \IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}%
+  }{%
+    \PackageWarningNoLine{hp70}{Corps : ni TeX Gyre Termes ni Times New Roman disponibles ; repli en Latin Modern (installez : sudo tlmgr install tex-gyre)}%
+  }%
+}
+% --- Titres sans-serif : TeX Gyre Heros, sinon Helvetica, sinon LM Sans
+\IfFontExistsTF{texgyreheros-regular.otf}{%
+  \setsansfont{texgyreheros}[
+    Extension      = .otf,
+    UprightFont    = *-regular,
+    ItalicFont     = *-italic,
+    BoldFont       = *-bold,
+    BoldItalicFont = *-bolditalic
+  ]%
+}{%
+  \IfFontExistsTF{Helvetica}{%
+    \setsansfont{Helvetica}%
+  }{%
+    \PackageWarningNoLine{hp70}{Titres : ni TeX Gyre Heros ni Helvetica disponibles ; repli en Latin Modern Sans}%
+  }%
+}
+% --- Mathématiques : police Times-compatible via unicode-math si présent
+\IfFileExists{unicode-math.sty}{%
+  \RequirePackage{unicode-math}%
+  \IfFontExistsTF{TeX Gyre Termes Math}{\setmathfont{TeX Gyre Termes Math}}{}%
+}{%
+  \RequirePackage{amssymb}%
+}
+
+\linespread{1.05}
+
+% ---------------------------------------------------------------------------
+% Titres — façon manuel HP : sans-serif gras, sans filet, en cyan.
+% Le corps du texte, les formules et les diagrammes restent en noir.
+% ---------------------------------------------------------------------------
+\titleformat{\section}
+  {\sffamily\bfseries\LARGE\color{cyan}}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex}{2.3ex plus 0.6ex}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\large\color{cyan}}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{3ex plus 1ex}{1.6ex plus 0.4ex}
+
+% ---------------------------------------------------------------------------
+% En-têtes courants — nom de la section (recto), titre du recueil (verso),
+% folio à l'extérieur, filet fin, comme dans le manuel HP-67.
+% \hpTitreCourt est le titre abrégé affiché dans les en-têtes verso.
+% ---------------------------------------------------------------------------
+\newcommand{\hpTitreCourt}{Recueil d'algorithmes}
+\newcommand{\hpShortTitle}[1]{\renewcommand{\hpTitreCourt}{#1}}
+
+\renewcommand{\sectionmark}[1]{\markboth{\MakeUppercase{#1}}{}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\sffamily\small\hpTitreCourt}
+\fancyhead[RO]{\sffamily\small\leftmark}
+\fancyhead[RE]{\sffamily\small\thepage}
+\fancyhead[LO]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\sffamily\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------------------
+% Environnement « algorithme » — un algorithme par section
+% ---------------------------------------------------------------------------
+% \begin{algorithme}[clé]{Titre} ... \end{algorithme}
+\newenvironment{algorithme}[2][]{%
+  \ifblank{#1}{}{\label{algo:#1}}%
+  \section{#2}%
+}{%
+  \par
+}
+
+% Ligne de métadonnées sous le titre
+\newcommand{\machine}[1]{%
+  \par\nobreak\smallskip\noindent
+  {\sffamily\small Calculatrice : #1}\par\nobreak\smallskip}
+
+% ---------------------------------------------------------------------------
+% Intertitres internes d'un algorithme
+% ---------------------------------------------------------------------------
+\newcommand{\hpRubrique}[1]{%
+  \par\bigskip\noindent
+  {\sffamily\bfseries\color{cyan}\MakeUppercase{#1}}\par\nobreak\smallskip}
+
+\newcommand{\probleme}{\hpRubrique{Problème}}
+\newcommand{\resume}{\hpRubrique{Résumé}}
+
+% Intertitre entrant pour un sous-programme : « Sous-programme A. »
+\newcommand{\sousprogramme}[1]{%
+  \par\medskip\noindent{\sffamily\bfseries\color{cyan}Sous-programme #1.}\quad}
+
+% Note de l'éditeur (extrait incomplet, corrections, etc.)
+\newcommand{\note}[1]{%
+  \par\smallskip\noindent{\footnotesize\itshape N.D. : #1}\par\smallskip}
+
+% ---------------------------------------------------------------------------
+% Organigrammes — pas numérotés
+% ---------------------------------------------------------------------------
+% Liste interne (le nom contient un @ : non destiné au clavier de l'auteur)
+\newlist{@@hppas}{enumerate}{1}
+\setlist[@@hppas]{%
+  label      = \normalfont\sffamily\bfseries\arabic*.,
+  ref        = \arabic*,
+  leftmargin = 2.8em,
+  labelsep   = 0.7em,
+  itemsep    = 2pt,
+  topsep     = 5pt,
+  parsep     = 0pt}
+
+% \begin{organigramme} ... \end{organigramme}
+\newenvironment{organigramme}{%
+  \hpRubrique{Organigramme}%
+  \begin{@@hppas}%
+}{%
+  \end{@@hppas}%
+}
+
+% \pas{Texte}  ou  \pas[ancre]{Texte}
+% L'ancre doit être unique dans tout le document : préfixez-la par
+% l'algorithme (ex. integ:fin, mru:mult).
+\newcommand{\pas}[2][]{%
+  \item\ifblank{#1}{}{\label{pas:#1}}#2}
+
+% Références croisées
+\newcommand{\pasref}[1]{pas~\ref{pas:#1}}
+\newcommand{\allezau}[1]{allez au \pasref{#1}}
+
+% ---------------------------------------------------------------------------
+% Notation d'époque
+% ---------------------------------------------------------------------------
+% Registres mémoire — utilisables en mode texte et mathématique
+\newcommand{\sto}[1]{\text{\textsf{STO}~#1}}
+\newcommand{\rcl}[1]{\text{\textsf{RCL}~#1}}
+
+% Fonctions de la machine
+\newcommand{\FRAC}{\text{\textsf{FRAC}}}
+
+% Partie entière [x] (crochets à taille automatique)
+\newcommand{\ent}[1]{\ensuremath{\left[\,#1\,\right]}}
+
+\endinput

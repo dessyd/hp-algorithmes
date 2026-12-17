@@ -1,0 +1,44 @@
+% ===========================================================================
+% Arbre binaire de décision — mouvement rectiligne uniformément varié
+% Reprise de la figure du document d'origine (p. 29).
+% Code binaire (e, v, t) : 1 = donnée présente, 0 = donnée absente.
+% Branche supérieure = condition vraie (oui), inférieure = non.
+% ===========================================================================
+\begin{tikzpicture}[
+  cond/.style={draw, rounded corners=2pt, inner sep=3pt, font=\small},
+  feuille/.style={draw, inner sep=3pt, font=\scriptsize, align=center},
+  etq/.style={font=\scriptsize, inner sep=2pt}
+]
+% --- nœuds condition ---
+\node[cond]  (e)   at (0mm,  -35mm) {$e \neq 0~?$};
+\node[cond]  (v1)  at (30mm, -15mm) {$v \neq 0~?$};
+\node[cond]  (v0)  at (30mm, -55mm) {$v \neq 0~?$};
+\node[cond]  (t11) at (60mm,  -5mm) {$t \neq 0~?$};
+\node[cond]  (t10) at (60mm, -25mm) {$t \neq 0~?$};
+\node[cond]  (t01) at (60mm, -45mm) {$t \neq 0~?$};
+\node[cond]  (t00) at (60mm, -65mm) {$t \neq 0~?$};
+% --- feuilles ---
+\node[feuille] (l111) at (92mm,   0mm) {111\\ trop de données};
+\node[feuille] (l110) at (92mm, -10mm) {110\\ sous-programme 6};
+\node[feuille] (l101) at (92mm, -20mm) {101\\ sous-programme 5};
+\node[feuille] (l100) at (92mm, -30mm) {100\\ sous-programme 4};
+\node[feuille] (l011) at (92mm, -40mm) {011\\ sous-programme 3};
+\node[feuille] (l010) at (92mm, -50mm) {010\\ sous-programme 2};
+\node[feuille] (l001) at (92mm, -60mm) {001\\ sous-programme 1};
+\node[feuille] (l000) at (92mm, -70mm) {000\\ trop peu de données};
+% --- arêtes ---
+\draw (e)   -- node[etq, above] {oui} (v1);
+\draw (e)   -- node[etq, below] {non} (v0);
+\draw (v1)  -- node[etq, above] {oui} (t11);
+\draw (v1)  -- node[etq, below] {non} (t10);
+\draw (v0)  -- node[etq, above] {oui} (t01);
+\draw (v0)  -- node[etq, below] {non} (t00);
+\draw (t11) -- node[etq, above] {oui} (l111);
+\draw (t11) -- node[etq, below] {non} (l110);
+\draw (t10) -- node[etq, above] {oui} (l101);
+\draw (t10) -- node[etq, below] {non} (l100);
+\draw (t01) -- node[etq, above] {oui} (l011);
+\draw (t01) -- node[etq, below] {non} (l010);
+\draw (t00) -- node[etq, above] {oui} (l001);
+\draw (t00) -- node[etq, below] {non} (l000);
+\end{tikzpicture}

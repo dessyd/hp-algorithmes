@@ -1,0 +1,44 @@
+# =============================================================================
+# Compilation et validation LaTeX indépendantes du poste local.
+# Déclencheurs :
+#   - push / pull request : compilation + validation, PDF en artefact ;
+#   - tag v* : en plus, publication du PDF dans une Release GitHub.
+# Moteur : XeLaTeX via latexmk (cf. .latexmkrc), TeX Live complet en conteneur.
+# =============================================================================
+name: LaTeX
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+
+      - name: Compiler et valider (XeLaTeX, TeX Live 2026)
+        uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: 2026
+          run: |
+            latexmk main.tex
+            sh scripts/check.sh
+
+      - name: Publier le PDF en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: algorithmes-pdf
+          path: main.pdf
+
+      - name: Joindre le PDF à la Release (tags uniquement)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: main.pdf

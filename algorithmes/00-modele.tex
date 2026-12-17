@@ -1,0 +1,37 @@
+% ===========================================================================
+% MODÈLE — Copier ce fichier vers algorithmes/NN-slug.tex (NN = numéro
+% d'ordre), remplir, puis ajouter la ligne
+%     \input{algorithmes/NN-slug}
+% dans main.tex à l'endroit souhaité.
+%
+% Règles :
+%   • La clé de \begin{algorithme} et les ancres de \pas doivent être
+%     uniques dans tout le document ; préfixez-les par un raccourci de
+%     l'algorithme (ex. integ:, mru:, alea:).
+%   • Les pas se numérotent automatiquement et repartent de 1 à chaque
+%     environnement organigramme.
+%   • Les renvois se font uniquement par \pasref{ancre} ou \allezau{ancre},
+%     jamais en écrivant un numéro en dur.
+% ===========================================================================
+\begin{algorithme}[cle]{Titre de l'algorithme}
+
+\machine{HP-67 / HP-97}      % optionnel ; supprimer la ligne si inutile
+
+\probleme
+Description du problème, hypothèses et formules utiles.
+\[
+  % formule principale
+\]
+
+% \resume                    % si l'algorithme comporte un résumé (tableau)
+% \sousprogramme{A}          % présentation des sous-programmes éventuels
+
+\begin{organigramme}
+  \pas{Premier pas.}
+  \pas[ancre]{Pas portant une ancre, référencé par \pasref{ancre}.}
+  \pas{Si la condition est remplie, \allezau{ancre}.}
+\end{organigramme}
+
+% \note{Note de l'éditeur, par exemple extrait source incomplet.}
+
+\end{algorithme}

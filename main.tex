@@ -1,0 +1,76 @@
+% ===========================================================================
+% Algorithmes de calcul — Recueil d'organigrammes pour calculatrices
+% programmables Hewlett-Packard (années 1970).
+%
+% Format : A4, recto-verso (marge de reliure incluse, voir hp70.sty).
+% Compilation : XeLaTeX ou LuaLaTeX, deux passes successives :
+%     xelatex main.tex && xelatex main.tex
+%
+% Structure du projet (voir README.md) :
+%   hp70.sty                  mise en page, styles et commandes réutilisables
+%   algorithmes/00-modele.tex  modèle vierge pour un nouvel algorithme
+%   algorithmes/NN-slug.tex    un fichier par algorithme
+%   figures/                  figures TikZ partagées
+%
+% Pour ajouter un algorithme : copier algorithmes/00-modele.tex vers
+% algorithmes/NN-slug.tex, le remplir, puis ajouter ci-dessous la ligne
+%   \input{algorithmes/NN-slug}
+% dans l'ordre souhaité (la numérotation des sections est automatique).
+% ===========================================================================
+\documentclass[11pt,a4paper,twoside]{article}
+
+\usepackage[french]{babel}
+\usepackage{hp70}
+\usepackage[hidelinks]{hyperref}
+
+% Titre abrégé affiché dans les en-têtes des pages verso :
+\hpShortTitle{Algorithmes de calcul}
+
+\title{Algorithmes de calcul}
+\author{D'après les publications Hewlett-Packard des années 1970}
+\date{Décembre 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Page de titre — à la manière des couvertures des manuels HP
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  {\sffamily\bfseries\large HEWLETT\hspace{0.2em}\textregistered
+   \hspace{0.6em}PACKARD\par}
+  \vspace{6mm}
+  {\sffamily\small Collection d'algorithmes pour calculatrices programmables\par}
+  \vspace{18mm}
+  \rule{\textwidth}{1pt}\par\vspace{4mm}
+  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont ALGORITHMES\par}
+  \vspace{4mm}
+  {\sffamily\bfseries\color{cyan}\fontsize{36}{42}\selectfont DE CALCUL\par}
+  \vspace{4mm}
+  \rule{\textwidth}{1pt}\par\vspace{10mm}
+  {\sffamily\large\color{cyan} Recueil d'organigrammes des années 1970\par}
+  \vspace{4mm}
+  {\large HP-67 / HP-97\par}
+  \vfill
+  {\sffamily\small Édition de décembre 2026\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% Table des matières
+% ---------------------------------------------------------------------------
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------------------
+% Les algorithmes — un fichier par algorithme, dans l'ordre voulu
+% ---------------------------------------------------------------------------
+\input{algorithmes/01-integrale-definie}
+\input{algorithmes/02-mouvement-rectiligne}
+\input{algorithmes/03-rangement-nombres}
+\input{algorithmes/04-nombre-aleatoire}
+\input{algorithmes/05-racine-carree}
+
+% Nouvel algorithme : décommentez et renommez, ou recopiez 00-modele.tex
+% \input{algorithmes/06-nouvel-algorithme}
+
+\end{document}

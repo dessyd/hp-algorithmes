@@ -1,0 +1,119 @@
+% ===========================================================================
+% Mouvement rectiligne uniformément varié avec v0 = 0
+% Source : extrait « Mouvement rectiligne uniformément varié », pp. 29–32.
+% Figure : figures/arbre-binaire.tex (arbre de décision (e, v, t)).
+% ===========================================================================
+\begin{algorithme}[mru]{Mouvement rectiligne uniformément varié avec
+  \texorpdfstring{$v_0 = 0$}{v0 = 0}}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Formules de base :
+\[
+  e = \frac{a\,t^{2}}{2}, \qquad v = a\,t,
+\]
+d'où
+\[
+  e = \frac{v^{2}}{2a}, \qquad e = \frac{v\,t}{2}, \qquad t = \frac{v}{a}.
+\]
+Nous disposons de 4 éléments : $e$, $v$, $t$, $a$. Une solution existe si
+l'on recherche 2 inconnues à partir de 2 données. Nous distinguons 6 cas
+différents ; la technique de l'arbre binaire peut s'avérer intéressante :
+
+\begin{center}
+  \input{figures/arbre-binaire}
+\end{center}
+
+\resume
+\noindent
+\begin{center}
+\begin{tabular}{ccc}
+  \toprule
+  \textbf{Données} & \textbf{Inconnues} & \textbf{Sous-programme} \\
+  \midrule
+  $e, v$ & $t, a$ & 6 \\
+  $e, t$ & $v, a$ & 5 \\
+  $e, a$ & $v, t$ & 4 \\
+  $v, t$ & $e, a$ & 3 \\
+  $v, a$ & $e, t$ & 2 \\
+  $t, a$ & $e, v$ & 1 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Dans ces différents sous-programmes, plusieurs formules sont identiques.
+Pour ces calculs, on fera appel à des sous-programmes de niveau 2 :
+\[
+  e_1 = \frac{a\,t^{2}}{2}, \quad
+  e_2 = \frac{v^{2}}{2a}, \quad
+  e_3 = \frac{v\,t}{2}; \qquad
+  v_1 = \sqrt{2\,a\,e}, \quad
+  v_2 = \frac{2\,e}{t}; \qquad
+  t_1 = \frac{2\,e}{v}, \quad
+  a_1 = \frac{v}{t}.
+\]
+
+\hpRubrique{Sous-programmes}
+\sousprogramme{1} $e_1$, puis envoi au sous-programme A.\par
+\sousprogramme{2} $e_2$, puis envoi au sous-programme B.\par
+\sousprogramme{3} $e_3$, puis envoi au sous-programme C.\par
+\sousprogramme{4} sous-programmes A et B.\par
+\sousprogramme{5} $v_2$, puis envoi au sous-programme C.\par
+\sousprogramme{6} sous-programmes B et C.\par
+\medskip
+\sousprogramme{A} $v_1$.\par
+\sousprogramme{B} $t_1$.\par
+\sousprogramme{C} $a_1$.\par
+
+\begin{organigramme}
+  \pas{Effacez toutes les mémoires.}
+  \pas{Introduisez les données dans les mémoires correspondantes :
+       $e$ en \sto{1}, $v$ en \sto{2}, $t$ en \sto{3}, $a$ en \sto{4}.}
+  \pas{Introduisez 1 en \sto{5}, 0 en \sto{6}, 3 en \sto{I}.}
+  \pas[mru:rappel]{Rappelez la mémoire $(i)$ indirectement d'après le
+       contenu de \sto{I}.}
+  \pas{Si $\sto{(i)} = 0$, \allezau{mru:mult}.}
+  \pas{Ajoutez le contenu de \sto{5} à celui de \sto{6} et placez cette
+       somme en \sto{6}.}
+  \pas[mru:mult]{Multipliez le contenu de \sto{5} par 2 et placez ce
+       produit en \sto{5}.}
+  \pas[mru:dec]{Soustrayez 1 de \sto{I}.}
+  \pas{Répétez les pas \ref{pas:mru:rappel} à \ref{pas:mru:dec} jusqu'à
+       ce que $\sto{I} = 0$.}
+  \pas{Placez le contenu de \sto{6} en \sto{I}.}
+  \pas{Exécutez le sous-programme indiqué indirectement par le contenu de
+       $\sto{I}$ ($1 \leq I \leq 6$) :}
+  \begin{enumerate}[label=\alph*), leftmargin=3.2em, itemsep=1pt, topsep=2pt]
+    \item Sous-programme 1 :
+          $\sto{1} = (\sto{3})^{2} \times (\sto{4}) / 2$ ;
+          exécutez le sous-programme A, puis allez ensuite au
+          \pasref{mru:fin}.
+    \item Sous-programme 2 :
+          $\sto{1} = (\sto{2})^{2} / 2 \times (\sto{4})$ ;
+          exécutez le sous-programme B, puis allez ensuite au
+          \pasref{mru:fin}.
+    \item Sous-programme 3 :
+          $\sto{1} = (\sto{2}) \times (\sto{3}) / 2$ ;
+          exécutez le sous-programme C, puis allez ensuite au
+          \pasref{mru:fin}.
+    \item Sous-programme 4 : exécutez le sous-programme A, exécutez le
+          sous-programme B ; allez au \pasref{mru:fin}.
+    \item Sous-programme 5 :
+          $\sto{2} = 2 \times (\sto{1}) / (\sto{3})$ ;
+          exécutez le sous-programme C, puis allez ensuite au
+          \pasref{mru:fin}.
+    \item Sous-programme 6 : exécutez le sous-programme B, exécutez le
+          sous-programme C ; allez au \pasref{mru:fin}.
+  \end{enumerate}
+  \pas{Sous-programme A :
+       $\sto{2} = \sqrt{2 \times (\sto{4}) \times (\sto{1})}$.}
+  \pas{Sous-programme B :
+       $\sto{3} = 2 \times (\sto{1}) / (\sto{2})$.}
+  \pas{Sous-programme C :
+       $\sto{4} = (\sto{2}) / (\sto{3})$.}
+  \pas[mru:fin]{Montrez \sto{1} ($e$), \sto{2} ($v$), \sto{3} ($t$),
+       \sto{4} ($a$) et arrêt.}
+\end{organigramme}
+
+\end{algorithme}

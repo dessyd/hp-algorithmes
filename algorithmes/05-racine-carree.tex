@@ -1,0 +1,50 @@
+% ===========================================================================
+% Racine carrée et reste à 4K chiffres d'un nombre N
+% Source : extrait « Racine carrée et reste à 4K chiffres », p. 36.
+% ATTENTION : l'extrait source s'interrompt au pas 8 ; l'organigramme
+% d'origine se poursuit jusqu'au pas 25 (voir la note en fin d'organigramme).
+% Les renvois « pas 25 » sont conservés tels quels.
+% ===========================================================================
+\begin{algorithme}[racine]{Racine carrée et reste à
+  \texorpdfstring{$4K$}{4K} chiffres d'un nombre \texorpdfstring{$N$}{N}}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+On réduit tout d'abord $N$ à un nombre naturel de 7 ou 8 chiffres en le
+multipliant par une puissance paire de 10. La valeur approchée de la
+racine carrée $a$ est obtenue par la méthode habituelle par groupes de
+quatre chiffres. Ces groupes sont représentés par $a_i$ ($i = 1, 2,
+\ldots, K$). Chaque fois que l'on a trouvé un groupe de $a$, on calcule
+également le reste correspondant $r$ en groupes de 4 chiffres ($r_i$). Des
+groupes de $r_i$ et $a_i$ correspondants peuvent être mis ensemble dans
+une mémoire sous la forme $r_i + (a_i / 10^{4})$.
+
+\begin{organigramme}
+  \pas{Videz toutes les mémoires et placez $N$, $K$ en \sto{1}, \sto{E}.}
+  \pas{Réduisez $N$ à un nombre naturel de 7 ou 8 chiffres en remplaçant
+       $N$ par $N \cdot 10^{2(3 - \ent{\log \sqrt{N}})}$ en \sto{1}.}
+  \pas{Cherchez $a_1 = \ent{\sqrt{N}}$ et $r_1 = N - a_1^{2}$ et placez ce
+       couple en \sto{1}. Si $r_1 = 0$, arrêt (allez au pas 25).}
+  \pas{Additionnez 1 à $k$ en \sto{D} ($k + 1$ représente le nombre de
+       couples $r_i, a_i$). Si $k = K$, allez au pas 25.}
+  \pas{Si l'on pose $n = N = a^{2} + r$, $a = a_1$, $r = r_1$, et
+       $n \cdot 10^{8} = A^{2} + R$, $A = a \cdot 10^{4} + m$,
+       $m = a_2$, $R = R_1 10^{4} + R_2$, il faut trouver $m$, $R_1$,
+       $R_2$ de
+       $r \cdot 10^{8} = 2am \cdot 10^{4} + m^{2} + R_1 10^{4} + R_2$.
+       Prenez comme valeur maximum de $m$ :
+       $m = 1 + \ent{\dfrac{r + 1}{2a}\,10^{4}}$ en \sto{0}.}
+  \pas[rac:dec]{Soustrayez 1 de $m$ en \sto{0}.}
+  \pas{Cherchez $R_1 = r \cdot 10^{4} - 2am$ ; si $R_1 < 0$,
+       allez au \pasref{rac:dec}.}
+  \pas{Cherchez $R_2 = R_1 \cdot 10^{4} - m^{2}$ ; si $R_2 < 0$,
+       allez au \pasref{rac:dec}.}
+\end{organigramme}
+
+\note{Extrait incomplet : l'organigramme d'origine se poursuit jusqu'au
+pas 25 (mise en mémoire des couples $r_i$, $a_i$ et affichage du
+résultat) ; les pages suivantes de la source ne sont pas disponibles.
+À compléter.}
+
+\end{algorithme}

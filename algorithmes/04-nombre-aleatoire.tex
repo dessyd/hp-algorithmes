@@ -1,0 +1,29 @@
+% ===========================================================================
+% Nombre naturel quelconque (RANDOM)
+% Source : extrait « Nombre naturel quelconque », p. 35.
+% ===========================================================================
+\begin{algorithme}[aleatoire]{Nombre naturel quelconque}
+
+\machine{HP-67 / HP-97}
+
+\probleme
+Voici une des nombreuses manières de trouver un nombre naturel quelconque
+$N$ (RANDOM) de $n$ chiffres, tous choisis dans l'intervalle $[1, m]$,
+dépendant d'un nombre de départ (SEED).
+
+\begin{organigramme}
+  \pas{Mettez $n$ dans \sto{1} et $m$ dans \sto{2}.}
+  \pas{Mettez $s$ dans \sto{3}.}
+  \pas{Additionnez $\pi$ à $s$ dans \sto{3}.}
+  \pas{Prenez $N = 0$ dans \sto{4}.}
+  \pas{Prenez $i = 0$ dans \sto{5}.}
+  \pas[alea:chiffre]{Remplacez $s$ par
+       $\FRAC\,(10^{4} \cdot \lvert \sin s \rvert)$ dans \sto{3}.}
+  \pas{Calculez $d = 1 + \ent{m\,s}$.}
+  \pas{Remplacez $N$ par $10N + d$ dans \sto{4}.}
+  \pas{Additionnez 1 à $i$ dans \sto{5}.}
+  \pas{Si $i \neq n$, allez au \pasref{alea:chiffre}.}
+  \pas{Le nombre $N$ se trouve en \sto{4}. Arrêt.}
+\end{organigramme}
+
+\end{algorithme}
