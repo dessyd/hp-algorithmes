@@ -427,7 +427,7 @@ def write_png(path: Path, width: int, height: int, pixels: bytearray):
 # deux fois plus larges que la version précédente et plus d'espace entre
 # deux lignes, pour une lecture au wand facilitée.
 NARROW, GAP, WIDE, SCALE = 6, 6, 12, 4
-BAR_H = 40        # hauteur d'une ligne de barres, en unités
+BAR_H = 80        # hauteur d'une ligne de barres, en unités (x2 pour le wand)
 ROW_GAP = 24      # espace entre deux lignes, en unités
 MARGIN = 6        # marge horizontale, en unités
 TEXT_WIDTH_MM = 160.0   # largeur d'impression de la plus longue ligne (mm)
@@ -548,13 +548,13 @@ def main():
         num = slug.split("-")[0]
         annexe1.append(
             f"\\clearpage\n"
-            f"\\subsection*{{{num} — {title} (XEQ \"{label}\")}}\n"
+            f"\\subsection*{{{num} - {label} \\textbf{{{title}}}}}\n"
             f"\\lstinputlisting[style=focal]{{figures/listings/{slug}.lst}}\n\n"
         )
         annexe2.append(
             f"\\clearpage\n"
             f"\\subsection*{{{num} - {label} \\textbf{{{title}}}}}\n"
-            f"\\noindent\\includegraphics[width={width_mm:.1f}mm]"
+            f"\\noindent\\includegraphics[width={width_mm:.1f}mm, height=0.90\\textheight, keepaspectratio]"
             f"{{figures/barcodes/{slug}.png}}\n\n"
         )
         print(f"{slug}: {n_stmt} instructions, {len(raw)} octets, "
