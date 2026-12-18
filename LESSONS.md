@@ -32,6 +32,10 @@ prochaines sessions.
   cloisonné, à préférer si un token fuite. Ne jamais commiter de token ;
   révoquer tout token exposé. Secours headless :
   `git push https://x-access-token:$(gh auth token)@github.com/USER/REPO.git main`.
+  **Piège** : un push qui modifie `.github/workflows/*.yml` exige le scope
+  `workflow` en plus — sinon `refusing to allow an OAuth App to create or
+  update workflow ... without workflow scope`. Contournement : pousser ce
+  commit en SSH, ou donner le scope `workflow` au token (`gh auth refresh -s workflow`).
 - **Signature des commits** : `commit.gpgsign=true` + `gpg.format=ssh` +
   `user.signingkey`. Deux pièges :
   1. la clé publique de signature doit être **enregistrée sur la forge** ;
