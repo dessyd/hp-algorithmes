@@ -422,27 +422,41 @@ def write_png(path: Path, width: int, height: int, pixels: bytearray):
     path.write_bytes(png)
 
 
+# Dimensions en unités (1 unité = SCALE px). Barre large = 2 × étroite,
+# espace = 1 étroite (ratio 1:2 conforme au manuel 82153-90019). Barres
+# deux fois plus larges que la version précédente et plus d'espace entre
+# deux lignes, pour une lecture au wand facilitée.
+NARROW, GAP, WIDE, SCALE = 6, 6, 12, 4
+BAR_H = 40        # hauteur d'une ligne de barres, en unités
+ROW_GAP = 24      # espace entre deux lignes, en unités
+MARGIN = 6        # marge horizontale, en unités
+TEXT_WIDTH_MM = 160.0   # largeur d'impression de la plus longue ligne (mm)
+
+
+def row_units(bits) -> int:
+    return sum((WIDE if b else NARROW) + GAP for b in bits)
+
+
 def render_barcode_png(path: Path, rows):
-    NARROW, GAP, WIDE, SCALE = 3, 3, 6, 4     # unités ; 1 unité = SCALE px
-    BAR_H = 20 * SCALE
-    ROW_GAP = 8 * SCALE
-    MARGIN = 6 * SCALE
+    """Rend le PNG du code-barres ; renvoie la largeur (en unités) de la
+    plus longue ligne, pour calculer la largeur d'impression."""
     all_bits = [bits_of_row(r) for r in rows]
-    max_units = max(sum((WIDE if b else NARROW) + GAP for b in bits) for bits in all_bits)
-    width = 2 * MARGIN + max_units * SCALE
-    height = len(rows) * BAR_H + (len(rows) - 1) * ROW_GAP + 2 * (ROW_GAP // 2)
+    max_units = max(row_units(b) for b in all_bits)
+    width = (2 * MARGIN + max_units) * SCALE
+    height = len(rows) * BAR_H * SCALE + (len(rows) - 1) * ROW_GAP * SCALE + ROW_GAP * SCALE
     px = bytearray(b"\xff" * (width * height))   # blanc
-    y = ROW_GAP // 2
+    y = (ROW_GAP // 2) * SCALE
     for bits in all_bits:
-        x = MARGIN
+        x = MARGIN * SCALE
         for b in bits:
             w = (WIDE if b else NARROW) * SCALE
-            for yy in range(y, y + BAR_H):
+            for yy in range(y, y + BAR_H * SCALE):
                 base = yy * width + x
                 px[base:base + w] = b"\x00" * w
             x += w + GAP * SCALE
-        y += BAR_H + ROW_GAP
+        y += (BAR_H + ROW_GAP) * SCALE
     write_png(path, width, height, px)
+    return max_units
 
 
 # ── Annexes LaTeX ─────────────────────────────────────────────────────────────
@@ -507,6 +521,7 @@ def main():
         sys.exit("aucun fichier hp41/*.focal trouvé")
     annexe1 = ["% Généré par scripts/hp41_artifacts.py — ne pas éditer à la main.\n"]
     annexe2 = ["% Généré par scripts/hp41_artifacts.py — ne pas éditer à la main.\n"]
+    prepared = []
     for focal in focals:
         slug = focal.stem
         # copie translittérée pour l'annexe 1 (symboles -> $...$, mathescape)
@@ -519,25 +534,36 @@ def main():
         back = decode(raw)
         assert back == statements, f"{slug}: écart encode/décode\n{statements}\n{back}"
         (HP41 / f"{slug}.raw").write_bytes(raw)
-        rows = barcode_rows(raw)
-        render_barcode_png(BARCODES / f"{slug}.png", rows)
+        prepared.append((focal, slug, raw, barcode_rows(raw), len(statements)))
+    # échelle d'impression uniforme pour tous les codes-barres : la plus longue
+    # ligne de tous les programmes occupe TEXT_WIDTH_MM (barres idem partout)
+    global_max = max(max(row_units(bits_of_row(r)) for r in rows)
+                     for (_, _, _, rows, _) in prepared)
+    unit_mm = TEXT_WIDTH_MM / (2 * MARGIN + global_max)
+    for focal, slug, raw, rows, n_stmt in prepared:
+        max_units = render_barcode_png(BARCODES / f"{slug}.png", rows)
+        width_mm = (2 * MARGIN + max_units) * unit_mm
         title = chapter_title(slug)
         label = LABEL_RE.search(focal.read_text(encoding="utf-8")).group(1)
         num = slug.split("-")[0]
         annexe1.append(
+            f"\\clearpage\n"
             f"\\subsection*{{{num} — {title} (XEQ \"{label}\")}}\n"
             f"\\lstinputlisting[style=focal]{{figures/listings/{slug}.lst}}\n\n"
         )
         annexe2.append(
-            f"\\subsection*{{{num} — {title} — XEQ \"{label}\" ({len(raw)} octets)}}\n"
-            f"\\noindent\\includegraphics[width=160mm, height=0.92\\textheight, keepaspectratio]"
+            f"\\clearpage\n"
+            f"\\subsection*{{{num} - {label} \\textbf{{{title}}}}}\n"
+            f"\\noindent\\includegraphics[width={width_mm:.1f}mm]"
             f"{{figures/barcodes/{slug}.png}}\n\n"
         )
-        print(f"{slug}: {len(statements)} instructions, {len(raw)} octets, "
-              f"{len(rows)} ligne(s) de code-barres, label {label}")
+        print(f"{slug}: {n_stmt} instructions, {len(raw)} octets, "
+              f"{len(rows)} ligne(s) de code-barres, label {label}, "
+              f"largeur imprimée {width_mm:.1f} mm")
     (REPO / "annexe1-listings.tex").write_text("".join(annexe1), encoding="utf-8")
     (REPO / "annexe2-barcodes.tex").write_text("".join(annexe2), encoding="utf-8")
-    print(f"OK : {len(focals)} programmes -> .raw + codes-barres + annexes")
+    print(f"OK : {len(focals)} programmes -> .raw + codes-barres + annexes "
+          f"(1 unité = {unit_mm:.4f} mm, barre étroite = {NARROW * unit_mm:.3f} mm)")
 
 
 if __name__ == "__main__":

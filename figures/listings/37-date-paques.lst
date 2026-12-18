@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   j XEQ "PASQUES"   (année j ; j<1583 -> calendrier julien, flag 0 armé)
+%%   j XEQ "PAQUES"   (année j ; j<1583 -> calendrier julien, flag 0 armé)
 %%   -> affiche P : Pâques tombe le P mars (P $\leq$ 31) ou le P-31 avril.
 %%
 %% Registres : R00=j R01=a R02=s,h R03=k,d   ; flag 0 = julien
@@ -15,7 +15,7 @@
 %%   w=(INT(5j/4)+d-h) mod 7, P=28+d-w.
 %% ===========================================================================
 
-01 LBL "PASQUES"        ; point d'entrée (XEQ "PASQUES")
+01 LBL "PAQUES"        ; point d'entrée (XEQ "PAQUES")
 02 STO 00         ; R00 = j (année)      (pile : X=j)
 03 CF 00          ; annule l'indicateur 0
 04 RCL 00

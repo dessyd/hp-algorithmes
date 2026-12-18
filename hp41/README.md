@@ -23,7 +23,7 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
      `TRIANG`, `CONIQUE`, `FRCDEC`, `CALEND`, `DETERM`, `SYSLIN`, `POLVAL`,
      `RACINES`, `EQINC`, `DEG2CX`, `NBRE-E`, `INTEG`, `CINEM`, `TRI`, `ALEA`,
      `RACINE`, `BASES`, `PYTH2`, `FRCONT`, `EULER`, `BAIRSTW`, `CHIEN`,
-     `CERCLE`, `PARABO`, `ELLHYP`, `ORBITE`, `SOLEIL`, `LUNE`, `PASQUES`,
+     `CERCLE`, `PARABO`, `ELLHYP`, `ORBITE`, `SOLEIL`, `LUNE`, `PAQUES`,
      `PRISME`, `VIN`, `ROULET`, `MASTER`.
 - Boucles internes en **labels numériques** (`LBL 00`, `GTO 00` — opcodes
   courts) ; labels alpha secondaires (`LBL "B"`…) réservés aux sous-programmes
@@ -76,7 +76,7 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
 | 34 | `34-orbite-planete.focal` | `ORBITE` |
 | 35 | `35-lever-soleil.focal` | `SOLEIL` |
 | 36 | `36-pleine-lune.focal` | `LUNE` |
-| 37 | `37-date-paques.focal` | `PASQUES` |
+| 37 | `37-date-paques.focal` | `PAQUES` |
 | 38 | `38-prisme.focal` | `PRISME` (variantes `B`…`F`) |
 | 39 | `39-verre-de-vin.focal` | `VIN` |
 | 40 | `40-roulette.focal` | `ROULET` |
