@@ -82,6 +82,26 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
 | 40 | `40-roulette.focal` | `ROULET` |
 | 41 | `41-mastermind.focal` | `MASTER` |
 
+## Références
+
+- **Table d'opcodes HP-41 faisant autorité** :
+  [literature.hpcalc.org/community/hp41-synthetic-prog.pdf](https://literature.hpcalc.org/community/hp41-synthetic-prog.pdf)
+  (table 2-1 « HP-41C Byte Table » ; LBL 00-14 = `01`-`0F`, RCL/STO 00-15 =
+  `20`-`3F`, GTO 00-14 = `B1`-`BF`, `AE` = GTO IND, `CF` = LBL 15-99,
+  `D0 00 nn` = GTO 15-99, `E0 00 nn` = XEQ nn, `C0 .. F<len> ..` = labels
+  globaux, `1D`/`1E` = GTO/XEQ alpha, `F0`-`FF` = chaînes, PRX = `A7 54` =
+  XROM 29,20, END = `C0 00 0D` en mémoire).
+- **Codes-barres** : LIFUTILS (`prog41bar` + `barps`) — pipeline de référence :
+  `prog41bar < hp41/NN.raw | barps "Titre" > NN.ps` produit un PostScript
+  **US Letter** (barps sort en letter, pas A4). Notre annexe 2 du PDF
+  (A4) utilise les **mêmes lignes** que prog41bar, rendues en PNG à l'échelle :
+  `scripts/hp41_artifacts.py` a été validé **41/41 programmes identiques
+  octet par octet** à la sortie de prog41bar (y compris l'END patché en
+  `C0 00 2F` dans le code-barres, `C0 00 0D` restant dans les `.raw`).
+- Note : `X>=Y?`/`X>=0?` n'existent pas sur HP-41C (table 2-1) — encodés ici
+  en `A2 60`/`A2 5F` (formes étendues HP-42S/DM42, lisibles par V41/Free42) ;
+  sur HP-41C pur, remplacer par `X<Y?`/`X<0?` avec branche inversée.
+
 ## Artefacts binaires et codes-barres
 
 `scripts/hp41_artifacts.py` (lancé par `make artifacts` et par la CI avant

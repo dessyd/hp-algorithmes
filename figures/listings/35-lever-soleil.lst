@@ -218,3 +218,4 @@
 193 0
 194 STO 06        ; h = 0 (pas de lever/coucher)
 195 RTN
+196 END

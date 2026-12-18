@@ -10,8 +10,11 @@ Tables de référence (matériel HP-41, PAS les opcodes internes de l'émulateur
   - txt2raw.pl (Thomas Okken, Free42) : table complète mnemonic -> octets ;
   - FocalMaster (Compiler/OpCodes.cs, BarcodeGenerator.cs) : encodage LBL/GTO/
     XEQ, littéraux, et algorithme des lignes de code-barres ;
-  - hpmuseum.org/prog/synth41.htm : C0-CD = labels globaux/END, F0-FF =
-    préfixes de chaînes, GTO/XEQ alpha = 1D/1E.
+  - hpmuseum.org/prog/synth41.htm et surtout literature.hpcalc.org/community/
+    hp41-synthetic-prog.pdf (table 2-1 « HP-41C Byte Table ») ;
+  - codes-barres : prog41bar.c de LIFUTILS (réf. « Creating your own HP-41
+    bar code »), cross-validé avec FocalMaster BarcodeGenerator.cs. Pipeline
+    PostScript (US Letter) : prog41bar < prog.raw | barps > prog.ps.
 
 Conventions clés :
   LBL 00-14 = 01-0F (1 octet) ; LBL 15-99 = CF nn ; LBL "s" = C0 00 F<1+n> 00 <cars>
@@ -312,51 +315,90 @@ def decode(raw: bytes):
     return stmts
 
 
-# ── Codes-barres (algorithme FocalMaster BarcodeGenerator.cs) ───────────────
+# ── Codes-barres (algorithme LIFUTILS prog41bar.c) ────────────────────────────
 MAX_CODE_BYTES = 13  # octets de données par ligne (16 - 3 d'en-tête)
 
 
-def checksum(data: bytes) -> int:
-    c = 0
-    for b in data:
-        c += b
-        if c > 0xFF:
-            c -= 0xFF
-    return c
+def _add_checksum(c: int, b: int) -> int:
+    c += b
+    if c > 255:
+        c += 1          # report end-around (mod 255), comme prog41bar
+    return c & 255
 
 
-def barcode_rows(statements):
-    """Lignes de code-barres : [checksum, 0x10|num%16, (trailing<<4)|leading, data...]."""
+def _inst_length(mem: bytes, pc: int) -> int:
+    """Longueur de l'instruction en pc, règle identique à inst_length() de
+    prog41bar (LIFUTILS) : par quartet haut, littéraux = octets 0x10-0x1C
+    comptés un par un (le terminateur 00 est un NULL à part)."""
+    b = mem[pc]
+    hi = b >> 4
+    if hi in (0, 2, 3, 4, 5, 6, 7, 8):
+        return 1
+    if hi == 1:
+        if b > 0x1C:                       # GTO/XEQ alpha : 1D/1E F<len>
+            return (mem[pc + 1] & 0x0F) + 2
+        n = 0                              # littéral numérique : octets 10-1C
+        while pc + n < len(mem) and 0x0F < mem[pc + n] < 0x1D:
+            n += 1
+        return max(n, 1)
+    if hi in (9, 0xA, 0xB):
+        return 2
+    if hi == 0xC:
+        if (b & 0x0E) == 0x0E:             # CE/CF : échanges et LBL 15-99
+            return 2
+        if mem[pc + 2] & 0x80:              # label global : C0-CD .. F<len> ..
+            return (mem[pc + 2] & 0x0F) + 3
+        return 3                           # END
+    if hi in (0xD, 0xE):
+        return 3
+    return (b & 0x0F) + 1                  # hi == 0xF : chaîne texte
+
+
+def barcode_rows(raw: bytes):
+    """Lignes de code-barres, identiques à prog41bar (LIFUTILS, réf.
+    "Creating your own HP-41 bar code") : [checksum_cumul, 0x10|num%16,
+    (n_start<<4)|n_end, données...], 13 octets de données max par ligne,
+    END patché en C0 00 2F (GTO non compilés)."""
+    mem = bytearray(raw)
+    if mem[-3:] == b"\xc0\x00\x0d":         # END -> C0 00 2F dans le code-barres
+        mem[-1] = 0x2F
     rows = []
-    buf = bytearray()
-    trailing = 0
-    last_checksum = 0
-    rownum = 0
+    checksum = 0
+    pc = 0
+    row = 0
+    space_left = MAX_CODE_BYTES
+    inst_left = 0
+    n_start = 0
+    start_pc = 0
+    total = len(mem)
 
-    def flush(leading):
-        nonlocal last_checksum, rownum
-        row = bytearray([last_checksum, 0x10 | (rownum % 16), (trailing << 4) | leading])
-        row += buf
-        last_checksum = checksum(bytes(row))
-        row[0] = last_checksum
-        rows.append(bytes(row))
-        rownum += 1
+    def emit(r, n_s, n_e, data):
+        nonlocal checksum
+        type_byte = 0x10 + (r & 0xF)
+        overflow = ((n_s & 0xF) << 4) + (n_e & 0xF)
+        checksum = _add_checksum(checksum, type_byte)
+        checksum = _add_checksum(checksum, overflow)
+        for b in data:
+            checksum = _add_checksum(checksum, b)
+        rows.append(bytes([checksum, type_byte, overflow]) + bytes(data))
 
-    for stmt in statements:
-        i = 0
-        while i < len(stmt):
-            # ajoute le plus possible de l'instruction dans la ligne courante
-            take = min(len(stmt) - i, MAX_CODE_BYTES - len(buf))
-            buf += stmt[i:i + take]
-            i += take
-            if len(buf) == MAX_CODE_BYTES:
-                leading = take
-                next_trailing = len(stmt) - i
-                flush(leading)
-                trailing = min(next_trailing, MAX_CODE_BYTES)
-                buf.clear()
-    if buf:
-        flush(0)
+    while pc < total:
+        if space_left == MAX_CODE_BYTES:
+            n_start = min(MAX_CODE_BYTES, inst_left)
+            start_pc = pc
+        if not inst_left:
+            inst_left = _inst_length(mem, pc)
+        bytes_fit = min(space_left, inst_left)
+        pc += bytes_fit
+        space_left -= bytes_fit
+        inst_left -= bytes_fit
+        if not space_left:
+            n_end = bytes_fit if inst_left else 0
+            emit(row, n_start, n_end, mem[start_pc:start_pc + MAX_CODE_BYTES])
+            row += 1
+            space_left = MAX_CODE_BYTES
+    if space_left != MAX_CODE_BYTES:
+        emit(row, n_start, 0, mem[start_pc:start_pc + MAX_CODE_BYTES - space_left])
     return rows
 
 
@@ -470,12 +512,14 @@ def main():
         # copie translittérée pour l'annexe 1 (symboles -> $...$, mathescape)
         (LST_DIR / f"{slug}.lst").write_text(transliterate(focal.read_text(encoding="utf-8")), encoding="utf-8")
         statements = parse_focal(focal)
+        if not statements or statements[-1] != bytes(END):
+            statements.append(bytes(END))   # comme prog41bar : END toujours présent
         raw = b"".join(statements)
         # auto-vérification : le décodage doit redonner les mêmes instructions
         back = decode(raw)
         assert back == statements, f"{slug}: écart encode/décode\n{statements}\n{back}"
         (HP41 / f"{slug}.raw").write_bytes(raw)
-        rows = barcode_rows(statements)
+        rows = barcode_rows(raw)
         render_barcode_png(BARCODES / f"{slug}.png", rows)
         title = chapter_title(slug)
         label = LABEL_RE.search(focal.read_text(encoding="utf-8")).group(1)

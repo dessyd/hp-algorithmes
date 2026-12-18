@@ -104,8 +104,9 @@ prochaines sessions.
   (une op inconnue fait rejeter tout le `program`).
 - **Format `.raw` et codes-barres (table matérielle HP-41, PAS celle de
   l'émulateur)** : générés par `scripts/hp41_artifacts.py` à partir des
-  listings FOCAL. Table de référence : `txt2raw.pl` (Thomas Okken/Free42)
-  + FocalMaster (`Compiler/OpCodes.cs`) + hpmuseum synth41. Points clés :
+  listings FOCAL. **Référence absolue** :
+  `literature.hpcalc.org/community/hp41-synthetic-prog.pdf` (table 2-1) ;
+  croisée avec `txt2raw.pl` (Free42) et FocalMaster. Points clés :
   `LBL 00-14` = `01-0F` (1 octet), `LBL 15-99` = `CF nn`, `LBL "str"` =
   `C0 00 F<1+len> 00 <cars>`, `GTO 00-14` = `B1+n 00`, `GTO 15-99` =
   `D0 00 nn`, `GTO "str"` = `1D F<len> <cars>`, `XEQ nn` = `E0 00 nn`,
@@ -119,11 +120,16 @@ prochaines sessions.
   l'émulateur a ses propres opcodes internes (ex. `Sq` = `0x53`), ne pas
   s'y fier pour le matériel.
 - **Code-barres (wand HP-41)** : lignes de 13 octets de données + en-tête
-  3 octets `[checksum, 0x10|numéro_ligne%16, (trailing<<4)|leading]`,
-  checksum = somme end-around-carry (mod 255) de toute la ligne ; chaque
-  octet = 8 barres MSB d'abord (étroite=0, large=1 = 2× étroite, gap =
-  étroite), la ligne commence par `00` et finit par `10` (algo FocalMaster
-  `BarcodeGenerator.cs`, reproduit dans `scripts/hp41_artifacts.py`).
+  3 octets `[checksum_cumul, 0x10|numéro_ligne%16, (n_start<<4)|n_end]`,
+  checksum = somme end-around-carry (mod 255) **cumulée sur les lignes**
+  (type + overflow + données) ; chaque octet = 8 barres MSB d'abord
+  (étroite=0, large=1 = 2× étroite, gap = étroite), la ligne commence par
+  `00` et finit par `10` ; END patché `C0 00 0D` → `C0 00 2F` dans le
+  code-barres seulement. Algorithme = `prog41bar.c` de **LIFUTILS** —
+  `scripts/hp41_artifacts.py` produit des lignes **identiques 41/41** à
+  `prog41bar < x.raw`. Pipeline PostScript de référence (US Letter, pas A4) :
+  `prog41bar < hp41/NN.raw | barps "Titre" > NN.ps` ; l'annexe 2 du PDF (A4)
+  rend les mêmes lignes en PNG (`figures/barcodes/*.png`).
 - **Sémantique MOD** : `MOD` calcule **Y mod X** (vérifié : 12 ENTER 8 MOD → 4).
 - **LASTX après MOD** : sur vrai HP-41, LASTX = X avant MOD ; dans cet émulateur
   ce n'est pas garanti → préférer `ENTER` + `LASTX` + `X<>Y` ou les registres.
