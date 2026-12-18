@@ -91,7 +91,18 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
   `D0 00 nn` = GTO 15-99, `E0 00 nn` = XEQ nn, `C0 .. F<len> ..` = labels
   globaux, `1D`/`1E` = GTO/XEQ alpha, `F0`-`FF` = chaînes, PRX = `A7 54` =
   XROM 29,20, END = `C0 00 0D` en mémoire).
-- **Codes-barres** : LIFUTILS (`prog41bar` + `barps`) — pipeline de référence :
+- **Codes-barres** : manuel HP faisant autorité — *Creating Your Own HP-41
+  Bar Code Manual* (82153-90019, mars 1981) :
+  [literature.hpcalc.org/community/hp41-createbarcode.pdf](https://literature.hpcalc.org/community/hp41-createbarcode.pdf).
+  Conformité de `scripts/hp41_artifacts.py` à ce manuel : ligne = 2 barres
+  de départ `0 0` + octets (bit de poids fort d'abord, barre étroite = 0,
+  barre large = 1, espaces d'une largeur étroite, ratio 1:2, max 16 octets
+  par ligne) + barres d'arrêt `1 0` ; en-tête de 3 octets = [checksum cumulatif
+  8 bits end-around sur les octets 2..N de toutes les lignes, `0x10 | n°` (type
+  1 non privé, séquence = n° de ligne − 1 mod 16), `(n_start<<4)|n_end` (octets
+  de fonction multi-octets coupés en début/fin de ligne)], puis ≤ 13 octets de
+  programme ; END = `C0 00 2F` dans le code-barres (p. 48 du manuel). LIFUTILS
+  (`prog41bar` + `barps`) reste la pipeline de référence :
   `prog41bar < hp41/NN.raw | barps "Titre" > NN.ps` produit un PostScript
   **US Letter** (barps sort en letter, pas A4). Notre annexe 2 du PDF
   (A4) utilise les **mêmes lignes** que prog41bar, rendues en PNG à l'échelle :
