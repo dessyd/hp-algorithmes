@@ -44,7 +44,10 @@ Le projet se compile et se valide sans poste local :
   HP-41 (`scripts/hp41_artifacts.py` : `.raw` + codes-barres PNG +
   annexes), compile avec `xu-cheng/texlive-action` (TeX Live 2026, schéma
   complet), exécute `scripts/check.sh` et publie `main.pdf` en artefact ;
-  sur un tag `v*`, le PDF est joint à une Release.
+  à chaque push sur `main`, le PDF est publié (sous le nom
+  `hp-algorithmes.pdf`) dans la release `latest` recréée à chaque build :
+  https://github.com/dessyd/hp-algorithmes/releases/download/latest/hp-algorithmes.pdf
+  ; sur un tag `v*`, le PDF est joint à une Release versionnée.
 - `scripts/check.sh` fait échouer la CI en cas d'erreur de compilation,
   de référence croisée non résolue ou de label défini plusieurs fois ;
   glyphes manquants, boîtes overfull et avertissements `chktex` sont de
