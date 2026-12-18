@@ -5,6 +5,8 @@
 #     et à chaque push sur main, PDF publié dans la release 'latest'
 #     (https://github.com/dessyd/hp-algorithmes/releases/download/latest/main.pdf) ;
 #   - tag v* : en plus, publication du PDF dans une Release GitHub versionnée.
+# Push : 100 % HTTPS (token gh avec scope 'workflow', cf. LESSONS.md) — plus
+# besoin de passer par SSH pour modifier ce fichier.
 # Moteur : XeLaTeX via latexmk (cf. .latexmkrc), TeX Live complet en conteneur.
 # =============================================================================
 name: LaTeX

@@ -34,8 +34,15 @@ prochaines sessions.
   `git push https://x-access-token:$(gh auth token)@github.com/USER/REPO.git main`.
   **Piège** : un push qui modifie `.github/workflows/*.yml` exige le scope
   `workflow` en plus — sinon `refusing to allow an OAuth App to create or
-  update workflow ... without workflow scope`. Contournement : pousser ce
-  commit en SSH, ou donner le scope `workflow` au token (`gh auth refresh -s workflow`).
+  update workflow ... without workflow scope`. **Résolu** : le token gh est
+  maintenant « omnivore » (`gh auth refresh -h github.com -s repo -s workflow
+  -s gist -s user -s read:org -s admin:org -s notifications -s admin:public_key
+  -s admin:ssh_signing_key -s admin:gpg_key -s read:gpg_key -s delete_repo
+  -s read:packages -s write:packages -s delete:packages`) et
+  `gh config set git_protocol https --host github.com` : **tout passe en
+  HTTPS**, y compris les commits de workflow. Vérifier avec `gh auth status`
+  (protocol https + scope `workflow` présent). Plus besoin du push SSH de
+  secours.
 - **Signature des commits** : `commit.gpgsign=true` + `gpg.format=ssh` +
   `user.signingkey`. Deux pièges :
   1. la clé publique de signature doit être **enregistrée sur la forge** ;
