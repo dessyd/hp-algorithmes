@@ -1,18 +1,21 @@
 % ===========================================================================
 % Résolution de f(x) = 0 par itération de Newton : x_{n+1} = x_n - f(x_n)/f'(x_n).
-% Exemple f(x) = x^2 - 2, racine r = sqrt(2) ; tangentes en x0 = 2 et x1 = 1.5.
+% Exemple f(x) = x^2 - 2 : la racine cherchée est r = sqrt(2). En partant de
+% x0 = 2, la tangente coupe l'axe en x1 = 1.5, puis on converge vers r
+% (x1 < x0 sur l'axe : l'itération descend vers la racine).
 % ===========================================================================
 \begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
   \draw[->, gray] (0,0)--(2.7,0) node[right] {$x$};
   \draw[->, gray] (0,-0.4)--(0,2.6) node[above] {$y$};
   \draw[thick, cyan!70!black] plot[domain=0:2.5, samples=80] (\x, {\x*\x-2});
+  \node[above left, cyan!70!black] at (0.35,2.45) {$f(x)=x^2-2$};
   % racine r = sqrt(2) : trait vertical + étiquette en haut du trait
-  \draw[dashed] ({sqrt(2)},0)--({sqrt(2)},0.55) node[right] {$r=\sqrt{2}$};
+  \draw[dashed] ({sqrt(2)},0)--({sqrt(2)},0.75) node[left] {$r=\sqrt{2}$ (racine)};
   % tangente en x0 = 2 : coupe l'axe en x1 = 1.5
-  \fill (2,2) circle (1.4pt) node[above left] {$x_0=2$};
+  \fill (2,2) circle (1.4pt) node[above left] {$x_0=2$ (départ)};
   \draw[thick] (2,2)--(1.5,0);
   % tangente en x1 = 1.5 : coupe l'axe en x2 ~ r
-  \fill (1.5,0.25) circle (1.4pt) node[above left] {$x_1=1{,}5$};
+  \fill (1.5,0.25) circle (1.4pt) node[above right] {$x_1=1{,}5$};
   \draw[thick] (1.5,0.25)--({sqrt(2)},0);
   \node[below] at (2,0) {$x_0$};
   \node[below] at (1.5,0) {$x_1$};
