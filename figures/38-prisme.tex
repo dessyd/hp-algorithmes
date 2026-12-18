@@ -1,24 +1,38 @@
 % ===========================================================================
-% Prisme : section droite du prisme d'angle au sommet A ; un rayon
-% incident (i) se réfracte (r), ressort (i') avec la déviation D.
+% Prisme : section droite (triangle isocèle d'angle au sommet A = 59.5°) ;
+% un rayon incident (angle i = 45° avec la normale) se réfracte (angle r),
+% ressort (angle i') avec la déviation D. Géométrie exacte (n = 1.5).
 % ===========================================================================
 \begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
   % triangle du prisme (section)
-  \coordinate (P1) at (0.9,1.575);   % point d'entrée sur la face gauche
-  \coordinate (P2) at (3.05,1.75);   % point de sortie sur la face droite
-  \draw[thick, fill=cyan!10] (0,0)--(4,0)--(2,3.5)--cycle;
-  \node[above] at (2,3.5) {$A$};
-  \draw (2,3.5) ++(-90:0.55) arc (-90:-27:0.55);
-  % rayon incident et réfracté
-  \draw[->, thick] (-2.4,0.75)--(P1) node[midway, above left] {$i$};
+  \coordinate (A) at (2,3.5);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (4,0);
+  \coordinate (P1) at (0.9,1.575);    % point d'entrée sur la face gauche
+  \coordinate (P2) at (3.136,1.512);  % point de sortie sur la face droite
+  \draw[thick, fill=cyan!10] (B)--(C)--(A)--cycle;
+  \node[above] at (A) {$A$};
+  % angle au sommet A : directions A->B = -119.7°, A->C = -60.3°
+  \draw (A) ++(-119.745:0.55) arc (-119.745:-60.255:0.55);
+  % normales en P1 et P2 (direction 150.3° et 29.7°)
+  \draw[dashed, gray] (P1)--++(150.255:1.2);
+  \draw[dashed, gray] (P2)--++(29.745:1.2);
+  % rayon incident (depuis S, direction 15.3°), réfracté P1->P2, émergent P2->E
+  \draw[->, thick] (-1.994,0.786)--(P1);
   \draw[thick] (P1)--(P2);
-  \draw[->, thick] (P2)--(5.6,0.45) node[midway, above right] {$i'$};
-  % direction incidente prolongée (pointillés) et déviation D
-  \draw[dashed] (P1)--(5.2,0.05);
-  \draw (5.0,0.32) arc (180:197:0.75);
-  \node at (5.15,0.12) {$D$};
-  % normales
-  \draw[dashed, gray] (P1)--++(153:1.1);
-  \draw[dashed, gray] (P2)--++(-27:1.1);
-  \draw (P1) ++(153:0.55) arc (153:118:0.55) node[midway, above left, font=\scriptsize] {$r$};
+  \draw[->, thick] (P2)--(5.74,0.482);
+  % prolongement pointillé du rayon incident (déviation D)
+  \draw[dashed] (P1)--(4.376,2.522);
+  % angle d'incidence i en P1 (entre normale 150.3° et rayon incident ramené 195.3°)
+  \draw (P1) ++(150.255:0.6) arc (150.255:195.255:0.6);
+  \node[font=\scriptsize] at (0.057,1.684) {$i$};
+  % angle de réfraction r en P1 (entre normale entrante -29.7° et rayon -1.6°)
+  \draw (P1) ++(-29.745:0.6) arc (-29.745:-1.619:0.6);
+  \node[font=\scriptsize] at (1.718,1.345) {$r$};
+  % angle d'émergence i' en P2 (entre normale 29.7° et rayon sortant -21.6°)
+  \draw (P2) ++(29.745:0.65) arc (29.745:-21.581:0.65);
+  \node[font=\scriptsize] at (4.033,1.576) {$i'$};
+  % déviation D entre rayon incident prolongé (15.3°) et rayon émergent (-21.6°)
+  \draw (2.129,1.910) ++(15.255:0.9) arc (15.255:-21.581:0.9);
+  \node[font=\scriptsize] at (3.35,1.85) {$D$};
 \end{tikzpicture}

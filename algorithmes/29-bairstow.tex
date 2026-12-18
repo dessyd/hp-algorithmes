@@ -99,45 +99,45 @@ remplacer $P_n$ par $Q_{n-2}$ et recommencer pour un nouveau $P_n$.
 
 \begin{organigramme}
   \pas{Mettez les données $a_1, a_2, \dots, a_n$ dans \sto{1}, \sto{2},
-       \dots, \sto{n}.}
+       \dots, \sto{(n)}.}
   \pas{Mettez le degré $n$ dans \sto{0}.}
-  \pas[bair:init]{Mettez $s = 1$ dans \sto{A} et $p = 1$ dans \sto{B}.}
-  \pas[bair:iter]{Mettez $b_{i-1} = b_0 = 1$ dans \sto{C} et
-       $b_{i-2} = b_{-1} = 0$ dans \sto{D}.}
-  \pas{Mettez $c_{i-1} = c_0 = 1$ dans \sto{E} et $c_{i-2} = c_{-1} = 0$
-       dans \sto{F}.}
-  \pas{Mettez $i = 0$ dans \sto{I}.}
-  \pas[bair:rec]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas[bair:init]{Mettez $s = 1$ dans \sto{10} et $p = 1$ dans \sto{11}.}
+  \pas[bair:iter]{Mettez $b_{i-1} = b_0 = 1$ dans \sto{12} et
+       $b_{i-2} = b_{-1} = 0$ dans \sto{13}.}
+  \pas{Mettez $c_{i-1} = c_0 = 1$ dans \sto{14} et $c_{i-2} = c_{-1} = 0$
+       dans \sto{15}.}
+  \pas{Mettez $i = 0$ dans \sto{16}.}
+  \pas[bair:rec]{Ajoutez 1 à $i$ dans \sto{16}.}
   \pas{Calculez $b_i = a_i - b_{i-1}\,s - b_{i-2}\,p$.}
   \pas{Remplacez $b_{i-1}$ et $b_{i-2}$ respectivement par $b_i$ et
-       $b_{i-1}$ dans \sto{C}, \sto{D}.}
+       $b_{i-1}$ dans \sto{12}, \sto{13}.}
   \pas{Calculez $c_i = b_i - c_{i-1}\,s - c_{i-2}\,p$.}
   \pas{Remplacez $c_{i-1}$ et $c_{i-2}$ respectivement par $c_i$ et
-       $c_{i-1}$ dans \sto{E}, \sto{F}.}
+       $c_{i-1}$ dans \sto{14}, \sto{15}.}
   \pas{Si $i < n - 2$, \allezau{bair:rec}.}
-  \pas{Calculez $r_3 = c_{n-3}$ dans \sto{F} et $r_2 = c_{n-2} + s r_3$
-       dans \sto{E}.}
+  \pas{Calculez $r_3 = c_{n-3}$ dans \sto{15} et $r_2 = c_{n-2} + s r_3$
+       dans \sto{14}.}
   \pas{Calculez $r_1 = b_{n-1} = a_{n-1} - b_{n-2}\,s - b_{n-3}\,p$.}
   \pas{Remplacez $b_{n-2}$ et $b_{n-3}$ respectivement par $b_{n-1}$ et
-       $b_{n-2}$ dans \sto{C}, \sto{D}.}
+       $b_{n-2}$ dans \sto{12}, \sto{13}.}
   \pas{Calculez $r_0 = s r_1 + b_n = s r_1 + a_n - b_{n-1}\,s
-       - b_{n-2}\,p$ dans \sto{D}.}
+       - b_{n-2}\,p$ dans \sto{13}.}
   \pas{Calculez $A = r_1 r_2 - r_0 r_3$.}
   \pas{Calculez $B = r_0 (r_2 - s r_3) + p r_1 r_3$.}
   \pas{Calculez $C = r_2 (r_2 - s r_3) + p r_3^{2}$.}
   \pas{Calculez $\Delta s = A/C$ et $\Delta p = B/C$.}
-  \pas{Additionnez $\Delta s$ à $s$ dans \sto{A} et $\Delta p$ à $p$
-       dans \sto{B}.}
+  \pas{Additionnez $\Delta s$ à $s$ dans \sto{10} et $\Delta p$ à $p$
+       dans \sto{11}.}
   \pas{Si $e = r_0^{2} + r_1^{2} > 10^{-8}$, \allezau{bair:iter}.}
   \pas[bair:fin]{Visualisez $s$ et $p$ (facteur $x^{2} + sx + p$).}
-  \pas{Mettez $b_{i-1} = b_0 = 1$ dans \sto{C} et $b_{i-2} = b_{-1} = 0$
-       dans \sto{D}.}
-  \pas{Mettez $i = 0$ dans \sto{I}.}
-  \pas[bair:div]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Mettez $b_{i-1} = b_0 = 1$ dans \sto{12} et $b_{i-2} = b_{-1} = 0$
+       dans \sto{13}.}
+  \pas{Mettez $i = 0$ dans \sto{16}.}
+  \pas[bair:div]{Ajoutez 1 à $i$ dans \sto{16}.}
   \pas{Calculez $b_i = a_i - b_{i-1}\,s - b_{i-2}\,p$.}
   \pas{Remplacez $a_i$ par $b_i$.}
   \pas{Remplacez $b_{i-1}$ et $b_{i-2}$ respectivement par $b_i$ et
-       $b_{i-1}$ dans \sto{C}, \sto{D}.}
+       $b_{i-1}$ dans \sto{12}, \sto{13}.}
   \pas{Si $i < n - 2$, \allezau{bair:div}.}
   \pas{Remplacez $n$ par $n - 2$ dans \sto{0}.}
   \pas{Si $n > 2$, \allezau{bair:init}.}

@@ -115,6 +115,15 @@
   \RequirePackage{amssymb}%
 }
 
+% \needspace{<dim>} : saut de page si l'espace restant est < dim (titres
+% non orphelins). Définition autonome (pas de package externe).
+\providecommand{\needspace}[1]{%
+  \par\begingroup
+    \setlength{\dimen@}{#1}%
+    \vskip\dimen@\penalty-100\vskip-\dimen@   % réveille le page builder
+    \ifdim\pagegoal<\dimen@\vfill\penalty-100\fi
+  \endgroup}
+
 \linespread{1.05}
 
 % ---------------------------------------------------------------------------
@@ -174,6 +183,7 @@
 % Intertitres internes d'un algorithme
 % ---------------------------------------------------------------------------
 \newcommand{\hpRubrique}[1]{%
+  \needspace{4\baselineskip}%
   \par\bigskip\noindent
   {\sffamily\bfseries\color{cyan}\MakeUppercase{#1}}\par\nobreak\smallskip}
 
@@ -182,6 +192,7 @@
 
 % Intertitre entrant pour un sous-programme : « Sous-programme A. »
 \newcommand{\sousprogramme}[1]{%
+  \needspace{3\baselineskip}%
   \par\medskip\noindent{\sffamily\bfseries\color{cyan}Sous-programme #1.}\quad}
 
 % Note de l'éditeur (extrait incomplet, corrections, etc.)
@@ -204,6 +215,7 @@
 
 % \begin{organigramme} ... \end{organigramme}
 \newenvironment{organigramme}{%
+  \needspace{8\baselineskip}%
   \hpRubrique{Organigramme}%
   \begin{@@hppas}%
 }{%
@@ -224,8 +236,8 @@
 % Notation d'époque
 % ---------------------------------------------------------------------------
 % Registres mémoire — utilisables en mode texte et mathématique
-\newcommand{\sto}[1]{\text{\textsf{STO}~#1}}
-\newcommand{\rcl}[1]{\text{\textsf{RCL}~#1}}
+\newcommand{\sto}[1]{\text{\textsf{STO~#1}}}
+\newcommand{\rcl}[1]{\text{\textsf{RCL~#1}}}
 
 % Fonctions de la machine
 \newcommand{\FRAC}{\text{\textsf{FRAC}}}

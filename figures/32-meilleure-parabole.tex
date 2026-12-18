@@ -1,14 +1,17 @@
 % ===========================================================================
 % Meilleure parabole (moindres carrés) passant par un nuage de points :
-% y = a x^2 + b x + c ajustés.
+% y = a x^2 + b x + c ajustés (a=0.475, b=-2.312, c=3.862, sommet (2.44, 1.05)).
 % ===========================================================================
 \begin{tikzpicture}[scale=1.3, every node/.style={font=\small}]
   \draw[->, gray] (-0.4,0)--(5.2,0) node[right] {$x$};
-  \draw[->, gray] (0,-0.4)--(0,3.8) node[above] {$y$};
-  \draw[thick, cyan!70!black, domain=0:5, samples=80]
-    plot (\x, {0.4*(\x-2.5)^2 + 0.8});
+  \draw[->, gray] (0,-0.4)--(0,4.2) node[above] {$y$};
+  \begin{scope}
+    \clip (-0.4,0) rectangle (5.2,4.2);
+    \draw[thick, cyan!70!black, domain=0:4.9, samples=80]
+      plot (\x, {0.4747*\x*\x - 2.3116*\x + 3.8622});
+  \end{scope}
   \foreach \p in {(0.6,2.6),(1.4,1.6),(2.2,1.0),(3.1,1.2),(4.0,2.2),(4.6,3.3),(1.9,1.3)} {
     \fill \p circle (1.5pt);
   }
-  \node[below right, font=\scriptsize] at (4.6,3.3) {$y=ax^2+bx+c$};
+  \node[font=\scriptsize] at (4.35,0.35) {$y=ax^2+bx+c$};
 \end{tikzpicture}

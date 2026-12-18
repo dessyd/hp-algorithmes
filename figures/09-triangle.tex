@@ -1,5 +1,6 @@
 % ===========================================================================
 % Résolution d'un triangle : côtés a, b, c opposés aux sommets A, B, C.
+% Angles aux sommets : arcs tracés entre les directions exactes des côtés.
 % ===========================================================================
 \begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
   \coordinate (A) at (1.6,3.6);
@@ -12,8 +13,13 @@
   \node[below] at (2.5,-0.35) {$a$};
   \node[above right] at (3.3,1.8) {$b$};
   \node[above left] at (0.8,1.8) {$c$};
-  \draw (1.6,3.6) ++(-90:0.7) arc (-90:-24:0.7);
-  \node at ({1.6+cos(-57)*1.05},{3.6+sin(-57)*1.05}) {$A$};
-  \draw (0,0) ++(0:0.8) arc (0:66:0.8);
-  \draw (5,0) ++(180:0.8) arc (180:113:0.8);
+  % angle en A : directions A->B = -113.96°, A->C = -46.60°
+  \draw (A) ++(-113.96:0.7) arc (-113.96:-46.60:0.7);
+  \node at ({1.6+cos(-80.28)*1.05},{3.6+sin(-80.28)*1.05}) {$A$};
+  % angle en B : directions B->C = 0°, B->A = 66.04°
+  \draw (B) ++(0:0.8) arc (0:66.04:0.8);
+  \node at ({cos(33.02)*1.1},{sin(33.02)*1.1}) {$B$};
+  % angle en C : directions C->B = 180°, C->A = 133.40°
+  \draw (C) ++(180:0.8) arc (180:133.40:0.8);
+  \node at ({5+cos(156.70)*1.05},{sin(156.70)*1.05}) {$C$};
 \end{tikzpicture}

@@ -20,24 +20,24 @@ organigramme.
 \begin{organigramme}
   \pas[rang:nouveau]{Écrivez le nombre choisi $n$ sous la forme
        $n = 10i + j$ \ ($j < 10$).}
-  \pas{Mettez $i$ dans \sto{I} et calculez $z = 2^{-j}$.}
-  \pas{Prenez $s_i$ de \sto{I} et calculez $f = \FRAC\,(s_i / 2z)$.}
-  \pas{Si $\ent{2f} = 0$, ajoutez $z$ à $s_i$ dans \sto{I}
+  \pas{Mettez $i$ dans \sto{10} et calculez $z = 2^{-j}$.}
+  \pas{Prenez $s_i$ de \sto{10} et calculez $f = \FRAC\,(s_i / 2z)$.}
+  \pas{Si $\ent{2f} = 0$, ajoutez $z$ à $s_i$ dans \sto{10}
        ($n$ n'apparaissait pas encore).}
   \pas{Attendez (éventuellement) pour un $n$ suivant.}
   \pas{À l'introduction d'un nouveau $n$, allez au \pasref{rang:nouveau}.}
   \pas{Pour montrer la liste dans l'ordre, débutez avec $i = 0$ dans
-       \sto{I} et $c = 0$ dans \sto{C}.}
-  \pas[rang:lecture]{Placez $E = s_i$ de \sto{i} dans \sto{E} et prenez
-       $j = 0$ dans \sto{D}.}
+       \sto{10} et $c = 0$ dans \sto{12}.}
+  \pas[rang:lecture]{Placez $E = s_i$ de \sto{(i)} dans \sto{11} et prenez
+       $j = 0$ dans \sto{13}.}
   \pas[rang:decode]{Calculez $k = \ent{E}$ et $f = \FRAC\,(E)$.}
-  \pas{Remplacez $E$ par $2f$ dans \sto{E}.}
+  \pas{Remplacez $E$ par $2f$ dans \sto{11}.}
   \pas{Si $k = 0$, allez au \pasref{rang:compte}.}
   \pas{Montrez $N = 10i + j$.}
-  \pas{Additionnez 1 à $C$ dans \sto{C}.}
+  \pas{Additionnez 1 à $C$ dans \sto{12}.}
   \pas[rang:compte]{Si $E = 0$, allez au \pasref{rang:avance}.}
-  \pas{Ajoutez 1 à $j$ dans \sto{D} et allez au \pasref{rang:decode}.}
-  \pas[rang:avance]{Ajoutez 1 à $i$ dans \sto{I}.}
+  \pas{Ajoutez 1 à $j$ dans \sto{13} et allez au \pasref{rang:decode}.}
+  \pas[rang:avance]{Ajoutez 1 à $i$ dans \sto{10}.}
   \pas{Si $i < 20$, allez au \pasref{rang:lecture}.}
   \pas{Montrez $C$ et arrêt.}
 \end{organigramme}

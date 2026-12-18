@@ -1,17 +1,23 @@
 % ===========================================================================
-% Racine carrée chiffre par chiffre (méthode de la division « à l'anglaise »)
-% : exemple sqrt(12.25) = 3.5. Les chiffres de N sont groupés par deux.
+% Racine carrée chiffre par chiffre (méthode « à l'anglaise ») :
+% exemple sqrt(12.25) = 3.5. Groupes de deux chiffres de N.
+%   étape 1 : 3^2 = 9 <= 12, reste 12 - 9 = 3
+%   étape 2 : on abaisse le groupe 25 -> 325 ; on essaie d = 5 car
+%             (2 x 30 + 5) x 5 = 65 x 5 = 325, reste 0.
 % ===========================================================================
-\begin{tikzpicture}[every node/.style={font=\ttfamily\small}, x=1cm, y=0.55cm]
-  \node[anchor=east] at (2.6,5) {\phantom{0}3.5};
-  \draw (2.7,4.7)--(5.4,4.7);
-  \node[anchor=east] at (2.6,4) {$\surd$\,12.25};
-  \node[anchor=east] at (2.6,3) {$-$9};
-  \draw (2.7,2.7)--(5.4,2.7);
-  \node[anchor=east] at (3.4,2) {3\phantom{.}25};
-  \node[anchor=east] at (2.6,1) {$-$3\phantom{.}25};
-  \draw (2.7,0.7)--(5.4,0.7);
-  \node[anchor=east] at (4.2,0) {0};
-  \node[right, font=\rmfamily\small\itshape] at (5.8,2) {chiffre suivant = 2 x 3 = 6 -> on
-    essaie 63 x 3 = 189 > 325 ? non : 65 x 5 = 325};
+\begin{tikzpicture}[every node/.style={font=\ttfamily\small}, x=1cm, y=0.6cm]
+  \node[anchor=west] at (2.6,4) {3.5};
+  \draw (2.7,3.65)--(5.9,3.65);
+  \node[anchor=east] at (2.6,3) {$\surd$};
+  \node[anchor=west] at (2.75,3) {12.25};
+  \node[anchor=east] at (3.45,2) {$-$9};
+  \draw (2.7,1.65)--(5.9,1.65);
+  \node[anchor=east] at (4.35,1) {3\phantom{.}25};
+  \node[anchor=east] at (4.35,0) {$-$3\phantom{.}25};
+  \draw (2.7,-0.35)--(5.9,-0.35);
+  \node[anchor=east] at (5.15,-1) {0};
+  \node[right, align=left, font=\rmfamily\small\itshape] at (6.2,1.6)
+    {étape 1 : $3^{2} = 9 \le 12$, reste $3$\\
+     étape 2 : on abaisse $25$ ; on essaie $d = 5$\\
+     car $(2 \cdot 30 + d)\,d = 65 \times 5 = 325$};
 \end{tikzpicture}

@@ -6,7 +6,7 @@
 
 
 \probleme
-En général la forme décimale d'une fraction $\dfrac{t}{n}$, dans laquelle le
+En général la forme décimale d'une fraction $t/n$, dans laquelle le
 numérateur $t$ et le dénominateur $n$ sont des nombres naturels, contient une
 partie entière $q$, un nombre de décimales non-périodiques et une rangée de
 décimales périodiques qui reviennent régulièrement. Le nombre de décimales
@@ -22,17 +22,17 @@ périodiques.
   \pas{Prenez $N = n$ et mettez $N$ dans \sto{0}.}
   \pas{Calculez $q = \ent{t/n}$ et montrez $q$ (pause).}
   \pas{Remplacez $t$ par $t - n\,q$ dans \sto{1}.}
-  \pas{Mettez $i = 0$ dans \sto{I}.}
-  \pas[fdec:deux]{Si $\dfrac{N}{2}$ n'est pas entier, \allezau{fdec:cinq}.}
-  \pas{Remplacez $N$ par $\dfrac{N}{2}$ dans \sto{0}.}
+  \pas{Mettez $i = 0$ dans \sto{10}.}
+  \pas[fdec:deux]{Si $N/2$ n'est pas entier, \allezau{fdec:cinq}.}
+  \pas{Remplacez $N$ par $N/2$ dans \sto{0}.}
   \pas{Additionnez 1 à $i$ et \allezau{fdec:deux}.}
-  \pas[fdec:cinq]{Mettez $E = i$ dans \sto{E}.}
-  \pas{Mettez $i = 0$ dans \sto{I}.}
-  \pas[fdec:div5]{Si $\dfrac{N}{5}$ n'est pas entier, \allezau{fdec:max}.}
-  \pas{Remplacez $N$ par $\dfrac{N}{5}$ dans \sto{0}.}
+  \pas[fdec:cinq]{Mettez $E = i$ dans \sto{11}.}
+  \pas{Mettez $i = 0$ dans \sto{10}.}
+  \pas[fdec:div5]{Si $N/5$ n'est pas entier, \allezau{fdec:max}.}
+  \pas{Remplacez $N$ par $N/5$ dans \sto{0}.}
   \pas{Additionnez 1 à $i$ et \allezau{fdec:div5}.}
-  \pas[fdec:max]{Remplacez $E$ par $\max(E, i)$ dans \sto{E}.}
-  \pas{Mettez $i = 0$ dans \sto{I}.}
+  \pas[fdec:max]{Remplacez $E$ par $\max(E, i)$ dans \sto{11}.}
+  \pas{Mettez $i = 0$ dans \sto{10}.}
   \pas[fdec:periode]{Prenez $R = t$ et mettez $R$ dans \sto{3}.}
   \pas[fdec:chiffre]{Multipliez $t$ par 10 dans \sto{1}.}
   \pas{Montrez $d = \ent{t/n}$ et montrez $d$ (pause).}

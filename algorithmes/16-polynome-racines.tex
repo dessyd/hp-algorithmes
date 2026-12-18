@@ -30,17 +30,17 @@ on trouve un nouveau $P_{2} = (x - a)(x - b)$, etc.
 
 \begin{organigramme}
   \pas{Mettez toutes les mémoires (registres) à zéro.}
-  \pas{Prenez $a_{0} = 1$ dans \sto{0} et $k = 0$ dans \sto{E}.}
-  \pas[rac:racine]{Mettez la racine donnée $a$ dans \sto{D}.}
-  \pas{Additionnez 1 à $k$ dans \sto{E}.}
-  \pas{Prenez $i = k$ dans \sto{I}.}
-  \pas[rac:coeff]{Soustrayez $a\, a_{i-1}$ de $a_{i}$ dans \sto{i}.}
-  \pas{Soustrayez 1 de $i$ dans \sto{I}.}
+  \pas{Prenez $a_{0} = 1$ dans \sto{0} et $k = 0$ dans \sto{91}.}
+  \pas[rac:racine]{Mettez la racine donnée $a$ dans \sto{92}.}
+  \pas{Additionnez 1 à $k$ dans \sto{91}.}
+  \pas{Prenez $i = k$ dans \sto{93}.}
+  \pas[rac:coeff]{Soustrayez $a\, a_{i-1}$ de $a_{i}$ dans \sto{(i)}.}
+  \pas{Soustrayez 1 de $i$ dans \sto{93}.}
   \pas{Si $i \ne 0$, \allezau{rac:coeff}.}
   \pas{Si $i = 0$, passez au pas suivant.}
   \pas{S'il y a encore une racine, \allezau{rac:racine}.}
   \pas[rac:fin]{Les coefficients du polynôme trouvé se trouvent dans
-       \sto{0}, \sto{1}, \dots, \sto{k} ($k$ est le degré du polynôme) ;
+       \sto{0}, \sto{1}, \dots, \sto{(k)} ($k$ est le degré du polynôme) ;
        montrez-les avec l'instruction PAUSE et arrêt après le dernier.}
 \end{organigramme}
 

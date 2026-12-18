@@ -24,14 +24,14 @@ de poche.
 
 \begin{organigramme}
   \pas{Mettez $a_{0}, a_{1}, \dots, a_{n}$ dans \sto{0}, \sto{1}, \dots,
-       \sto{n}.}
-  \pas{Mettez l'ordre $n$ dans \sto{E}.}
-  \pas[pol:x]{Mettez le $x$ donné dans \sto{D}.}
-  \pas{Prenez $i = n$ dans \sto{I}.}
-  \pas{Prenez $A = 0$ dans \sto{A} (superflu avec les calculatrices HP).}
+       \sto{(n)}.}
+  \pas{Mettez l'ordre $n$ dans \sto{91}.}
+  \pas[pol:x]{Mettez le $x$ donné dans \sto{93}.}
+  \pas{Prenez $i = n$ dans \sto{92}.}
+  \pas{Prenez $A = 0$ dans \sto{94} (superflu avec les calculatrices HP).}
   \pas[pol:boucle]{Appelez $a_{i}$ et ajoutez-le à $A$.}
   \pas{Appelez $x$ et multipliez $A$ par $x$.}
-  \pas{Soustrayez 1 de $i$ dans \sto{I}.}
+  \pas{Soustrayez 1 de $i$ dans \sto{92}.}
   \pas{Si $i \ne 0$, \allezau{pol:boucle}.}
   \pas{Additionnez $a_{0}$ à $A$.}
   \pas[pol:fin]{Montrez $P(x) = A$ et arrêt.}
@@ -39,7 +39,7 @@ de poche.
 \end{organigramme}
 
 \note{Sur les calculatrices HP, on remplira le STACK avec les valeurs de
-$x$, ce qui remplace \sto{D} par le STACK.}
+$x$, ce qui remplace \sto{93} par le STACK.}
 
 \note{Le cas $n = 0$ (polynôme constant) n'est pas prévu : la boucle
 tournerait indéfiniment. Le domaine visé est $n \ge 1$.}

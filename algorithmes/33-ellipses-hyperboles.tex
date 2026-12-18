@@ -27,35 +27,35 @@ sommets du rectangle des axes et de 18 points de la courbe.
   \pas{Calculez et visualisez $\delta = a a' - (b'')^{2}$, placez $\delta$
        en \sto{0}.}
   \pas{Armez l'indicateur binaire 0 si $\delta < 0$.}
-  \pas{Placez $B = b b'' - a' b'$ en \sto{B}.}
+  \pas{Placez $B = b b'' - a' b'$ en \sto{14}.}
   \pas{Calculez et visualisez $x_0 = \dfrac{B}{\delta}$, placez $x_0$
        en \sto{7}.}
-  \pas{Placez $C = b' b'' - a b$ en \sto{C}.}
+  \pas{Placez $C = b' b'' - a b$ en \sto{15}.}
   \pas{Calculez et visualisez $y_0 = \dfrac{C}{\delta}$, placez $y_0$
        en \sto{8}.}
   \pas{Visualisez $\Delta = b' B + b C + a''\,\delta$.}
-  \pas{Placez $A = \dfrac{\Delta}{\delta}$ en \sto{A}.}
+  \pas{Placez $A = \dfrac{\Delta}{\delta}$ en \sto{13}.}
   \pas{Si $b'' = 0$, \allezau{ell:axex}.}
-  \pas{Placez $D = \sqrt{(a + a')^{2} - 4\delta}$ en \sto{D}.}
+  \pas{Placez $D = \sqrt{(a + a')^{2} - 4\delta}$ en \sto{16}.}
   \pas{Si l'indicateur binaire 0 est armé, remplacez $D$ par $-D$
-       en \sto{D}.}
-  \pas{Placez $B = a_1 = \dfrac{a + a' - D}{2}$ en \sto{B}.}
-  \pas{Placez $C = a_2 = B + D$ en \sto{C}.}
+       en \sto{16}.}
+  \pas{Placez $B = a_1 = \dfrac{a + a' - D}{2}$ en \sto{14}.}
+  \pas{Placez $C = a_2 = B + D$ en \sto{15}.}
   \pas{Calculez $\tan(\alpha) = \dfrac{a_1 - a}{b''}$.}
   \pas{Visualisez $\alpha$, placez $\alpha$ en \sto{9},
        \allezau{ell:points}.}
   \pas[ell:axex]{Visualisez $\alpha = 0$, placez $\alpha$ en \sto{9}.}
-  \pas{Placez $B = a_1 = a$ en \sto{B}.}
-  \pas{Placez $C = a_2 = a'$ en \sto{C}.}
+  \pas{Placez $B = a_1 = a$ en \sto{14}.}
+  \pas{Placez $C = a_2 = a'$ en \sto{15}.}
   \pas[ell:points]{Visualisez $a = \sqrt{-\dfrac{A}{a_1}}$, placez $a$
-       en \sto{D}.}
+       en \sto{16}.}
   \pas{Visualisez $b = \sqrt{-\dfrac{A}{a_2}}$ (ellipse) ou, si
        l'indicateur binaire 0 est armé, $b = \sqrt{\dfrac{A}{a_2}}$
-       (hyperbole) ; placez $b$ en \sto{E}.}
+       (hyperbole) ; placez $b$ en \sto{17}.}
   \pas{Visualisez $c = \sqrt{a^{2} - b^{2}}$ ou, si l'indicateur binaire 0
        est armé, $c = \sqrt{a^{2} + b^{2}}$ ; placez $c$ en \sto{12}.}
   \pas{Envoyez les couples $(c, 0)$ et $(-c, 0)$ vers le sous-programme E.}
-  \pas{Prenez $\varphi = 0$ en \sto{C}.}
+  \pas{Prenez $\varphi = 0$ en \sto{15}.}
   \pas{Envoyez les couples $(a, b)$, $(-a, b)$, $(a, -b)$, $(-a, -b)$ vers le
        sous-programme E.}
   \pas{Si l'indicateur binaire 0 est armé, \allezau{ell:hyp}.}
@@ -65,14 +65,14 @@ sommets du rectangle des axes et de 18 points de la courbe.
   \pas[ell:hyp]{Envoyez le couple
        $\left(\dfrac{a}{\cos\varphi}, b \tan\varphi\right)$ vers le
        sous-programme E.}
-  \pas[ell:angle]{Additionnez $20^\circ$ à $\varphi$ en \sto{C}.}
+  \pas[ell:angle]{Additionnez $20^\circ$ à $\varphi$ en \sto{15}.}
   \pas{Si l'indicateur binaire 0 est armé, \allezau{ell:hyp}, autrement
        \allezau{ell:ell}.}
 \end{organigramme}
 
 \sousprogramme{E}
 \begin{organigramme}
-  \pas{Mettez les valeurs $X$, $Y$ en \sto{A}, \sto{B}.}
+  \pas{Mettez les valeurs $X$, $Y$ en \sto{13}, \sto{14}.}
   \pas{Visualisez $x = X \cos\alpha - Y \sin\alpha + x_0$.}
   \pas{Visualisez $y = X \sin\alpha + Y \cos\alpha + y_0$.}
   \pas{Retour au programme principal.}

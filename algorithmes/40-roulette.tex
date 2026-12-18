@@ -15,10 +15,10 @@ noirs, ce qui se voit au display par l'emploi des notations FIX et ENGINEER.
 \end{center}
 
 \begin{organigramme}
-  \pas{Placez le nombre initial choisi $s$ (SEED) dans \sto{E} ($s$ a
+  \pas{Placez le nombre initial choisi $s$ (SEED) dans \sto{17} ($s$ a
        beaucoup de décimales).}
-  \pas[roul:tirage]{Remplacez $s$ par $\FRAC(997 \cdot s)$ dans \sto{E}.}
-  \pas{Calculez $n = \ent{37 \cdot s}$ et mettez $n$ en \sto{D}.}
+  \pas[roul:tirage]{Remplacez $s$ par $\FRAC(997 \cdot s)$ dans \sto{17}.}
+  \pas{Calculez $n = \ent{37 \cdot s}$ et mettez $n$ en \sto{16}.}
   \pas{Calculez $m = n \bmod 18$.}
   \pas{Calculez $f = \FRAC\!\left(\dfrac{174421}{2^{m}}\right)$.}
   \pas{Si $f < 0{,}5$ et ($m \neq 0$ ou $n = 0$), alors $n$ est un numéro
@@ -28,7 +28,7 @@ noirs, ce qui se voit au display par l'emploi des notations FIX et ENGINEER.
   \pas{Mettez la notation ENGINEER et DSP 0.}
   \pas{Si $n > 9$, mettez alors DSP 1 ; \allezau{roul:aff}.}
   \pas[roul:noir]{Mettez la notation FIX et DSP 0.}
-  \pas[roul:aff]{Montrez $n$ de \sto{D}.}
+  \pas[roul:aff]{Montrez $n$ de \sto{16}.}
   \pas{Pour un nouveau numéro, \allezau{roul:tirage}.}
 \end{organigramme}
 

@@ -1,18 +1,30 @@
 % ===========================================================================
-% Verre à vin conique : section du verre (angle au sommet 2a), rayon du
-% bord R, hauteur de liquide h ; le volume se calcule par troncs de cône.
+% Verre à vin conique : section du verre (demi-angle au sommet tel que
+% tan = r/h), rayon du bord r, hauteur h, génératrice a = sqrt(r^2 + h^2).
+% Une sphère de rayon R glisse dans le verre ; le liquide (niveau y_l)
+% déplace une calotte sphérique immergée de flèche p.
 % ===========================================================================
 \begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
-  % verre (section en V)
-  \draw[thick] (-2.2,4)--(0,0.3)--(2.2,4);
-  \draw[thick] (-2.5,4)--(2.5,4);
-  % liquide
-  \fill[cyan!30] ({-2.2*(3.2-0.3)/3.7},3.2)--({2.2*(3.2-0.3)/3.7},3.2)--(2.2,4)--(-2.2,4)--cycle;
-  \draw[dashed] ({-2.2*(3.2-0.3)/3.7},3.2)--({2.2*(3.2-0.3)/3.7},3.2);
-  % cotes
-  \draw[<->] (2.7,0.3)--(2.7,4) node[midway, right] {$h_{verre}$};
-  \draw[<->] (0,3.2)--({2.2*(3.2-0.3)/3.7},3.2) node[midway, above] {$r$};
-  \draw[<->] (-2.5,4.35)--(2.5,4.35) node[midway, above] {$2R$};
-  \draw (0,0.3)--++(28:1.2) node[right, font=\scriptsize] {$a$};
-  \node[below=0.6cm, font=\small\itshape] at (0,0.3) {volume du liquide = tronçon de cône};
+  \def\rg{2.2}   % rayon du bord r
+  \def\hv{4.0}   % hauteur h
+  \def\R{1.2}    % rayon de la sphère
+  \pgfmathsetmacro{\yc}{\R*sqrt(\rg*\rg+\hv*\hv)/\rg}   % centre de la sphère = (0, yc)
+  \pgfmathsetmacro{\yl}{2.9}                      % niveau du liquide
+  \pgfmathsetmacro{\xl}{\rg*\yl/\hv}              % demi-largeur du liquide
+  % liquide (cône sous le niveau), puis sphère par-dessus
+  \fill[cyan!30] (-\xl,\yl)--(\xl,\yl)--(0,0)--cycle;
+  \draw[thick, fill=white] (0,\yc) circle (\R);
+  % parois et bord du verre
+  \draw[thick] (-\rg,\hv)--(0,0)--(\rg,\hv);
+  \draw[thick] (-2.5,\hv)--(2.5,\hv);
+  % niveau du liquide
+  \draw[dashed] (-\xl,\yl)--(\xl,\yl);
+  % cotes : r (demi-bord), h (hauteur), a (génératrice), R (sphère), p (flèche)
+  \draw[<->] (0,4.3)--(\rg,4.3) node[midway, above] {$r$};
+  \draw[<->] (2.8,0)--(2.8,\hv) node[midway, right] {$h$};
+  \node[midway, left, sloped] at (-1.1,2) {$a$};
+  \draw[->] (0,\yc)--++(-35:\R) node[right, font=\scriptsize] {$R$};
+  \draw[<->] (-0.45,\yl)--(-0.45,{\yc-\R}) node[midway, left, font=\scriptsize] {$p$};
+  \node[below=0.5cm, font=\small\itshape] at (0,0)
+    {volume déplacé = calotte sphérique immergée, de flèche $p$};
 \end{tikzpicture}

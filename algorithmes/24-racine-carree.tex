@@ -24,12 +24,12 @@ une mémoire sous la forme $r_i + (a_i / 10^{4})$.
 \end{center}
 
 \begin{organigramme}
-  \pas{Videz toutes les mémoires et placez $N$, $K$ en \sto{1}, \sto{E}.}
+  \pas{Videz toutes les mémoires et placez $N$, $K$ en \sto{1}, \sto{10}.}
   \pas{Réduisez $N$ à un nombre naturel de 7 ou 8 chiffres en remplaçant
        $N$ par $N \cdot 10^{2(3 - \ent{\log \sqrt{N}})}$ en \sto{1}.}
   \pas{Cherchez $a_1 = \ent{\sqrt{N}}$ et $r_1 = N - a_1^{2}$ et placez ce
        couple en \sto{1}. Si $r_1 = 0$, arrêt (allez au pas 25).}
-  \pas{Additionnez 1 à $k$ en \sto{D} ($k + 1$ représente le nombre de
+  \pas{Additionnez 1 à $k$ en \sto{11} ($k + 1$ représente le nombre de
        couples $r_i, a_i$). Si $k = K$, allez au pas 25.}
   \pas{Si l'on pose $n = N = a^{2} + r$, $a = a_1$, $r = r_1$, et
        $n \cdot 10^{8} = A^{2} + R$, $A = a \cdot 10^{4} + m$,
