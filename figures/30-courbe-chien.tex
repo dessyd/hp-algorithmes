@@ -1,0 +1,18 @@
+% ===========================================================================
+% Courbe du chien : le chien (parti de (1,0)) poursuit le lièvre qui monte
+% le long de l'axe des y à la même vitesse. Trajectoire = tractrice :
+% x = 1/cosh(t), y = t - tanh(t).
+% ===========================================================================
+\begin{tikzpicture}[scale=2.2, every node/.style={font=\small}]
+  \draw[->, gray] (-0.15,0)--(1.25,0) node[right] {$x$};
+  \draw[->, gray, thick] (0,0)--(0,4.4) node[above] {trajectoire du lièvre};
+  \draw[thick, cyan!70!black] plot[domain=0:4.2, samples=100]
+    ({1/cosh(\x)}, {\x - tanh(\x)});
+  \fill (1,0) circle (1.3pt) node[below right] {chien};
+  % visées : le chien court toujours vers le lièvre (0, t)
+  \foreach \t in {0.6, 1.6, 2.6, 3.6} {
+    \draw[dashed, gray] ({1/cosh(\t)}, {\t - tanh(\t)}) -- (0,\t);
+    \fill[red] (0,\t) circle (0.8pt);
+  }
+  \node[right] at (0.15,4.0) {lièvre};
+\end{tikzpicture}

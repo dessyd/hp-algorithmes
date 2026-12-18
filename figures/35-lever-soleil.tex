@@ -1,0 +1,14 @@
+% ===========================================================================
+% Lever et coucher du Soleil : trajectoire apparente au-dessus de l'horizon,
+% culmination au zénith du parcours.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.4, every node/.style={font=\small}]
+  \draw[thick] (-3.4,0)--(3.6,0);
+  \node[right, font=\scriptsize\itshape] at (3.6,0.15) {horizon};
+  \draw[thick, cyan!70!black, ->] (-2.8,0) arc (180:0:2.8);
+  \fill[yellow!80!orange] (0,2.8) circle (0.25);
+  \node[above] at (0,2.8) {culmination};
+  \fill (-2.8,0) circle (1.5pt) node[below] {lever};
+  \fill (2.8,0) circle (1.5pt) node[below] {coucher};
+  \draw[dashed] (0,0)--(0,2.8) node[midway, right] {$z$};
+\end{tikzpicture}

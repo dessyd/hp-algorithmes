@@ -1,0 +1,24 @@
+% ===========================================================================
+% Prisme : section droite du prisme d'angle au sommet A ; un rayon
+% incident (i) se réfracte (r), ressort (i') avec la déviation D.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
+  % triangle du prisme (section)
+  \coordinate (P1) at (0.9,1.575);   % point d'entrée sur la face gauche
+  \coordinate (P2) at (3.05,1.75);   % point de sortie sur la face droite
+  \draw[thick, fill=cyan!10] (0,0)--(4,0)--(2,3.5)--cycle;
+  \node[above] at (2,3.5) {$A$};
+  \draw (2,3.5) ++(-90:0.55) arc (-90:-27:0.55);
+  % rayon incident et réfracté
+  \draw[->, thick] (-2.4,0.75)--(P1) node[midway, above left] {$i$};
+  \draw[thick] (P1)--(P2);
+  \draw[->, thick] (P2)--(5.6,0.45) node[midway, above right] {$i'$};
+  % direction incidente prolongée (pointillés) et déviation D
+  \draw[dashed] (P1)--(5.2,0.05);
+  \draw (5.0,0.32) arc (180:197:0.75);
+  \node at (5.15,0.12) {$D$};
+  % normales
+  \draw[dashed, gray] (P1)--++(153:1.1);
+  \draw[dashed, gray] (P2)--++(-27:1.1);
+  \draw (P1) ++(153:0.55) arc (153:118:0.55) node[midway, above left, font=\scriptsize] {$r$};
+\end{tikzpicture}

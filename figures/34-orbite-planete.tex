@@ -1,0 +1,17 @@
+% ===========================================================================
+% Orbite d'une planète (ellipse de Kepler) : le Soleil S est au foyer,
+% a = demi-grand axe, e = excentricité.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.3, every node/.style={font=\small}]
+  \draw[->, gray] (-3.6,0)--(3.8,0);
+  \draw[->, gray] (0,-2.6)--(0,2.8);
+  % orbite : a=3, b=2, c=sqrt(5)
+  \draw[thick, cyan!70!black] plot[domain=0:360, samples=120] ({3*cos(\x)},{2*sin(\x)});
+  \draw[dashed] (-3,0)--(3,0) node[midway, below] {$a$};
+  \fill[yellow!80!orange] ({sqrt(5)},0) circle (0.28) node[above right] {Soleil $S$};
+  \fill ({3*cos(120)},{2*sin(120)}) circle (1.8pt) node[above] {planète $P$};
+  \draw ({sqrt(5)},0)--({3*cos(120)},{2*sin(120)});
+  \node at (-3,-0.55) {aphélie};
+  \node at (3,-0.55) {périhélie};
+  \node[below=1.1cm, font=\small] at (0,0) {$c = \sqrt{a^2-b^2}$, \quad $e = c/a$};
+\end{tikzpicture}

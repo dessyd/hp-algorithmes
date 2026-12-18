@@ -1,0 +1,20 @@
+% ===========================================================================
+% PGCD par l'algorithme d'Euclide — pavage euclidien d'un rectangle 48 x 18
+% par des carrés : le dernier carré (6 x 6) donne PGCD(48, 18) = 6.
+% ===========================================================================
+\begin{tikzpicture}[scale=0.11, every node/.style={font=\small}]
+  \draw[thick] (0,0) rectangle (48,18);
+  \fill[cyan!15] (0,0)  rectangle (18,18);
+  \fill[cyan!25] (18,0) rectangle (36,18);
+  \fill[cyan!35] (36,6) rectangle (48,18);
+  \fill[cyan!45] (36,0) rectangle (42,6);
+  \fill[cyan!55] (42,0) rectangle (48,6);
+  \draw (18,0)--(18,18) (36,0)--(36,18) (36,6)--(48,6) (42,0)--(42,6);
+  \node[below] at (24,-2) {$48$};
+  \node[left]  at (-2,9) {$18$};
+  \node at (9,9)  {$18$};
+  \node at (27,9) {$18$};
+  \node at (42,12) {$12$};
+  \node at (45,3) {$6$};
+  \node[below, font=\small\bfseries] at (45,-2) {PGCD$(48,18) = 6$};
+\end{tikzpicture}

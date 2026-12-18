@@ -1,0 +1,28 @@
+% ===========================================================================
+% Ellipse et hyperbole de mêmes foyer : a = 2, b = 1.2, c = sqrt(a^2-b^2).
+% ===========================================================================
+\begin{tikzpicture}[scale=1.5, every node/.style={font=\small}]
+  % --- ellipse ---
+  \begin{scope}[xshift=-3.2cm]
+    \draw[->, gray] (-2.6,0)--(2.8,0);
+    \draw[->, gray] (0,-1.8)--(0,2);
+    \draw[thick, cyan!70!black] plot[domain=0:360, samples=90] ({2*cos(\x)},{1.2*sin(\x)});
+    \fill ({sqrt(4-1.44)},0) circle (1.3pt) node[below] {$F$};
+    \fill ({-sqrt(4-1.44)},0) circle (1.3pt) node[below] {$F'$};
+    \node[below=0.7cm] at (0,0) {ellipse};
+  \end{scope}
+  % --- hyperbole ---
+  \begin{scope}[xshift=3.6cm]
+    \draw[->, gray] (-2.6,0)--(2.8,0);
+    \draw[->, gray] (0,-2.2)--(0,2.4);
+    \draw[dashed, gray] plot[domain=-2.2:2.2, samples=40] (\x, {0.6*\x});
+    \draw[dashed, gray] plot[domain=-2.2:2.2, samples=40] (\x, {-0.6*\x});
+    \draw[thick, cyan!70!black, domain=2:2.6, samples=40]  plot (\x, { 1.2*sqrt(\x*\x/4-1)});
+    \draw[thick, cyan!70!black, domain=2:2.6, samples=40]  plot (\x, {-1.2*sqrt(\x*\x/4-1)});
+    \draw[thick, cyan!70!black, domain=-2.6:-2, samples=40] plot (\x, { 1.2*sqrt(\x*\x/4-1)});
+    \draw[thick, cyan!70!black, domain=-2.6:-2, samples=40] plot (\x, {-1.2*sqrt(\x*\x/4-1)});
+    \fill ({sqrt(4-1.44)},0) circle (1.3pt) node[below] {$F$};
+    \fill ({-sqrt(4-1.44)},0) circle (1.3pt) node[below] {$F'$};
+    \node[below=0.7cm] at (0,0) {hyperbole};
+  \end{scope}
+\end{tikzpicture}

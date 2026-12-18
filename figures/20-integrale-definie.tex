@@ -1,0 +1,17 @@
+% ===========================================================================
+% Intégrale définie I = ∫_a^b f(x) dx : aire sous la courbe entre a et b.
+% Exemple f(x) = sin x sur [0, pi], a = 0.6, b = 2.6.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.9, every node/.style={font=\small}]
+  \draw[->, gray] (0,0)--(3.4,0) node[right] {$x$};
+  \draw[->, gray] (0,-0.3)--(0,1.5) node[above] {$y$};
+  \draw[thick, cyan!70!black] plot[domain=0:3.14159, samples=80] (\x, {sin(\x r)});
+  % aire ombrée entre a=0.6 et b=2.6
+  \fill[cyan!25, domain=0.6:2.6, samples=60]
+    plot (\x, {sin(\x r)}) -- (2.6,0) -- (0.6,0) -- cycle;
+  \draw[dashed] (0.6,0)--(0.6,{sin(0.6 r)}) (2.6,0)--(2.6,{sin(2.6 r)});
+  \node[below] at (0.6,0) {$a$};
+  \node[below] at (2.6,0) {$b$};
+  \node at (1.6,0.45) {$I=\displaystyle\int_a^b f(x)\,dx$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

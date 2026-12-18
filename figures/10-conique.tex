@@ -1,0 +1,14 @@
+% ===========================================================================
+% Dessin d'une conique : pour x = x0 donné, la droite verticale coupe la
+% conique en deux points d'ordonnées y1 et y2 (les deux racines en y).
+% ===========================================================================
+\begin{tikzpicture}[scale=1.4, every node/.style={font=\small}]
+  \draw[->, gray] (-3.4,0)--(3.6,0) node[right] {$x$};
+  \draw[->, gray] (0,-2.4)--(0,2.6) node[above] {$y$};
+  \draw[thick, cyan!70!black] plot[domain=0:360, samples=90] ({3*cos(\x)},{1.8*sin(\x)});
+  \draw[dashed] (1.2,-2.2)--(1.2,2.2);
+  \fill (1.2,{1.8*sqrt(1-1.2*1.2/9)}) circle (1.6pt) node[right] {$y_1$};
+  \fill (1.2,{-1.8*sqrt(1-1.2*1.2/9)}) circle (1.6pt) node[right] {$y_2$};
+  \node[below] at (1.2,0) {$x_0$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

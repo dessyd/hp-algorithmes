@@ -1,0 +1,22 @@
+% ===========================================================================
+% Mastermind : code secret de n chiffres (caché), proposition du joueur,
+% et jetons de réponse (noir = bon chiffre bien placé, blanc = bien placé
+% mais à la mauvaise position).
+% ===========================================================================
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[left] at (0,1.2) {code secret :};
+  \foreach \i in {0,...,3} {
+    \draw[fill=black!15] (\i*0.9+0.4,0.8) circle (0.32);
+    \node at (\i*0.9+0.4,0.8) {$?$};
+  }
+  \node[left] at (0,0) {proposition :};
+  \foreach \c/\i in {red/0, blue/1, green/2, yellow/3} {
+    \fill[\c!80] (\i*0.9+0.4,-0.4) circle (0.32);
+  }
+  % jetons de réponse
+  \fill (4.6,-0.4) circle (0.13);
+  \fill (4.95,-0.4) circle (0.13);
+  \fill[white, draw=black] (5.3,-0.4) circle (0.13);
+  \node[right, font=\scriptsize\itshape] at (5.6,-0.4) {2 noirs, 1 blanc};
+  \node[right, font=\scriptsize\itshape] at (5.6,0.8) {$n=4$ chiffres};
+\end{tikzpicture}

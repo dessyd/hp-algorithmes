@@ -1,0 +1,24 @@
+% ===========================================================================
+% Roulette : roue avec cases numérotées rouge/noir (le 0 est vert), la bille
+% lancée dans le sens inverse.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.15, every node/.style={font=\scriptsize}]
+  \draw[thick] (0,0) circle (2.3);
+  \draw (0,0) circle (1.7);
+  % 12 cases alternées rouge/noir sur l'anneau extérieur
+  \foreach \i in {0,...,11} {
+    \pgfmathsetmacro{\a}{\i*30}
+    \ifodd\i \fill[red!75!black] (\a:1.7) arc (\a:\a+30:1.7) -- (\a+30:2.3) arc (\a+30:\a:2.3) -- cycle;
+    \else   \fill[black!85]     (\a:1.7) arc (\a:\a+30:1.7) -- (\a+30:2.3) arc (\a+30:\a:2.3) -- cycle;\fi
+  }
+  \fill[green!50!black] (0:1.7) arc (0:30:1.7) -- (30:2.3) arc (30:0:2.3) -- cycle;
+  \node[white] at (15:2) {0};
+  \node[white] at (45:2) {32};
+  \node[white] at (135:2) {15};
+  \node[white] at (225:2) {19};
+  % bille
+  \fill[white, draw=black] (90:2.55) circle (0.12);
+  \draw[->, thick, gray] (150:2.55) arc (150:60:2.55);
+  \node[below=0.5cm, font=\small] at (0,0) {roulette};
+  \fill (0,0) circle (0.25);
+\end{tikzpicture}

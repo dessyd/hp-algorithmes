@@ -1,0 +1,14 @@
+% ===========================================================================
+% Valeur d'un polynôme P(x) en un point x donné (méthode de Horner).
+% ===========================================================================
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\small}]
+  \draw[->, gray] (-3.4,0)--(4,0) node[right] {$x$};
+  \draw[->, gray] (0,-1.6)--(0,3.4) node[above] {$y$};
+  \draw[thick, cyan!70!black] plot[domain=-3:3.4, samples=80]
+    (\x, {0.25*\x*\x*\x - 0.6*\x*\x - 0.3*\x + 1});
+  \draw[dashed] (2,0)--(2,{0.25*8-0.6*4-0.6+1})--(0,{0.25*8-0.6*4-0.6+1});
+  \fill (2,{0.25*8-0.6*4-0.6+1}) circle (1.6pt);
+  \node[below] at (2,0) {$x$};
+  \node[left] at (0,{0.25*8-0.6*4-0.6+1}) {$P(x)$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

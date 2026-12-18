@@ -1,0 +1,14 @@
+% ===========================================================================
+% Conversion binaire <-> décimal : 10010101 en base 2 = 149 en base 10.
+% ===========================================================================
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \foreach \i/\w/\b in {0/128/1, 1/64/0, 2/32/0, 3/16/1, 4/8/0, 5/4/1, 6/2/0, 7/1/1} {
+    \pgfmathsetmacro{\x}{\i*1.05}
+    \ifnum\b=1 \fill[cyan!40] (\x,0) rectangle (\x+0.9,1.1);\fi
+    \draw (\x,0) rectangle (\x+0.9,1.1);
+    \node at (\x+0.45,0.55) {$\b$};
+    \node[below] at (\x+0.45,-0.15) {$2^{\the\numexpr 7-\i\relax}$};
+    \node[above] at (\x+0.45,1.25) {$\w$};
+  }
+  \node[below=1.6cm, font=\small\bfseries] at (3.7,0) {$10010101_2 = 128+16+4+1 = 149_{10}$};
+\end{tikzpicture}

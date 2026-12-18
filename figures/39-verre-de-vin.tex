@@ -1,0 +1,18 @@
+% ===========================================================================
+% Verre à vin conique : section du verre (angle au sommet 2a), rayon du
+% bord R, hauteur de liquide h ; le volume se calcule par troncs de cône.
+% ===========================================================================
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+  % verre (section en V)
+  \draw[thick] (-2.2,4)--(0,0.3)--(2.2,4);
+  \draw[thick] (-2.5,4)--(2.5,4);
+  % liquide
+  \fill[cyan!30] ({-2.2*(3.2-0.3)/3.7},3.2)--({2.2*(3.2-0.3)/3.7},3.2)--(2.2,4)--(-2.2,4)--cycle;
+  \draw[dashed] ({-2.2*(3.2-0.3)/3.7},3.2)--({2.2*(3.2-0.3)/3.7},3.2);
+  % cotes
+  \draw[<->] (2.7,0.3)--(2.7,4) node[midway, right] {$h_{verre}$};
+  \draw[<->] (0,3.2)--({2.2*(3.2-0.3)/3.7},3.2) node[midway, above] {$r$};
+  \draw[<->] (-2.5,4.35)--(2.5,4.35) node[midway, above] {$2R$};
+  \draw (0,0.3)--++(28:1.2) node[right, font=\scriptsize] {$a$};
+  \node[below=0.6cm, font=\small\itshape] at (0,0.3) {volume du liquide = tronçon de cône};
+\end{tikzpicture}
