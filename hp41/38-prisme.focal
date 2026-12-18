@@ -122,40 +122,39 @@
 104 STO 03        ; i0 -= f/f'
 105 DSE 08
 106 GTO 11
-107 GTO 10
-108 LBL 10        ; calcul de r,i,r0,D à partir de i0 (R03)
-109 RCL 03
-110 SIN
-111 RCL 02
-112 /
-113 ASIN
-114 STO 04        ; r = ASIN(sin i0 / n)
-115 RCL 01
-116 RCL 04
-117 -
-118 STO 05        ; i = A - r
-119 RCL 02
-120 RCL 05
-121 SIN
-122 *
-123 ASIN
-124 STO 06        ; r0 = ASIN(n sin i)
-125 RCL 06
-126 RCL 03
-127 +
-128 RCL 01
-129 -
-130 STO 07        ; D = r0 + i0 - A
-131 LBL 08        ; affichage de i0, r, i, r0, D
-132 RCL 03
-133 PSE           ; i0
-134 RCL 04
-135 PSE           ; r
-136 RCL 05
-137 PSE           ; i
-138 RCL 06
-139 PSE           ; r0
-140 RCL 07
-141 PSE           ; D
-142 LBL 09
-143 END
+107 LBL 10        ; calcul de r,i,r0,D à partir de i0 (R03)
+108 RCL 03
+109 SIN
+110 RCL 02
+111 /
+112 ASIN
+113 STO 04        ; r = ASIN(sin i0 / n)
+114 RCL 01
+115 RCL 04
+116 -
+117 STO 05        ; i = A - r
+118 RCL 02
+119 RCL 05
+120 SIN
+121 *
+122 ASIN
+123 STO 06        ; r0 = ASIN(n sin i)
+124 RCL 06
+125 RCL 03
+126 +
+127 RCL 01
+128 -
+129 STO 07        ; D = r0 + i0 - A
+130 LBL 08        ; affichage de i0, r, i, r0, D
+131 RCL 03
+132 PSE           ; i0
+133 RCL 04
+134 PSE           ; r
+135 RCL 05
+136 PSE           ; i
+137 RCL 06
+138 PSE           ; r0
+139 RCL 07
+140 PSE           ; D
+141 LBL 09
+142 END

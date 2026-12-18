@@ -26,203 +26,202 @@
 08 STO IND X      ; a_k -> R(k)   (R00..R19)
 09 ISG 90         ; k++ ; saute la ligne suivante si k > 19
 10 GTO 00         ; boucle de saisie (sautée quand k = 20)
-11 GTO 01         ; saisie terminée -> calcul
-12 LBL 01
-13 RCL 01
-14 RCL 00
-15 /
-16 STO 01         ; a1 <- a1/a0
-17 RCL 02
-18 RCL 00
-19 /
-20 STO 02         ; a2 <- a2/a0
-21 RCL 03
-22 RCL 00
-23 /
-24 STO 03         ; a3 <- a3/a0
-25 RCL 04
-26 RCL 00
-27 /
-28 STO 04         ; a4 <- a4/a0
-29 RCL 06
-30 RCL 05
-31 RCL 01
-32 *
-33 -
-34 STO 06         ; a6 <- a6 - a1*a5
-35 RCL 07
-36 RCL 05
-37 RCL 02
-38 *
-39 -
-40 STO 07         ; a7 <- a7 - a2*a5
-41 RCL 08
-42 RCL 05
-43 RCL 03
-44 *
-45 -
-46 STO 08         ; a8 <- a8 - a3*a5
-47 RCL 09
-48 RCL 05
-49 RCL 04
-50 *
-51 -
-52 STO 09         ; a9 <- a9 - a4*a5
-53 RCL 07
-54 RCL 06
-55 /
-56 STO 07         ; a7 <- a7/a6
-57 RCL 08
-58 RCL 06
-59 /
-60 STO 08         ; a8 <- a8/a6
-61 RCL 09
-62 RCL 06
-63 /
-64 STO 09         ; a9 <- a9/a6
-65 RCL 11
-66 RCL 10
-67 RCL 01
-68 *
-69 -
-70 STO 11         ; a11 <- a11 - a1*a10
-71 RCL 12
-72 RCL 10
-73 RCL 02
-74 *
-75 -
-76 STO 12         ; a12 <- a12 - a2*a10
-77 RCL 13
-78 RCL 10
-79 RCL 03
-80 *
-81 -
-82 STO 13         ; a13 <- a13 - a3*a10
-83 RCL 14
-84 RCL 10
-85 RCL 04
-86 *
-87 -
-88 STO 14         ; a14 <- a14 - a4*a10
-89 RCL 16
-90 RCL 15
-91 RCL 01
-92 *
-93 -
-94 STO 16         ; a16 <- a16 - a1*a15
-95 RCL 17
-96 RCL 15
-97 RCL 02
-98 *
-99 -
-100 STO 17        ; a17 <- a17 - a2*a15
-101 RCL 18
-102 RCL 15
-103 RCL 03
-104 *
-105 -
-106 STO 18        ; a18 <- a18 - a3*a15
-107 RCL 19
-108 RCL 15
-109 RCL 04
-110 *
-111 -
-112 STO 19        ; a19 <- a19 - a4*a15
-113 RCL 12
-114 RCL 11
-115 RCL 07
-116 *
-117 -
-118 STO 12        ; a12 <- a12 - a7*a11
-119 RCL 13
-120 RCL 11
-121 RCL 08
-122 *
-123 -
-124 STO 13        ; a13 <- a13 - a8*a11
-125 RCL 14
-126 RCL 11
-127 RCL 09
-128 *
-129 -
-130 STO 14        ; a14 <- a14 - a9*a11
-131 RCL 17
-132 RCL 16
-133 RCL 07
-134 *
-135 -
-136 STO 17        ; a17 <- a17 - a7*a16
-137 RCL 18
-138 RCL 16
-139 RCL 08
-140 *
-141 -
-142 STO 18        ; a18 <- a18 - a8*a16
-143 RCL 19
-144 RCL 16
-145 RCL 09
-146 *
-147 -
-148 STO 19        ; a19 <- a19 - a9*a16
-149 RCL 13
-150 RCL 12
-151 /
-152 STO 13        ; a13 <- a13/a12
-153 RCL 14
-154 RCL 12
-155 /
-156 STO 14        ; a14 <- a14/a12
-157 RCL 18
-158 RCL 17
-159 RCL 13
-160 *
-161 -
-162 STO 18        ; a18 <- a18 - a13*a17
-163 RCL 19
-164 RCL 17
-165 RCL 14
-166 *
-167 -
-168 STO 19        ; a19 <- a19 - a14*a17
-169 RCL 19
-170 RCL 18
-171 /
-172 STO 19        ; a19 <- a19/a18 = x4
-173 RCL 14
-174 RCL 19
-175 RCL 13
-176 *
-177 -
-178 STO 14        ; a14 <- a14 - a13*a19 = x3
-179 RCL 09
-180 RCL 14
-181 RCL 07
-182 *
-183 RCL 19
-184 RCL 08
-185 *
-186 +
-187 -
-188 STO 09        ; a9 <- a9 - (a7*a14 + a8*a19) = x2
-189 RCL 04
-190 RCL 09
-191 RCL 01
-192 *
-193 RCL 14
-194 RCL 02
-195 *
-196 +
-197 RCL 19
-198 RCL 03
-199 *
-200 +
-201 -
-202 STO 04        ; a4 <- a4 - (a1*a9 + a2*a14 + a3*a19) = x1
-203 RCL 04
-204 PSE           ; montre x1
-205 RCL 09
-206 PSE           ; montre x2
-207 RCL 14
-208 PSE           ; montre x3
-209 RCL 19        ; x4 reste dans X
-210 END           ; 3 pauses + arrêt
+11 LBL 01
+12 RCL 01
+13 RCL 00
+14 /
+15 STO 01         ; a1 <- a1/a0
+16 RCL 02
+17 RCL 00
+18 /
+19 STO 02         ; a2 <- a2/a0
+20 RCL 03
+21 RCL 00
+22 /
+23 STO 03         ; a3 <- a3/a0
+24 RCL 04
+25 RCL 00
+26 /
+27 STO 04         ; a4 <- a4/a0
+28 RCL 06
+29 RCL 05
+30 RCL 01
+31 *
+32 -
+33 STO 06         ; a6 <- a6 - a1*a5
+34 RCL 07
+35 RCL 05
+36 RCL 02
+37 *
+38 -
+39 STO 07         ; a7 <- a7 - a2*a5
+40 RCL 08
+41 RCL 05
+42 RCL 03
+43 *
+44 -
+45 STO 08         ; a8 <- a8 - a3*a5
+46 RCL 09
+47 RCL 05
+48 RCL 04
+49 *
+50 -
+51 STO 09         ; a9 <- a9 - a4*a5
+52 RCL 07
+53 RCL 06
+54 /
+55 STO 07         ; a7 <- a7/a6
+56 RCL 08
+57 RCL 06
+58 /
+59 STO 08         ; a8 <- a8/a6
+60 RCL 09
+61 RCL 06
+62 /
+63 STO 09         ; a9 <- a9/a6
+64 RCL 11
+65 RCL 10
+66 RCL 01
+67 *
+68 -
+69 STO 11         ; a11 <- a11 - a1*a10
+70 RCL 12
+71 RCL 10
+72 RCL 02
+73 *
+74 -
+75 STO 12         ; a12 <- a12 - a2*a10
+76 RCL 13
+77 RCL 10
+78 RCL 03
+79 *
+80 -
+81 STO 13         ; a13 <- a13 - a3*a10
+82 RCL 14
+83 RCL 10
+84 RCL 04
+85 *
+86 -
+87 STO 14         ; a14 <- a14 - a4*a10
+88 RCL 16
+89 RCL 15
+90 RCL 01
+91 *
+92 -
+93 STO 16         ; a16 <- a16 - a1*a15
+94 RCL 17
+95 RCL 15
+96 RCL 02
+97 *
+98 -
+99 STO 17        ; a17 <- a17 - a2*a15
+100 RCL 18
+101 RCL 15
+102 RCL 03
+103 *
+104 -
+105 STO 18        ; a18 <- a18 - a3*a15
+106 RCL 19
+107 RCL 15
+108 RCL 04
+109 *
+110 -
+111 STO 19        ; a19 <- a19 - a4*a15
+112 RCL 12
+113 RCL 11
+114 RCL 07
+115 *
+116 -
+117 STO 12        ; a12 <- a12 - a7*a11
+118 RCL 13
+119 RCL 11
+120 RCL 08
+121 *
+122 -
+123 STO 13        ; a13 <- a13 - a8*a11
+124 RCL 14
+125 RCL 11
+126 RCL 09
+127 *
+128 -
+129 STO 14        ; a14 <- a14 - a9*a11
+130 RCL 17
+131 RCL 16
+132 RCL 07
+133 *
+134 -
+135 STO 17        ; a17 <- a17 - a7*a16
+136 RCL 18
+137 RCL 16
+138 RCL 08
+139 *
+140 -
+141 STO 18        ; a18 <- a18 - a8*a16
+142 RCL 19
+143 RCL 16
+144 RCL 09
+145 *
+146 -
+147 STO 19        ; a19 <- a19 - a9*a16
+148 RCL 13
+149 RCL 12
+150 /
+151 STO 13        ; a13 <- a13/a12
+152 RCL 14
+153 RCL 12
+154 /
+155 STO 14        ; a14 <- a14/a12
+156 RCL 18
+157 RCL 17
+158 RCL 13
+159 *
+160 -
+161 STO 18        ; a18 <- a18 - a13*a17
+162 RCL 19
+163 RCL 17
+164 RCL 14
+165 *
+166 -
+167 STO 19        ; a19 <- a19 - a14*a17
+168 RCL 19
+169 RCL 18
+170 /
+171 STO 19        ; a19 <- a19/a18 = x4
+172 RCL 14
+173 RCL 19
+174 RCL 13
+175 *
+176 -
+177 STO 14        ; a14 <- a14 - a13*a19 = x3
+178 RCL 09
+179 RCL 14
+180 RCL 07
+181 *
+182 RCL 19
+183 RCL 08
+184 *
+185 +
+186 -
+187 STO 09        ; a9 <- a9 - (a7*a14 + a8*a19) = x2
+188 RCL 04
+189 RCL 09
+190 RCL 01
+191 *
+192 RCL 14
+193 RCL 02
+194 *
+195 +
+196 RCL 19
+197 RCL 03
+198 *
+199 +
+200 -
+201 STO 04        ; a4 <- a4 - (a1*a9 + a2*a14 + a3*a19) = x1
+202 RCL 04
+203 PSE           ; montre x1
+204 RCL 09
+205 PSE           ; montre x2
+206 RCL 14
+207 PSE           ; montre x3
+208 RCL 19        ; x4 reste dans X
+209 END           ; 3 pauses + arrêt

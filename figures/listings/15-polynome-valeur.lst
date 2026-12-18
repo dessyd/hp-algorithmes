@@ -33,28 +33,27 @@
 11 STO IND X      ; a_k -> R(k)   (R00..Rn)
 12 ISG 92         ; k++ ; saute la ligne suivante si k > n
 13 GTO 00         ; boucle de saisie (sautée quand k = n+1)
-14 GTO 01         ; saisie terminée
-15 LBL 01
-16 LBL "B"        ; pas pol:x : nouvelle valeur de x
-17 RCL 91
-18 1
-19 -
-20 STO 92         ; i = n-1 -> R92
-21 STOP           ; entrez x, R/S
-22 ENTER
-23 ENTER          ; X = x, Y = x, Z = x, T = x
-24 RCL IND 91     ; X = a_n = A, Y = x, Z = x, T = x
-25 LBL 02         ; boucle de Horner : X = A, Y = Z = T = x
-26 *              ; X = A*x, Y = x, Z = x, T = x
-27 RCL IND 92     ; X = a_i
-28 +              ; X = A*x + a_i, Y = x, Z = x, T = x
-29 RCL 92
-30 1
-31 -
-32 STO 92         ; i--
-33 RCL 92
-34 X<0?           ; si i < 0 : saute GTO 02 (fin de boucle)
-35 GTO 02         ; boucle (i de n-1 à 0)
-36 LBL 03
-37 VIEW X            ; P(x) = A dans X
-38 END            ; fin (sert de RTN)
+14 LBL 01
+15 LBL "B"        ; pas pol:x : nouvelle valeur de x
+16 RCL 91
+17 1
+18 -
+19 STO 92         ; i = n-1 -> R92
+20 STOP           ; entrez x, R/S
+21 ENTER
+22 ENTER          ; X = x, Y = x, Z = x, T = x
+23 RCL IND 91     ; X = a_n = A, Y = x, Z = x, T = x
+24 LBL 02         ; boucle de Horner : X = A, Y = Z = T = x
+25 *              ; X = A*x, Y = x, Z = x, T = x
+26 RCL IND 92     ; X = a_i
+27 +              ; X = A*x + a_i, Y = x, Z = x, T = x
+28 RCL 92
+29 1
+30 -
+31 STO 92         ; i--
+32 RCL 92
+33 X<0?           ; si i < 0 : saute GTO 02 (fin de boucle)
+34 GTO 02         ; boucle (i de n-1 à 0)
+35 LBL 03
+36 VIEW X            ; P(x) = A dans X
+37 END            ; fin (sert de RTN)

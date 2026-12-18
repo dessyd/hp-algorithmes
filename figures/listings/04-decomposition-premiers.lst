@@ -42,23 +42,22 @@
 20 RCL 01         ; X = N, Y = d^2
 21 X<Y?           ; N < d^2 ?
 22 GTO 05         ;   oui -> étape 13 : N premier, on le montre
-23 GTO 04         ;   non -> test de divisibilité (étape 9)
-24 LBL 04         ; --- étape 9 : N/d entier ? ---
-25 RCL 01
-26 RCL 02
-27 /
-28 ENTER
-29 FRAC           ; X = partie fractionnaire de N/d
-30 X#0?           ; N/d non entier ?
-31 GTO 00         ;   oui -> d suivant (retour étape 7)
-32 RCL 01
-33 RCL 02
-34 /
-35 STO 01         ; N = N/d                          (étape 11)
-36 RCL 02
-37 PSE            ; montre d                         (étape 12)
-38 GTO 03         ; retour à l'étape 8 (même d)
-39 LBL 05         ; --- étape 13 : montre N et arrêt ---
-40 RCL 01
-41 VIEW X            ; affiche le dernier facteur (N premier)
-42 END            ; fin
+23 LBL 04         ; --- étape 9 : N/d entier ? ---
+24 RCL 01
+25 RCL 02
+26 /
+27 ENTER
+28 FRAC           ; X = partie fractionnaire de N/d
+29 X#0?           ; N/d non entier ?
+30 GTO 00         ;   oui -> d suivant (retour étape 7)
+31 RCL 01
+32 RCL 02
+33 /
+34 STO 01         ; N = N/d                          (étape 11)
+35 RCL 02
+36 PSE            ; montre d                         (étape 12)
+37 GTO 03         ; retour à l'étape 8 (même d)
+38 LBL 05         ; --- étape 13 : montre N et arrêt ---
+39 RCL 01
+40 VIEW X            ; affiche le dernier facteur (N premier)
+41 END            ; fin

@@ -38,18 +38,17 @@
 19 RCL 01         ; X = N, Y = d^2
 20 X<Y?           ; N < d^2 ?
 21 GTO 04         ;   oui -> étape 10 : N premier, on l'affiche
-22 GTO 03         ;   non -> q = N/d (étape 7)
-23 LBL 03         ; --- étape 7 : q = N/d entier ? ---
-24 RCL 01
-25 RCL 02
-26 /
-27 ENTER
-28 FRAC           ; X = partie fractionnaire de N/d
-29 X#0?           ; q non entier ?
-30 GTO 01         ;   oui -> d suivant (étape 9 -> 5)
-31 GTO 00         ;   non (q entier, N divisible) -> N suivant (étape 8 -> 3)
-32 LBL 04         ; --- étape 10 : montre N (pause) ---
-33 RCL 01
-34 PSE            ; affiche le nombre premier N
-35 GTO 00         ; étape 11 -> N suivant
-36 END            ; fin (boucle infinie ; END = sécurité)
+22 LBL 03         ; --- étape 7 : q = N/d entier ? ---
+23 RCL 01
+24 RCL 02
+25 /
+26 ENTER
+27 FRAC           ; X = partie fractionnaire de N/d
+28 X#0?           ; q non entier ?
+29 GTO 01         ;   oui -> d suivant (étape 9 -> 5)
+30 GTO 00         ;   non (q entier, N divisible) -> N suivant (étape 8 -> 3)
+31 LBL 04         ; --- étape 10 : montre N (pause) ---
+32 RCL 01
+33 PSE            ; affiche le nombre premier N
+34 GTO 00         ; étape 11 -> N suivant
+35 END            ; fin (boucle infinie ; END = sécurité)

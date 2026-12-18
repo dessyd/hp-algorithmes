@@ -144,6 +144,11 @@ prochaines sessions.
   pile au lieu de registres quand possible (PGCD : 21 lignes/37 octets →
   11 lignes/16 octets stack-only), un seul `END` (sert de RTN), `MOD` à la
   place de `÷ INT × − X<>Y`.
+- **Anti-pattern à éviter : `GTO xx` immédiatement suivi de `LBL xx`** — le
+  saut est un no-op (la chute naturelle atteint déjà le label). Pattern
+  incorrect : `ISG 90 / GTO 00 / GTO 01 / LBL 01` → correct : `ISG 90 / GTO 00 /
+  LBL 01` (quand ISG saute, on tombe sur LBL 01 par chute). Corrigé dans
+  04, 05, 13, 14, 15, 18, 38.
 
 ## 7. Organisation de la session
 

@@ -30,117 +30,116 @@
 08 STO IND X      ; a_k -> R(k)   (R01..R06)
 09 ISG 90         ; k++ ; saute la ligne suivante si k > 6
 10 GTO 00         ; boucle de saisie (sautée quand k = 7)
-11 GTO 01         ; saisie terminée -> calcul
-12 LBL 01
-13 RCL 01
-14 RCL 02
-15 X<>Y
-16 ->P            ; X = a, Y = α   (a1 + i a2 = a(cos α + i sin α))
-17 STO 01         ; R01 = a
-18 X<>Y
-19 STO 02         ; R02 = α
-20 RCL 03
-21 RCL 04
-22 X<>Y
-23 ->P            ; X = b, Y = β
-24 STO 03         ; R03 = b
-25 X<>Y
-26 STO 04         ; R04 = β
-27 RCL 04         ; X = β
-28 RCL 02         ; X = α, Y = β
-29 -              ; X = β - α
-30 180
-31 +              ; X = ε = β - α + 180°
-32 STO 92         ; R92 = ε
-33 RCL 03         ; X = b
-34 RCL 01         ; X = a, Y = b
-35 X<>Y
-36 /              ; X = e = b/a
-37 STO 91         ; R91 = e
-38 RCL 91
-39 RCL 92
-40 X<>Y           ; X = e, Y = ε
-41 ->R            ; X = e1, Y = e2  (coord. rect. de -E)
-42 STO 03         ; R03 = e1
-43 X<>Y
-44 STO 04         ; R04 = e2
-45 RCL 91
-46 X^2            ; X = e^2
-47 RCL 92
-48 2
-49 *
-50 X<>Y           ; X = e^2, Y = 2ε
-51 ->R            ; X = K1, Y = K2  (coord. rect. de E^2)
-52 STO 07         ; R07 = K1
-53 X<>Y
-54 STO 08         ; R08 = K2
-55 RCL 05
-56 RCL 06
-57 X<>Y
-58 ->P            ; X = c, Y = γ
-59 STO 05         ; R05 = c
-60 X<>Y
-61 STO 06         ; R06 = γ
-62 RCL 05
-63 RCL 01
-64 X<>Y
-65 /              ; X = f = c/a
-66 STO 93         ; R93 = f
-67 RCL 06         ; X = γ
-68 RCL 02         ; X = α, Y = γ
-69 -              ; X = φ = γ - α
-70 STO 94         ; R94 = φ
-71 RCL 93
-72 4
-73 *
-74 RCL 94
-75 X<>Y           ; X = 4f, Y = φ
-76 ->R            ; X = 4f1, Y = 4f2  (coord. rect. de 4F)
-77 STO 13
-78 X<>Y
-79 STO 14
-80 RCL 07
-81 RCL 13
-82 -              ; X = d1 = K1 - 4f1
-83 STO 07         ; R07 = d1
-84 RCL 08
-85 RCL 14
-86 -              ; X = d2 = K2 - 4f2
-87 STO 08         ; R08 = d2 = D
-88 RCL 07
-89 RCL 08
-90 X<>Y
-91 ->P            ; X = d, Y = δ   (D = d(cos δ + i sin δ))
-92 SQRT           ; X = √d
-93 X<>Y
-94 2
-95 /              ; X = δ/2
-96 X<>Y           ; X = √d, Y = δ/2
-97 ->R            ; X = m1, Y = m2  (coord. rect. de √D)
-98 STO 01         ; R01 = m1
-99 X<>Y
-100 STO 02        ; R02 = m2
-101 RCL 03
-102 RCL 01
-103 +
-104 2
-105 /             ; X = (e1+m1)/2  (1re composante, racine 1)
-106 PSE
-107 RCL 04
-108 RCL 02
-109 +
-110 2
-111 /             ; X = (e2+m2)/2  (2e composante, racine 1)
-112 PSE
-113 RCL 03
-114 RCL 01
-115 -
-116 2
-117 /             ; X = (e1-m1)/2  (1re composante, racine 2)
-118 PSE
-119 RCL 04
-120 RCL 02
-121 -
-122 2
-123 /             ; X = (e2-m2)/2  (2e composante, racine 2)
-124 END           ; fin (sert de RTN)
+11 LBL 01
+12 RCL 01
+13 RCL 02
+14 X<>Y
+15 ->P            ; X = a, Y = α   (a1 + i a2 = a(cos α + i sin α))
+16 STO 01         ; R01 = a
+17 X<>Y
+18 STO 02         ; R02 = α
+19 RCL 03
+20 RCL 04
+21 X<>Y
+22 ->P            ; X = b, Y = β
+23 STO 03         ; R03 = b
+24 X<>Y
+25 STO 04         ; R04 = β
+26 RCL 04         ; X = β
+27 RCL 02         ; X = α, Y = β
+28 -              ; X = β - α
+29 180
+30 +              ; X = ε = β - α + 180°
+31 STO 92         ; R92 = ε
+32 RCL 03         ; X = b
+33 RCL 01         ; X = a, Y = b
+34 X<>Y
+35 /              ; X = e = b/a
+36 STO 91         ; R91 = e
+37 RCL 91
+38 RCL 92
+39 X<>Y           ; X = e, Y = ε
+40 ->R            ; X = e1, Y = e2  (coord. rect. de -E)
+41 STO 03         ; R03 = e1
+42 X<>Y
+43 STO 04         ; R04 = e2
+44 RCL 91
+45 X^2            ; X = e^2
+46 RCL 92
+47 2
+48 *
+49 X<>Y           ; X = e^2, Y = 2ε
+50 ->R            ; X = K1, Y = K2  (coord. rect. de E^2)
+51 STO 07         ; R07 = K1
+52 X<>Y
+53 STO 08         ; R08 = K2
+54 RCL 05
+55 RCL 06
+56 X<>Y
+57 ->P            ; X = c, Y = γ
+58 STO 05         ; R05 = c
+59 X<>Y
+60 STO 06         ; R06 = γ
+61 RCL 05
+62 RCL 01
+63 X<>Y
+64 /              ; X = f = c/a
+65 STO 93         ; R93 = f
+66 RCL 06         ; X = γ
+67 RCL 02         ; X = α, Y = γ
+68 -              ; X = φ = γ - α
+69 STO 94         ; R94 = φ
+70 RCL 93
+71 4
+72 *
+73 RCL 94
+74 X<>Y           ; X = 4f, Y = φ
+75 ->R            ; X = 4f1, Y = 4f2  (coord. rect. de 4F)
+76 STO 13
+77 X<>Y
+78 STO 14
+79 RCL 07
+80 RCL 13
+81 -              ; X = d1 = K1 - 4f1
+82 STO 07         ; R07 = d1
+83 RCL 08
+84 RCL 14
+85 -              ; X = d2 = K2 - 4f2
+86 STO 08         ; R08 = d2 = D
+87 RCL 07
+88 RCL 08
+89 X<>Y
+90 ->P            ; X = d, Y = δ   (D = d(cos δ + i sin δ))
+91 SQRT           ; X = √d
+92 X<>Y
+93 2
+94 /              ; X = δ/2
+95 X<>Y           ; X = √d, Y = δ/2
+96 ->R            ; X = m1, Y = m2  (coord. rect. de √D)
+97 STO 01         ; R01 = m1
+98 X<>Y
+99 STO 02        ; R02 = m2
+100 RCL 03
+101 RCL 01
+102 +
+103 2
+104 /             ; X = (e1+m1)/2  (1re composante, racine 1)
+105 PSE
+106 RCL 04
+107 RCL 02
+108 +
+109 2
+110 /             ; X = (e2+m2)/2  (2e composante, racine 1)
+111 PSE
+112 RCL 03
+113 RCL 01
+114 -
+115 2
+116 /             ; X = (e1-m1)/2  (1re composante, racine 2)
+117 PSE
+118 RCL 04
+119 RCL 02
+120 -
+121 2
+122 /             ; X = (e2-m2)/2  (2e composante, racine 2)
+123 END           ; fin (sert de RTN)
