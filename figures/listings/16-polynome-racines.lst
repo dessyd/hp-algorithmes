@@ -1,0 +1,70 @@
+%% ===========================================================================
+%% POLYNOME A RACINES DONNEES : P(x) = (x-a)(x-b)...(x-m)
+%% (récurrence b_i = a_i - a*a_{i-1}, avec a_0 = 1, a_{k+1} = 0).
+%% Chapitre 16 du recueil << Guide pratique de programmation >> (p. 17).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   XEQ "RACINES": entrez les racines a, b, ... une par une
+%%   (valeur puis R/S). Après la DERNIERE racine, au lieu de R/S faites
+%%   GTO 01 : les coefficients a_k..a_0 du polynôme sont alors affichés
+%%   par pauses (PSE), de a_k à a_0, puis arrêt.
+%%   Exemple : racines 1, 2, 3 -> P(x) = (x-1)(x-2)(x-3)
+%%            = x^3 - 6x^2 + 11x - 6.
+%%
+%% Registres : R00..Rk = coefficients (a_0 = 1), R91 = k (degré),
+%%   R92 = racine courante a, R93 = compteur i. (degré <= 90)
+%% ===========================================================================
+
+01 LBL "RACINES"        ; point d'entrée (XEQ "RACINES")
+02 CLRG           ; toutes les mémoires à zéro
+03 1
+04 STO 00         ; a0 = 1
+05 0
+06 STO 91         ; k = 0
+07 LBL 00         ; saisie d'une racine
+08 STOP           ; entrez la racine a, R/S ; GTO 01 après la dernière
+09 STO 92         ; a -> R92
+10 RCL 91
+11 1
+12 +
+13 STO 91         ; k++
+14 RCL 91
+15 STO 93         ; i = k
+16 LBL 02         ; boucle sur les coefficients : R92 = a, R93 = i
+17 RCL 93
+18 RCL IND X      ; X = a_i
+19 X<>Y           ; X = i, Y = a_i
+20 1
+21 -
+22 INT            ; X = i-1, Y = a_i
+23 RCL IND X      ; X = a_{i-1}, Y = i-1, Z = a_i
+24 RCL 92
+25 *              ; X = a*a_{i-1}, Y = i-1, Z = a_i
+26 X<>Y           ; X = i-1, Y = produit, Z = a_i
+27 RDN            ; X = produit, Y = a_i
+28 -              ; X = a_i - a*a_{i-1}
+29 STO IND 93     ; R_i <- X
+30 RCL 93
+31 1
+32 -
+33 STO 93         ; i--
+34 RCL 93
+35 X=0?           ; si i = 0 : saute GTO 02 (fin de la boucle interne)
+36 GTO 02         ; boucle (i de k à 1)
+37 GTO 00         ; racine suivante
+38 LBL 01         ; affichage des coefficients a_k..a_0
+39 RCL 91
+40 STO 93         ; i = k
+41 LBL 03
+42 RCL 93
+43 RCL IND X      ; X = a_i
+44 PSE            ; montre a_i
+45 RCL 93
+46 1
+47 -
+48 STO 93         ; i--
+49 RCL 93
+50 X<0?           ; si i < 0 : saute GTO 03 (a_0 déjà montré)
+51 GTO 03         ; boucle d'affichage (i de k à 0)
+52 END            ; arrêt après le dernier coefficient affiché

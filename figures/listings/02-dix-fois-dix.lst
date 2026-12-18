@@ -1,0 +1,88 @@
+%% ===========================================================================
+%% DIX FOIS DIX --- produit exact de deux nombres de 10 chiffres
+%% Chapitre 02 du recueil. Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   A ENTER^ B XEQ "DIX*DIX"   (pile : X=B, Y=A ; A et B < 10^10)
+%%   -> affiche R (partie haute, PSE) puis imprime S (partie basse, PRX) ;
+%%      le produit vaut A*B = 10^10 * R + S.
+%%
+%% Principe : on écrit A = 10^5*a1 + a0 et B = 10^5*b1 + b0 (a0, b0 < 10^5).
+%%   MOD et INT donnent directement reste et quotient de la division par
+%%   10^5 (R09 = 10^5) :
+%%     P = a0*b0            = 10^5*p1 + p0
+%%     Q = a0*b1+a1*b0+p1   = 10^5*q1 + q0
+%%     R = a1*b1 + q1  ;  S = 10^5*q0 + p0
+%%
+%% Registres : R00=a1 R01=a0 R02=b1 R03=b0 R04=p1 R05=p0 R06=q1 R07=q0
+%%             R08=B (copie de travail) R09=10^5
+%% ===========================================================================
+
+01 LBL "DIX*DIX"        ; point d'entrée (XEQ "DIX*DIX") ; pile : X=B, Y=A
+02 STO 08         ; R08 = B (copie de travail)
+03 X<>Y           ; X=A, Y=B
+04 EEX 5          ; X = 10^5
+05 STO 09         ; R09 = 10^5
+06 RDN            ; X=A, Y=10^5, Z=B
+07 ENTER          ; X=A, Y=A
+08 RCL 09         ; X=10^5, Y=A, Z=A
+09 MOD            ; X = a0 = A mod 10^5, Y = A
+10 STO 01         ; R01 = a0
+11 X<>Y           ; X=A, Y=a0
+12 RCL 09         ; X=10^5, Y=A
+13 /              ; X = A/10^5
+14 INT            ; X = a1
+15 STO 00         ; R00 = a1
+16 RCL 08         ; X = B
+17 ENTER          ; X=B, Y=B
+18 RCL 09         ; X=10^5, Y=B, Z=B
+19 MOD            ; X = b0 = B mod 10^5, Y = B
+20 STO 03         ; R03 = b0
+21 X<>Y           ; X=B, Y=b0
+22 RCL 09
+23 /
+24 INT
+25 STO 02         ; R02 = b1
+26 RCL 01         ; X = a0
+27 RCL 03         ; X = b0, Y = a0
+28 *              ; X = P = a0*b0
+29 ENTER
+30 RCL 09
+31 MOD            ; X = p0 = P mod 10^5, Y = P
+32 STO 05         ; R05 = p0
+33 X<>Y
+34 RCL 09
+35 /
+36 INT
+37 STO 04         ; R04 = p1
+38 RCL 01
+39 RCL 02
+40 *              ; X = a0*b1
+41 RCL 00
+42 RCL 03
+43 *              ; X = a1*b0, Y = a0*b1
+44 +              ; X = a0*b1 + a1*b0
+45 RCL 04
+46 +              ; X = Q = a0*b1 + a1*b0 + p1
+47 ENTER
+48 RCL 09
+49 MOD            ; X = q0, Y = Q
+50 STO 07         ; R07 = q0
+51 X<>Y
+52 RCL 09
+53 /
+54 INT
+55 STO 06         ; R06 = q1
+56 RCL 00
+57 RCL 02
+58 *
+59 RCL 06
+60 +              ; X = R = a1*b1 + q1
+61 PSE            ; montre R (partie haute)
+62 RCL 07
+63 RCL 09
+64 *              ; X = 10^5*q0
+65 RCL 05
+66 +              ; X = S = 10^5*q0 + p0
+67 PRX            ; imprime S (partie basse)
+68 END            ; fin

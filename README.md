@@ -36,25 +36,40 @@ nécessaires (table des matières, références croisées) :
     make check              # compilation + validation du log
     make clean
 
-## Compilation continue (GitHub / Codeberg)
+## Compilation continue (GitHub)
 
 Le projet se compile et se valide sans poste local :
 
-- GitHub : `.github/workflows/build.yml` compile avec
-  `xu-cheng/texlive-action` (TeX Live 2026, schéma complet), exécute
-  `scripts/check.sh` et publie `main.pdf` en artefact ; sur un tag `v*`,
-  le PDF est joint à une Release.
-- Codeberg : `.woodpecker.yaml` fait la même chose via Woodpecker CI avec
-  l'image Docker `texlive/texlive` ; le PDF est joint à la Release
-  Codeberg quand le pipeline est déclenché par un tag.
+- `.github/workflows/build.yml` (GitHub Actions) : génère les artefacts
+  HP-41 (`scripts/hp41_artifacts.py` : `.raw` + codes-barres PNG +
+  annexes), compile avec `xu-cheng/texlive-action` (TeX Live 2026, schéma
+  complet), exécute `scripts/check.sh` et publie `main.pdf` en artefact ;
+  sur un tag `v*`, le PDF est joint à une Release.
 - `scripts/check.sh` fait échouer la CI en cas d'erreur de compilation,
   de référence croisée non résolue ou de label défini plusieurs fois ;
   glyphes manquants, boîtes overfull et avertissements `chktex` sont de
   simples alertes.
 
-Côté Codeberg, activer CI dans les réglages du dépôt (Activité > CI).
-L'image TeX Live complète est volumineuse ; le premier pipeline est lent,
-les suivants bénéficient du cache du runner.
+## Git : remote HTTPS (recommandé, évite le blocage Touch ID)
+
+Le dépôt n'utilise que GitHub, en **HTTPS** :
+
+    git remote set-url origin https://github.com/dessyd/hp-algorithmes.git
+    gh auth setup-git        # configure git pour lire le token via gh
+
+Avec `gh auth setup-git`, git récupère le token via
+`gh auth git-credential` (stocké par gh dans le trousseau) : plus de
+prompt Touch ID bloquant en headless (le problème venait du
+ControlMaster SSH qui expire). Aucune configuration manuelle du
+token dans git.
+
+**Quel token ?** Un seul token suffit pour tous les dépôts du compte :
+un *classic PAT* avec le scope `repo` (Settings > Developer settings >
+Personal access tokens) couvre tous les repos privés/publics du compte.
+Alternative plus cloisonnée : un *fine-grained PAT* par dépôt (ou par
+groupe de dépôts), à préférier si un token fuite. Ne jamais commiter le
+token ; en secours headless : `git push https://x-access-token:$(gh auth token)@github.com/dessyd/hp-algorithmes.git main`.
+Révoquer tout token exposé (chat, logs) depuis les réglages GitHub.
 
 ## Arborescence
 
@@ -64,24 +79,24 @@ les suivants bénéficient du cache du runner.
     Makefile                    make pdf / check / clean
     scripts/check.sh            validation du log (références, labels, lint)
     .github/workflows/build.yml CI GitHub Actions (TeX Live 2026)
-    .woodpecker.yaml            CI Woodpecker (Codeberg)
+    scripts/hp41_artifacts.py  génère .raw, codes-barres PNG et annexes HP-41
+    hp41/                       programmes FOCAL des 41 chapitres (+ .raw)
     .gitignore                  sorties de compilation exclues du dépôt
     algorithmes/
       00-modele.tex             modèle vierge pour un nouvel algorithme
-      01-integrale-definie.tex  Calcul d'une intégrale définie
-      02-mouvement-rectiligne.tex  Mouvement rectiligne uniformément varié
-      03-rangement-nombres.tex  Rangement de nombres
-      04-nombre-aleatoire.tex   Nombre naturel quelconque (RANDOM)
-      05-racine-carree.tex      Racine carrée et reste à 4K chiffres
+      01-pgcd.tex … 41-mastermind.tex   un fichier par chapitre (41 algorithmes)
     figures/
-      arbre-binaire.tex         arbre de décision TikZ (algorithme 02)
+      arbre-binaire.tex         arbre de décision TikZ
+      barcodes/                 codes-barres HP-41 générés (annexe 2)
+    annexe1-listings.tex        annexe 1 générée (listings FOCAL des 41 programmes)
+    annexe2-barcodes.tex        annexe 2 générée (codes-barres HP-41)
 
 ## Ajouter un nouvel algorithme
 
-1. Copier `algorithmes/00-modele.tex` vers `algorithmes/06-mon-algorithme.tex`
+1. Copier `algorithmes/00-modele.tex` vers `algorithmes/42-mon-algorithme.tex`
    (le nom est libre ; seul l'ordre des `\input` fixe l'ordre du recueil).
 2. Remplir le fichier.
-3. Ajouter `\input{algorithmes/06-mon-algorithme}` dans `main.tex` à la
+3. Ajouter `\input{algorithmes/42-mon-algorithme}` dans `main.tex` à la
    bonne place.
 4. Recompiler deux fois.
 

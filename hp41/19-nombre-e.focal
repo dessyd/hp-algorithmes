@@ -3,7 +3,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (LBL "A"), aucun argument.
+%%   XEQ "NBRE-E", aucun argument.
 %%   Sortie : PRX de S (= 2718281828) puis PRX de s (= 45904512),
 %%   soit e ≈ 2,71828182845904512  (S·10^8 + s = e·10^17).
 %%
@@ -16,7 +16,7 @@
 %% Pile : gérée en boucle (X,Y) ; aucun STO/RCL de la pile dans la boucle.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "NBRE-E"        ; point d'entrée (XEQ "NBRE-E")
 02 2 EEX 9 STO 01 ; pas 1 : S = 2·10^9
 03 0 STO 02       ;         s = 0
 04 1 EEX 9 STO 03 ;         T = 10^9

@@ -1,0 +1,115 @@
+%% ===========================================================================
+%% Constante d'Euler / série harmonique --- Chapitre 28 du recueil
+%% << Guide pratique de programmation >> (p. 31-32).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Principe : C = lim (1 + 1/2 + ... + 1/n - LN(n)), avec l'approximation
+%%   S_n = LN(n) + C + 1/(2n) - 1/(12n^2) + 1/(120n^4) - 1/(252n^6).
+%%   Premier organigramme (LBL "EULER") : C = S_10 - LN(10) - 1/20 + 1/1200
+%%     - 1/1200000 + 1/252000000  avec S_10 = somme des 1/i, i=10..1.
+%%   Second organigramme (LBL "B") : pour un n choisi, S_n par la formule
+%%     ci-dessus (C lu dans R01).
+%%
+%% Utilisation :
+%%   A  XEQ "EULER"  : calcule C (n = 10) -> C dans X (et R01), PRX.
+%%   n XEQ "EULER" puis B (XEQ "B") : S_n dans X, PRX.  Ex. 100 B -> 5.187377518.
+%%
+%% Registres : R00=i (compteur), R01=C, R02=n.
+%% Boucle : label numérique 00 (somme harmonique), 03 (sortie commune).
+%% ===========================================================================
+
+01 LBL "EULER"        ; point d'entrée : calcul de C (premier organigramme)
+02 0
+03 STO 01         ; C = 0
+04 10
+05 STO 02         ; n = 10
+06 RCL 02
+07 STO 00         ; i = n
+08 LBL 00         ; --- boucle : C += 1/i, i de n à 1 ---
+09 RCL 00
+10 1/X
+11 RCL 01
+12 +
+13 STO 01         ; C <- C + 1/i
+14 RCL 00
+15 1
+16 -
+17 STO 00         ; i <- i - 1
+18 RCL 00
+19 X#0?           ; i <> 0 ?
+20 GTO 00         ;   oui -> boucle
+21 RCL 01
+22 RCL 02
+23 LN
+24 -
+25 STO 01         ; C <- C - LN(n)
+26 RCL 01
+27 RCL 02
+28 2
+29 *
+30 1/X
+31 -
+32 STO 01         ; C <- C - 1/(2n)
+33 RCL 01
+34 RCL 02
+35 X^2
+36 12
+37 *
+38 1/X
+39 +
+40 STO 01         ; C <- C + 1/(12n^2)
+41 RCL 01
+42 RCL 02
+43 X^2
+44 X^2
+45 120
+46 *
+47 1/X
+48 -
+49 STO 01         ; C <- C - 1/(120n^4)
+50 RCL 01
+51 RCL 02
+52 X^2
+53 X^2
+54 X^2
+55 252
+56 *
+57 1/X
+58 +
+59 STO 01         ; C <- C + 1/(252n^6)   (X = C)
+60 GTO 03         ; -> impression commune
+61 LBL "B"        ; second organigramme : S_n pour n choisi (X = n)
+62 STO 02         ; R02 = n
+63 RCL 01
+64 RCL 02
+65 LN
+66 +              ; X = C + LN(n)
+67 RCL 02
+68 2
+69 *
+70 1/X
+71 +
+72 RCL 02
+73 X^2
+74 12
+75 *
+76 1/X
+77 -
+78 RCL 02
+79 X^2
+80 X^2
+81 120
+82 *
+83 1/X
+84 +
+85 RCL 02
+86 X^2
+87 X^2
+88 X^2
+89 252
+90 *
+91 1/X
+92 -              ; X = S_n
+93 LBL 03         ; --- sortie commune ---
+94 PRX            ; imprime X (C ou S_n)
+95 END            ; fin (sert de RTN)

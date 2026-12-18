@@ -3,7 +3,7 @@
 %% Chapitre 02 du recueil. Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   A ENTER^ B R/S   (pile : X=B, Y=A ; A et B < 10^10)   ou XEQ "A"
+%%   A ENTER^ B XEQ "DIX*DIX"   (pile : X=B, Y=A ; A et B < 10^10)
 %%   -> affiche R (partie haute, PSE) puis imprime S (partie basse, PRX) ;
 %%      le produit vaut A*B = 10^10 * R + S.
 %%
@@ -18,7 +18,7 @@
 %%             R08=B (copie de travail) R09=10^5
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A") ; pile : X=B, Y=A
+01 LBL "DIX*DIX"        ; point d'entrée (XEQ "DIX*DIX") ; pile : X=B, Y=A
 02 STO 08         ; R08 = B (copie de travail)
 03 X<>Y           ; X=A, Y=B
 04 EEX 5          ; X = 10^5

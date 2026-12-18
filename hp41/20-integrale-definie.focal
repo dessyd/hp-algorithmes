@@ -4,13 +4,13 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   a ENTER^ b ENTER^ n R/S   (pile : X=n, Y=b, Z=a)  ou  XEQ "A"
+%%   a ENTER^ b ENTER^ n XEQ "INTEG"   (pile : X=n, Y=b, Z=a)
 %%   Résultat : I dans X, imprimé par PRX.
 %%
 %% Sous-routine f : LBL 03 en tête du programme, X = x → X = f(x).
 %%   *** Exemple fourni : f(x) = SIN x — remplacer le corps de LBL 03 ***
 %%   *** par votre fonction (ex. X^2 pour f(x)=x²).               ***
-%%   Test : 0 ENTER^ 1 ENTER^ 10 R/S avec f=sin → I ≈ 0,4596976941
+%%   Test : 0 ENTER^ 1 ENTER^ 10 XEQ "INTEG" avec f=sin → I ≈ 0,4596976941
 %%           (valeur exacte 1 - cos 1 ; Simpson, n=10).
 %%
 %% Registres : R00=n, R01=a, R02=b, R03=e, R04=c, R05=I, R06=t, R07=scratch
@@ -19,7 +19,7 @@
 01 LBL 03         ; sous-routine f : X = x → X = f(x)
 02 SIN            ; *** f(x) = sin x : remplacer ici par votre f ***
 03 RTN
-04 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+04 LBL "INTEG"        ; point d'entrée (XEQ "INTEG")
 05 STO 00         ; pas 1 : n → R00   (X=n, Y=b, Z=a)
 06 RDN            ; X = b, Y = a
 07 STO 02         ;         b → R02

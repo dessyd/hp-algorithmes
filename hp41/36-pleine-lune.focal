@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   m ENTER^ j R/S   (mois m, année j ; 1583 ≤ j ≤ 2100 conseillé)
+%%   m ENTER^ j XEQ "LUNE"   (mois m, année j ; 1583 ≤ j ≤ 2100 conseillé)
 %%   -> affiche la date de la pleine lune sous la forme dd.mmjjjj.
 %%
 %% Registres : R00=0.mmjjjj R01=m R02=j R03=d R04=J R05=x,y R06=r,L
@@ -17,7 +17,7 @@
 %% d final = (d+h+45-t) mod 30 ; date = 0.mmjjjj + d.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "LUNE"        ; point d'entrée (XEQ "LUNE")
 02 STO 02         ; X=j -> R02        (pile : X=j Y=m)
 03 RDN
 04 STO 01         ; R01=m

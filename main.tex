@@ -21,7 +21,27 @@
 
 \usepackage[french]{babel}
 \usepackage{hp70}
+\usepackage{listings}
 \usepackage[hidelinks]{hyperref}
+
+% Style des listings FOCAL (annexe 1) — listings translittérés dans
+% figures/listings/*.lst (symboles -> $...$), d'où mathescape.
+\lstdefinestyle{focal}{
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\itshape\footnotesize,
+  stringstyle=\ttfamily\footnotesize,
+  columns=flexible,
+  keepspaces=true,
+  mathescape=true,
+  comment=[l]{;},
+  morecomment=[l]{\%},
+  morestring=[b]",
+  frame=single,
+  framesep=3pt,
+  xleftmargin=2em,
+  aboveskip=8pt,
+  belowskip=8pt,
+}
 
 % Titre abrégé affiché dans les en-têtes des pages verso :
 \hpShortTitle{Guide pratique de programmation}
@@ -107,5 +127,27 @@
 
 % Nouvel algorithme : copiez 00-modele.tex vers algorithmes/NN-slug.tex,
 % remplissez-le, puis ajoutez ici la ligne \input{algorithmes/NN-slug}
+
+% ---------------------------------------------------------------------------
+% Annexes — programmes HP-41 (fichiers générés par scripts/hp41_artifacts.py)
+% ---------------------------------------------------------------------------
+\appendix
+\clearpage
+\section{Listings FOCAL des programmes HP-41}
+Chaque programme démarre par un label alpha dédié (\texttt{XEQ "PGCD"},
+\texttt{XEQ "DIX*DIX"}, …) — voir \texttt{hp41/README.md}. Les listings
+ci-dessous sont les fichiers \texttt{hp41/NN-slug.focal} du dépôt
+(translittérés en \texttt{figures/listings/*.lst} pour l'impression).
+
+\input{annexe1-listings}
+
+\clearpage
+\section{Codes-barres HP-41 des programmes}
+Codes-barres wand générés à partir des binaires \texttt{hp41/NN-slug.raw}
+(octets HP-41, fin \texttt{C0 00 0D}), reproductibles avec
+\texttt{scripts/hp41\_artifacts.py}. Chaque code-barres reprend le programme
+complet du chapitre ; le label d'entrée est indiqué sous le titre.
+
+\input{annexe2-barcodes}
 
 \end{document}

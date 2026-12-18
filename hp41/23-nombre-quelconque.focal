@@ -4,14 +4,14 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   n ENTER^ m ENTER^ s R/S   (pile : X=s seed, Y=m, Z=n)  ou  XEQ "A"
+%%   n ENTER^ m ENTER^ s XEQ "ALEA"   (pile : X=s seed, Y=m, Z=n)
 %%   avec m ≤ 9 (chiffres de 1 à m) et n ≤ 10 (N tient en 10 chiffres).
 %%   Résultat : N dans X, imprimé par PRX.
 %%
 %% Registres : R01=n, R02=m, R03=s (seed), R04=N, R05=i (compteur).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "ALEA"        ; point d'entrée (XEQ "ALEA")
 02 STO 03         ; pas 1-3 : s (seed) → R03   (X=s, Y=m, Z=n)
 03 RDN            ; X = m, Y = n
 04 STO 02         ;         m → R02

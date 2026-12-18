@@ -1,0 +1,30 @@
+%% ===========================================================================
+%% PGCD — Plus Grand Commun Diviseur (algorithme d'Euclide)
+%% Chapitre 01 du recueil « Guide pratique de programmation ».
+%% Cible : HP-41C/CV/CX (FOCAL). Programme testé dans l'émulateur
+%% talent-factory/hp41-calculator-emulator (7/7 jeux de test OK).
+%%
+%% Version stack-only (aucun registre) :
+%%   - MOD, LBL 00/GTO 00 (opcodes courts), END = RTN
+%%   - 11 lignes, 16 octets
+%%
+%% Utilisation :
+%%   a ENTER^ b XEQ "PGCD"   (pile : X=b, Y=a)
+%%   Résultat D = PGCD(a,b) dans X, imprimé par PRX.
+%%
+%% Principe : MOD calcule Y mod X. Boucle sur la pile :
+%%   (X=b, Y=a) -> MOD donne r = a mod b -> on reconstruit (X=r, Y=b)
+%%   avec ENTER LASTX X<>Y ; si r <> 0 on boucle, sinon D = Y = b.
+%% ===========================================================================
+
+01 LBL "PGCD"        ; point d'entrée (XEQ "PGCD")
+02 LBL 00         ; boucle
+03 MOD            ; X = r = Y mod X = a mod b   (LASTX <- b)
+04 ENTER          ; X = r, Y = r
+05 LASTX          ; X = b, Y = r
+06 X<>Y           ; X = r, Y = b   (prochain couple diviseur/dividende)
+07 X#0?           ; si r <> 0 :
+08 GTO 00         ;   boucle
+09 X<>Y           ; X = b = D
+10 PRX            ; imprime D
+11 END            ; fin (sert de RTN)

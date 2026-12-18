@@ -1,0 +1,83 @@
+%% ===========================================================================
+%% Fractions continues --- Chapitre 27 du recueil << Guide pratique de
+%% programmation >> (p. 30-31).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Principe : pour un réel r, on calcule les indices a_i = INT(r) puis
+%% r <- 1/FRAC(r), et les réduites t_i/n_i par récurrence :
+%%   t_i = t_{i-2} + a_i * t_{i-1}   (t_{-1}=0, t_0=1)
+%%   n_i = n_{i-2} + a_i * n_{i-1}   (n_{-1}=1, n_0=0)
+%% avec l'erreur f_i = R - t_i/n_i (R = valeur initiale). La liste
+%% s'interrompt quand |f_i| < 3*10^-9. Si r est entier, FRAC(r)=0 et le
+%% 1/0 suivant arrête le programme de fait.
+%%
+%% Utilisation :
+%%   r XEQ "FRCONT"   (ex. 3.141592654 R/S pour pi)
+%%   A chaque itération, PRX imprime a_i, t_i, n_i, f_i.
+%%   Pour pi : 3/1, 22/7, 333/106, 355/113, 103993/33102, ...
+%%
+%% Registres : R01=t_{i-2}, R02=t_{i-1}, R03=n_{i-2}, R04=n_{i-1},
+%%             R05=r, R06=R, R07=a_i, R08=temp (t_i puis n_i), R09=f_i.
+%% Boucle : label numérique 00 (calcul), 01 (fin).
+%% ===========================================================================
+
+01 LBL "FRCONT"        ; point d'entrée (XEQ "FRCONT"), X = r
+02 STO 05         ; R05 = r
+03 STO 06         ; R06 = R = r
+04 0
+05 STO 01         ; t_{-1} = 0
+06 1
+07 STO 02         ; t_0 = 1
+08 1
+09 STO 03         ; n_{-1} = 1
+10 0
+11 STO 04         ; n_0 = 0
+12 LBL 00         ; --- boucle de calcul ---
+13 RCL 05
+14 INT
+15 STO 07         ; a_i = INT(r)
+16 PRX            ; imprime a_i
+17 RCL 01
+18 RCL 07
+19 RCL 02
+20 *
+21 +
+22 STO 08         ; t_i = t_{i-2} + a_i * t_{i-1}
+23 RCL 02
+24 STO 01         ; t_{i-2} <- t_{i-1}
+25 RCL 08
+26 STO 02         ; t_{i-1} <- t_i
+27 RCL 08
+28 PRX            ; imprime t_i
+29 RCL 03
+30 RCL 07
+31 RCL 04
+32 *
+33 +
+34 STO 08         ; n_i = n_{i-2} + a_i * n_{i-1}
+35 RCL 04
+36 STO 03         ; n_{i-2} <- n_{i-1}
+37 RCL 08
+38 STO 04         ; n_{i-1} <- n_i
+39 RCL 08
+40 PRX            ; imprime n_i
+41 RCL 06
+42 RCL 02
+43 RCL 04
+44 /
+45 -
+46 STO 09         ; f_i = R - t_i/n_i
+47 RCL 09
+48 PRX            ; imprime f_i
+49 RCL 09
+50 ABS
+51 0.000000003    ; X = 3*10^-9, Y = |f_i|
+52 X>Y?           ; 3*10^-9 > |f_i|, c.-à-d. |f_i| < 3*10^-9 ?
+53 GTO 01         ;   oui -> arrêt
+54 RCL 05
+55 FRAC
+56 1/X
+57 STO 05         ; r <- 1/FRAC(r)
+58 GTO 00         ; boucle
+59 LBL 01         ; --- fin ---
+60 END            ; fin (sert de RTN)

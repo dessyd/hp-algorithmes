@@ -1,0 +1,64 @@
+%% ===========================================================================
+%% DECOMPOSITION EN NOMBRES PREMIERS --- Chapitre 04 du recueil.
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   N XEQ "DECOMP"   (pile : X=N, naturel)
+%%   -> affiche chaque facteur premier d (PSE) au fur et à mesure, puis
+%%      imprime le dernier facteur N restant (PRX) et s'arrête.
+%%      Ex. N=84 -> 2 2 3 7 ;  N=97 -> 97.
+%%
+%% Principe : on divise N successivement par d = 2, 3, 5, 7, 9, ... tant que
+%% d^2 <= N. L'organigramme enchaîne e=1, e=1 puis e=2 (pas 7 : d += e) ;
+%% ici c'est aplati en une seule boucle dont l'incrément vaut 1 tant que
+%% d < 3, puis 2 (suite des d : 2, 3, 5, 7, 9, ... identique). Si N/d est
+%% entier (FRAC = 0), on remplace N par N/d et on affiche d, puis on
+%% reteste le même d ; sinon on passe au d suivant. Si N < d^2, le N
+%% restant est premier : on l'affiche et on s'arrête.
+%%
+%% Registres : R01=N, R02=d.
+%% Boucles : labels 00 (d suivant), 03 (tests), 04 (divisibilité), 05 (fin).
+%% ===========================================================================
+
+01 LBL "DECOMP"        ; point d'entrée (XEQ "DECOMP") ; X=N
+02 STO 01         ; R01 = N                          (étape 1)
+03 1 STO 02       ; R02 = d = 1                      (étape 2)
+04 LBL 00         ; --- d suivant (étape 7 : d += e) ---
+05 RCL 02         ; X = d
+06 3              ; X = 3, Y = d
+07 X>Y?           ; 3 > d, c.-à-d. d < 3 ?
+08 GTO 01         ;   oui (d < 3)  -> incrément 1 (e=1)
+09 2              ;   non (d >= 3) -> X = 2 (e=2)
+10 GTO 02
+11 LBL 01
+12 1              ; incrément 1 (e=1)
+13 LBL 02         ; X = incrément
+14 RCL 02         ; X = d, Y = incrément
+15 +              ; X = d + inc
+16 STO 02         ; R02 = d
+17 LBL 03         ; --- étapes 8-10 : tests ---
+18 RCL 02
+19 X^2            ; X = d^2
+20 RCL 01         ; X = N, Y = d^2
+21 X<Y?           ; N < d^2 ?
+22 GTO 05         ;   oui -> étape 13 : N premier, on le montre
+23 GTO 04         ;   non -> test de divisibilité (étape 9)
+24 LBL 04         ; --- étape 9 : N/d entier ? ---
+25 RCL 01
+26 RCL 02
+27 /
+28 ENTER
+29 FRAC           ; X = partie fractionnaire de N/d
+30 X#0?           ; N/d non entier ?
+31 GTO 00         ;   oui -> d suivant (retour étape 7)
+32 RCL 01
+33 RCL 02
+34 /
+35 STO 01         ; N = N/d                          (étape 11)
+36 RCL 02
+37 PSE            ; montre d                         (étape 12)
+38 GTO 03         ; retour à l'étape 8 (même d)
+39 LBL 05         ; --- étape 13 : montre N et arrêt ---
+40 RCL 01
+41 PRX            ; imprime le dernier facteur (N premier)
+42 END            ; fin

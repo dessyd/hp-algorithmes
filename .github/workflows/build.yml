@@ -23,6 +23,9 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@v6
 
+      - name: Générer les artefacts HP-41 (.raw, codes-barres, annexes)
+        run: python3 scripts/hp41_artifacts.py
+
       - name: Compiler et valider (XeLaTeX, TeX Live 2026)
         uses: xu-cheng/texlive-action@v3
         with:

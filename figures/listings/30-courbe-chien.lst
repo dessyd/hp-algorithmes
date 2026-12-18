@@ -1,0 +1,145 @@
+%% ===========================================================================
+%% COURBE DU CHIEN --- problème de poursuite (chapitre 30)
+%% Source : algorithmes/30-courbe-chien.tex (organigramme << chien >>).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   a ENTER^ b ENTER^ k ENTER^ q XEQ "CHIEN"   (a < b ; lièvre parti de (k,q) vers le
+%%   Nord à la vitesse a, chien parti de l'origine à la vitesse b)
+%%   -> affiche Ymax (point de capture), puis boucle sur x :
+%%      << X ? >> PROMPT -> x choisi -> affiche y, Y, t (PSE) ; x < 0 = fin.
+%%
+%% Registres (convention du livre : STO E = R17) :
+%%   R00=b R01=a R02=k R03=q R04=m R05=m-1 R06=m+1 R07=K R08=C=Ymax
+%%   R09=y R10=X R11=Y R17=E
+%%
+%% Principe : m=a/b, K=k*(q/k+sqrt(1+(q/k)^2)),
+%%   C=Ymax=-K/2*(1/(m-1)+(k/K)^2/(m+1)),
+%%   E=(k-x)/K, y=C+K/2*((K/k)^(1-m) E^(1-m)/(m-1)
+%%                     +(K/k)^(m-1) E^(m+1)/(m+1)),
+%%   X=E^(-m), z=(X^2-1)/(2X), Y=y+z*E*K, t=(Y-q)/a.
+%% ===========================================================================
+
+01 LBL "CHIEN"        ; point d'entrée (XEQ "CHIEN")
+02 STO 03         ; X=q -> R03            (pile : X=q Y=k Z=b T=a)
+03 RDN            ; X=k
+04 STO 02         ; R02=k
+05 RDN            ; X=b
+06 STO 00         ; R00=b
+07 RDN            ; X=a
+08 STO 01         ; R01=a
+09 RCL 01         ; X=a
+10 RCL 00         ; X=b Y=a
+11 /              ; X=m=a/b
+12 STO 04         ; R04=m
+13 RCL 04
+14 1
+15 -              ; X=m-1
+16 STO 05         ; R05=m-1
+17 RCL 04
+18 1
+19 +              ; X=m+1
+20 STO 06         ; R06=m+1
+21 RCL 03
+22 RCL 02
+23 /              ; X=q/k
+24 ENTER          ; X=q/k Y=q/k
+25 X^2
+26 1
+27 +
+28 SQRT           ; X=sqrt(1+(q/k)^2)  Y=q/k
+29 +              ; X=q/k+sqrt(1+(q/k)^2)
+30 RCL 02
+31 *              ; X=K
+32 STO 07         ; R07=K
+33 RCL 05
+34 1/X            ; X=1/(m-1)
+35 RCL 02
+36 RCL 07
+37 /              ; X=k/K
+38 X^2            ; X=(k/K)^2
+39 RCL 06
+40 /              ; X=(k/K)^2/(m+1)
+41 +              ; X=1/(m-1)+(k/K)^2/(m+1)
+42 RCL 07
+43 2
+44 /
+45 *              ; X=(K/2)*somme
+46 CHS
+47 STO 08         ; R08=C=Ymax=-K/2*(...)
+48 RCL 08
+49 PSE            ; affiche Ymax
+50 LBL 00         ; chien:choix --- boucle sur x
+51 "X ?"
+52 PROMPT         ; X=x choisi
+53 X<0?
+54 GTO 01         ; x<0 -> fin
+55 RCL 02         ; X=k Y=x
+56 X<>Y           ; X=x Y=k
+57 -              ; X=k-x
+58 RCL 07
+59 /
+60 STO 17         ; R17=E=(k-x)/K   (livre : STO E)
+61 RCL 07
+62 RCL 02
+63 /              ; X=K/k
+64 RCL 05
+65 CHS            ; X=1-m  Y=K/k
+66 Y^X            ; X=(K/k)^(1-m)
+67 RCL 17         ; X=E
+68 RCL 05
+69 CHS            ; X=1-m  Y=E
+70 Y^X            ; X=E^(1-m)
+71 *              ; X=(K/k)^(1-m) * E^(1-m)
+72 RCL 05
+73 /              ; X=.../(m-1)  = terme1
+74 RCL 07
+75 RCL 02
+76 /
+77 RCL 05
+78 Y^X            ; X=(K/k)^(m-1)
+79 RCL 17
+80 RCL 06
+81 Y^X            ; X=E^(m+1)
+82 *
+83 RCL 06
+84 /              ; X=.../(m+1)  = terme2
+85 +              ; X=terme1+terme2
+86 RCL 07
+87 2
+88 /
+89 *              ; X=(K/2)*(terme1+terme2)
+90 RCL 08
+91 +              ; X=y = C + (K/2)*(...)
+92 STO 09         ; R09=y
+93 PSE            ; affiche y
+94 RCL 17
+95 RCL 04
+96 CHS            ; X=-m  Y=E
+97 Y^X            ; X=E^(-m)
+98 STO 10         ; R10=X
+99 RCL 10
+100 X^2
+101 1
+102 -             ; X=X^2-1
+103 RCL 10
+104 2
+105 *
+106 /             ; X=z=(X^2-1)/(2X)
+107 RCL 17
+108 *
+109 RCL 07
+110 *
+111 RCL 09
+112 +             ; X=Y=y+z*E*K
+113 STO 11        ; R11=Y
+114 PSE           ; affiche Y
+115 RCL 11
+116 RCL 03
+117 -             ; X=Y-q
+118 RCL 01
+119 /             ; X=t=(Y-q)/a
+120 PSE           ; affiche t
+121 GTO 00        ; pour un nouvel x -> chien:choix
+122 LBL 01
+123 END           ; fin (x<0)

@@ -7,10 +7,8 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   N ENTER^ B ENTER^ A R/S     (pile au lancement : X=A, Y=B, Z=N)
-%%     de 10 vers 2 : A=10, B=2   ex. 149 ENTER^ 2 ENTER^ 10 R/S
-%%     de 2 vers 10 : A=2,  B=10  ex. 10010101 ENTER^ 10 ENTER^ 2 R/S
-%%   Résultat n (nombre converti) dans X, imprimé par PRX.
+%%   N ENTER^ B ENTER^ A XEQ "BIN2DEC"     (pile au lancement : X=A, Y=B, Z=N)
+%%     de 10 vers 2 : A=10, B=2   ex. 149 ENTER^ 2 ENTER^ 10 XEQ "BIN2DEC"%%     de 2 vers 10 : A=2,  B=10  ex. 10010101 ENTER^ 10 ENTER^ 2 XEQ "BIN2DEC"%%   Résultat n (nombre converti) dans X, imprimé par PRX.
 %%   Exemples : 149 -> 10010101   et   10010101 -> 149.
 %%
 %% Registres : R00=A, R01=B, R02=compteur i (format ISG i.99901 :
@@ -18,7 +16,7 @@
 %% Pile : X = N (quotient courant) pendant toute la boucle.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "BIN2DEC"        ; point d'entrée (XEQ "BIN2DEC")
 02 STO 00         ; R00 <- A                 ; pile (A, B, N)
 03 RDN            ;                          ; (B, N)
 04 STO 01         ; R01 <- B                 ; (B, N)

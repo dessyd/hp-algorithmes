@@ -9,15 +9,15 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   t ENTER^ n R/S   (pile au lancement : X=n, Y=t)
+%%   t ENTER^ n XEQ "FRCDEC"   (pile au lancement : X=n, Y=t)
 %%   -> affiche q, chaque décimale d (PSE), puis E et i-E.
-%%   Exemple : 1 ENTER^ 6 R/S -> q=0, décimales 1, 6, puis E=1 et i-E=1
+%%   Exemple : 1 ENTER^ 6 XEQ "FRCDEC" -> q=0, décimales 1, 6, puis E=1 et i-E=1
 %%   (1/6 = 0.1666... = 0.1(6)).
 %%
 %% Registres : R00=N, R01=t, R02=n, R03=i, R04=E, R05=R.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée
+01 LBL "FRCDEC"        ; point d'entrée
 02 STO 02         ; R02 <- n                 ; pile (n, t)
 03 RDN
 04 STO 01         ; R01 <- t                 ; (t)

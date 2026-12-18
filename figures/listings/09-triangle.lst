@@ -1,0 +1,52 @@
+%% ===========================================================================
+%% Chapitre 09 --- Résoudre un triangle (3 côtés donnés, règle du cosinus)
+%% cos A = (b^2 + c^2 - a^2) / (2 b c), puis permutations cycliques de
+%% (a,b,c) pour obtenir B et C.  A = ACOS(cos A) en degrés (mode DEG).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   a ENTER^ b ENTER^ c XEQ "TRIANG"   (pile au lancement : X=c, Y=b, Z=a)
+%%   -> affiche A, puis B, puis C en boucle (PSE) ; R/S arrête.
+%%   Exemple : 3 ENTER^ 4 ENTER^ 5 XEQ "TRIANG" -> 36.87, 53.13, 90 (environ).
+%%
+%% Registres : R00=a, R01=b, R02=c, R03=temporaire de la permutation.
+%% Pile : X = résultat de calcul courant.
+%% ===========================================================================
+
+01 LBL "TRIANG"        ; point d'entrée
+02 STO 02         ; R02 <- c                 ; pile (c, b, a)
+03 RDN            ;                          ; (b, a)
+04 STO 01         ; R01 <- b                 ; (b, a)
+05 RDN            ;                          ; (a)
+06 STO 00         ; R00 <- a
+07 LBL 00         ; boucle (infinie, comme l'organigramme)
+08 RCL 01         ; X = b
+09 ENTER
+10 X²             ; X = b²
+11 RCL 02         ;                          ; (c, b², b)
+12 X²             ; X = c²                   ; (c², b², b)
+13 +              ; X = b² + c² = s
+14 RCL 00         ;                          ; (a, s, b)
+15 ENTER
+16 X²             ; X = a²                   ; (a², a, s)
+17 X<>Y           ;                          ; (a, a², s)
+18 RDN            ;                          ; (a², s)
+19 -              ; X = s - a² = t           ; (t)
+20 RCL 01         ;                          ; (b, t)
+21 2              ; lift ON (après RCL)      ; (2, b, t)
+22 *              ; X = 2b
+23 RCL 02         ;                          ; (c, 2b, t)
+24 *              ; X = 2bc = n              ; (n, t)
+25 /              ; X = t/n = cos A
+26 ACOS           ; X = A (degrés)
+27 PSE            ; montre A (pause)
+28 RCL 00         ; permutation cyclique (a,b,c) <- (b,c,a)
+29 STO 03         ; R03 <- a (sauvegarde)
+30 RCL 01
+31 STO 00         ; R00 <- b
+32 RCL 02
+33 STO 01         ; R01 <- c
+34 RCL 03
+35 STO 02         ; R02 <- a
+36 GTO 00         ; reboucle (affiche B, puis C, ...)
+37 END            ; fin

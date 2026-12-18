@@ -1,0 +1,73 @@
+%% ===========================================================================
+%% ROULETTE --- tirage des numéros rouges/noirs (chapitre 40)
+%% Source : algorithmes/40-roulette.tex (organigramme << roul >>).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   s XEQ "ROULET"   (SEED s, ex. 0.123456789, avec beaucoup de décimales)
+%%   -> boucle infinie de tirages : affiche n (0..36) ; n rouge en notation
+%%      ENG, n noir en FIX (DSP du HP-67 -> ENG/FIX du HP-41 ; n>9 -> ENG 01).
+%%      Le 0 (vert) est traité comme noir ; 18 et 36 passent en rouge.
+%%      Arrêt : R/S pendant la pause PSE.
+%%
+%% Registres : R15=m R16=n R17=s   (livre : STO D=R16, STO E=R17)
+%%
+%% Principe : s=FRAC(997 s), n=INT(37 s), m=n mod 18, f=FRAC(174421/2^m) ;
+%%   n noir si f<0.5 et (m$\neq$0 ou n=0), sinon rouge.
+%% ===========================================================================
+
+01 LBL "ROULET"        ; point d'entrée (XEQ "ROULET")
+02 STO 17         ; s -> R17 (livre : STO E)   (pile : X=s)
+03 LBL 00         ; roul:tirage
+04 RCL 17
+05 997
+06 *
+07 FRAC
+08 STO 17         ; s = FRAC(997 s)
+09 RCL 17
+10 37
+11 *
+12 INT
+13 STO 16         ; n = INT(37 s)   (livre : STO D)
+14 RCL 16
+15 ENTER
+16 18
+17 MOD
+18 STO 15         ; m = n mod 18
+19 174421
+20 RCL 15
+21 2
+22 X<>Y
+23 Y^X            ; X = 2^m
+24 X<>Y
+25 /
+26 FRAC           ; X = f = FRAC(174421 / 2^m)
+27 0.5
+28 X>Y?
+29 GTO 02         ; f<0.5 -> second test ; sinon rouge
+30 GTO 04
+31 LBL 02
+32 RCL 15
+33 X#0?
+34 GTO 03         ; m$\neq$0 -> noir
+35 RCL 16
+36 X=0?
+37 GTO 03         ; n=0 -> noir
+38 GTO 04         ; sinon rouge
+39 LBL 03         ; roul:noir
+40 FIX 00         ; notation FIX, DSP 0
+41 GTO 05
+42 LBL 04         ; rouge
+43 ENG 00         ; notation ENGINEER, DSP 0
+44 RCL 16
+45 9
+46 X>Y?
+47 GTO 06
+48 GTO 05
+49 LBL 06
+50 ENG 01         ; n>9 -> DSP 1
+51 LBL 05         ; roul:aff
+52 RCL 16
+53 PSE            ; affiche n (de R16, livre STO D)
+54 GTO 00         ; pour un nouveau numéro -> roul:tirage
+55 END

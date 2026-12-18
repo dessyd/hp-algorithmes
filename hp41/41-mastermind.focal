@@ -5,7 +5,7 @@
 %%
 %% Utilisation :
 %%   Placer d'abord (STO manuels) : n -> R01, m -> R02, X (code à trouver)
-%%   -> R03, avec n ≤ 9 et m ≤ 9 ; puis T R/S  (proposition T de n chiffres)
+%%   -> R03, avec n ≤ 9 et m ≤ 9 ; puis T XEQ "MASTER"  (proposition T de n chiffres)
 %%   -> affiche P = r.g : r = chiffres exacts bien placés,
 %%      g = chiffres exacts mal placés (ex. P=1.2 -> r=1, g=2).
 %%
@@ -17,7 +17,7 @@
 %%   Ensuite, chiffre par chiffre : k=min(s,y), P += k/10.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S) — R01=n R02=m R03=X préchargés
+01 LBL "MASTER"        ; point d'entrée (XEQ "MASTER") — R01=n R02=m R03=X préchargés
 02 STO 04         ; T -> R04          (pile : X=T)
 03 RCL 03
 04 STO 05         ; R05 = copie de X

@@ -8,7 +8,7 @@
 %% c = p^2+q^2, où p > q, p+q impair et PGCD(p,q) = 1.
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") : la boucle infinie imprime les triplets
+%%   XEQ "PYTH2": la boucle infinie imprime les triplets
 %%   x = a*c, y = b*c, z = a*b (par PRX) ; R/S interrompt la liste.
 %%   Premier triplet : p=2, q=1 -> a=3, b=4, c=5 -> x=15, y=20, z=12.
 %%
@@ -17,7 +17,7 @@
 %% Le PGCD(p,q) est calculé sur la pile avec MOD, comme au chapitre 01.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "PYTH2"        ; point d'entrée (XEQ "PYTH2")
 02 0
 03 STO 01         ; p = 0
 04 LBL 00         ; --- boucle sur p ---

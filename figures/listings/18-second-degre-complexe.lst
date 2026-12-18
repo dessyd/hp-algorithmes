@@ -1,0 +1,146 @@
+%% ===========================================================================
+%% EQUATION DU SECOND DEGRES A COEFFICIENTS COMPLEXES
+%%   A z^2 + B z + C = 0,  A = a1 + i a2, B = b1 + i b2, C = c1 + i c2.
+%% Élimination de A (z^2 + E z + F = 0), coordonnées polaires (->P / ->R),
+%% discriminant D = E^2 - 4F, racines z = ( -E $\pm$ sqrt(D) ) / 2.
+%% Chapitre 18 du recueil << Guide pratique de programmation >> (p. 19).
+%% Cible : HP-41C/CV/CX (FOCAL). Régler la calculatrice en degrés (DEG).
+%%
+%% Utilisation :
+%%   XEQ "DEG2CX": saisir a1, a2, b1, b2, c1, c2 (valeur puis XEQ "DEG2CX"%%   à chaque fois ; ils vont dans R01..R06). Le calcul démarre ensuite.
+%%   Affichage : 3 pauses (PSE) puis la dernière composante reste dans X
+%%   à l'arrêt ; dans l'ordre :
+%%     (e1+m1)/2, (e2+m2)/2  = composantes de la 1re racine,
+%%     (e1-m1)/2, (e2-m2)/2  = composantes de la 2e racine.
+%%   A = 0 (équation dégénérée) non traité : division par zéro, comme dans
+%%   le texte source.
+%%
+%% Registres : R01,R02 = a,$\alpha$ puis m1,m2 ; R03,R04 = b,$\beta$ puis e1,e2 ;
+%%   R05,R06 = c,$\gamma$ ; R07,R08 = E^2 puis D = d1 + i d2 ;
+%%   R13,R14 = 4F ; R90 = compteur de saisie ; R91..R94 = e, $\varepsilon$, f, $\varphi$.
+%% ===========================================================================
+
+01 LBL "DEG2CX"        ; point d'entrée (XEQ "DEG2CX")
+02 1.0006
+03 STO 90         ; compteur de saisie : k.0006 (k = 1..6)
+04 LBL 00         ; boucle de saisie
+05 STOP           ; entrez a_k, R/S
+06 RCL 90
+07 INT
+08 STO IND X      ; a_k -> R(k)   (R01..R06)
+09 ISG 90         ; k++ ; saute la ligne suivante si k > 6
+10 GTO 00         ; boucle de saisie (sautée quand k = 7)
+11 GTO 01         ; saisie terminée -> calcul
+12 LBL 01
+13 RCL 01
+14 RCL 02
+15 X<>Y
+16 ->P            ; X = a, Y = $\alpha$   (a1 + i a2 = a(cos $\alpha$ + i sin $\alpha$))
+17 STO 01         ; R01 = a
+18 X<>Y
+19 STO 02         ; R02 = $\alpha$
+20 RCL 03
+21 RCL 04
+22 X<>Y
+23 ->P            ; X = b, Y = $\beta$
+24 STO 03         ; R03 = b
+25 X<>Y
+26 STO 04         ; R04 = $\beta$
+27 RCL 04         ; X = $\beta$
+28 RCL 02         ; X = $\alpha$, Y = $\beta$
+29 -              ; X = $\beta$ - $\alpha$
+30 180
+31 +              ; X = $\varepsilon$ = $\beta$ - $\alpha$ + 180$^{\circ}$
+32 STO 92         ; R92 = $\varepsilon$
+33 RCL 03         ; X = b
+34 RCL 01         ; X = a, Y = b
+35 X<>Y
+36 /              ; X = e = b/a
+37 STO 91         ; R91 = e
+38 RCL 91
+39 RCL 92
+40 X<>Y           ; X = e, Y = $\varepsilon$
+41 ->R            ; X = e1, Y = e2  (coord. rect. de -E)
+42 STO 03         ; R03 = e1
+43 X<>Y
+44 STO 04         ; R04 = e2
+45 RCL 91
+46 X^2            ; X = e^2
+47 RCL 92
+48 2
+49 *
+50 X<>Y           ; X = e^2, Y = 2$\varepsilon$
+51 ->R            ; X = K1, Y = K2  (coord. rect. de E^2)
+52 STO 07         ; R07 = K1
+53 X<>Y
+54 STO 08         ; R08 = K2
+55 RCL 05
+56 RCL 06
+57 X<>Y
+58 ->P            ; X = c, Y = $\gamma$
+59 STO 05         ; R05 = c
+60 X<>Y
+61 STO 06         ; R06 = $\gamma$
+62 RCL 05
+63 RCL 01
+64 X<>Y
+65 /              ; X = f = c/a
+66 STO 93         ; R93 = f
+67 RCL 06         ; X = $\gamma$
+68 RCL 02         ; X = $\alpha$, Y = $\gamma$
+69 -              ; X = $\varphi$ = $\gamma$ - $\alpha$
+70 STO 94         ; R94 = $\varphi$
+71 RCL 93
+72 4
+73 *
+74 RCL 94
+75 X<>Y           ; X = 4f, Y = $\varphi$
+76 ->R            ; X = 4f1, Y = 4f2  (coord. rect. de 4F)
+77 STO 13
+78 X<>Y
+79 STO 14
+80 RCL 07
+81 RCL 13
+82 -              ; X = d1 = K1 - 4f1
+83 STO 07         ; R07 = d1
+84 RCL 08
+85 RCL 14
+86 -              ; X = d2 = K2 - 4f2
+87 STO 08         ; R08 = d2 = D
+88 RCL 07
+89 RCL 08
+90 X<>Y
+91 ->P            ; X = d, Y = $\delta$   (D = d(cos $\delta$ + i sin $\delta$))
+92 SQRT           ; X = $\surd$d
+93 X<>Y
+94 2
+95 /              ; X = $\delta$/2
+96 X<>Y           ; X = $\surd$d, Y = $\delta$/2
+97 ->R            ; X = m1, Y = m2  (coord. rect. de $\surd$D)
+98 STO 01         ; R01 = m1
+99 X<>Y
+100 STO 02        ; R02 = m2
+101 RCL 03
+102 RCL 01
+103 +
+104 2
+105 /             ; X = (e1+m1)/2  (1re composante, racine 1)
+106 PSE
+107 RCL 04
+108 RCL 02
+109 +
+110 2
+111 /             ; X = (e2+m2)/2  (2e composante, racine 1)
+112 PSE
+113 RCL 03
+114 RCL 01
+115 -
+116 2
+117 /             ; X = (e1-m1)/2  (1re composante, racine 2)
+118 PSE
+119 RCL 04
+120 RCL 02
+121 -
+122 2
+123 /             ; X = (e2-m2)/2  (2e composante, racine 2)
+124 END           ; fin (sert de RTN)

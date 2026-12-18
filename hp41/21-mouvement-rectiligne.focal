@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   1) Effacer R01-R04 (0 STO 01 ... 0 STO 04).
 %%   2) Entrer les 2 données connues : ex. e STO 01 et t STO 03.
-%%   3) R/S (LBL "A") → PRX de e, v, t, a (R01, R02, R03, R04).
+%%   3) XEQ "CINEM" → PRX de e, v, t, a (R01, R02, R03, R04).
 %%   Le code 4·[e≠0] + 2·[v≠0] + 1·[t≠0] choisit le sous-programme 1..6
 %%   (GTO IND 00) ; a (R04) n'est pas testé : avec exactement 2 données,
 %%   les codes 1, 2, 4 correspondent aux cas où a est une donnée.
@@ -18,7 +18,7 @@
 %%   12 = fin.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "CINEM"        ; point d'entrée (XEQ "CINEM")
 02 1 STO 05       ; pas 3 : R05 = 1
 03 0 STO 06       ;         R06 = 0
 04 3 STO 00       ;         I = 3

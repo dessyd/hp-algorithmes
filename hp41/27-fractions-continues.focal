@@ -12,7 +12,7 @@
 %% 1/0 suivant arrête le programme de fait.
 %%
 %% Utilisation :
-%%   r R/S   (ex. 3.141592654 R/S pour pi)
+%%   r XEQ "FRCONT"   (ex. 3.141592654 R/S pour pi)
 %%   A chaque itération, PRX imprime a_i, t_i, n_i, f_i.
 %%   Pour pi : 3/1, 22/7, 333/106, 355/113, 103993/33102, ...
 %%
@@ -21,7 +21,7 @@
 %% Boucle : label numérique 00 (calcul), 01 (fin).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A"), X = r
+01 LBL "FRCONT"        ; point d'entrée (XEQ "FRCONT"), X = r
 02 STO 05         ; R05 = r
 03 STO 06         ; R06 = R = r
 04 0

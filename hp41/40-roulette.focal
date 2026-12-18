@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   s R/S   (SEED s, ex. 0.123456789, avec beaucoup de décimales)
+%%   s XEQ "ROULET"   (SEED s, ex. 0.123456789, avec beaucoup de décimales)
 %%   -> boucle infinie de tirages : affiche n (0..36) ; n rouge en notation
 %%      ENG, n noir en FIX (DSP du HP-67 -> ENG/FIX du HP-41 ; n>9 -> ENG 01).
 %%      Le 0 (vert) est traité comme noir ; 18 et 36 passent en rouge.
@@ -16,7 +16,7 @@
 %%   n noir si f<0.5 et (m≠0 ou n=0), sinon rouge.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "ROULET"        ; point d'entrée (XEQ "ROULET")
 02 STO 17         ; s -> R17 (livre : STO E)   (pile : X=s)
 03 LBL 00         ; roul:tirage
 04 RCL 17

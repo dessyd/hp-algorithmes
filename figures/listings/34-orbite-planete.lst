@@ -1,0 +1,135 @@
+%% ===========================================================================
+%% ORBITE D'UNE PLANÈTE --- anomalies, rayon vecteur, vitesse (chapitre 34)
+%% Source : algorithmes/34-orbite-planete.tex (organigramme << orb >>).
+%% Cible : HP-41C/CV/CX (FOCAL). Mode RAD (équation de Kepler en radians).
+%%
+%% Utilisation :
+%%   a ENTER^ e ENTER^ T ENTER^ $\tau$ XEQ "ORBITE"   (demi-grand axe a, excentricité e,
+%%   période T, instant du périhélie $\tau$)
+%%   puis boucle << T ? >> PROMPT : t choisi (t < 0 = fin)
+%%   -> affiche u (anomalie vraie), r (rayon), v (vitesse) pour chaque t.
+%%
+%% Registres : R00=M R01=a R02=e R03=n R04=$\tau$ R05=$\mu$ R06=K R07=E R08=f R09=f'
+%%             R10=compteur R11=r
+%%
+%% Principe : n=2$\pi$/T, $\mu$=n²a³, K=sqrt((1+e)/(1-e)), M=n(t-$\tau$) mod 2$\pi$ ;
+%%   équation de Kepler E - e sinE = M résolue par itérations de Newton
+%%   (pas << Calculez E >> confié au chap. 17 dans le recueil) ;
+%%   tan(u/2)=K tan(E/2), r=a(1-e cosE), v²=$\mu$(2/r - 1/a).
+%% ===========================================================================
+
+01 LBL "ORBITE"        ; point d'entrée (XEQ "ORBITE")
+02 RAD            ; radians (équation de Kepler)
+03 STO 04         ; X=$\tau$ -> R04          (pile : X=$\tau$ Y=T Z=e T=a)
+04 RDN
+05 STO 03         ; R03=T
+06 RDN
+07 STO 02         ; R02=e
+08 RDN
+09 STO 01         ; R01=a
+10 PI
+11 2
+12 *
+13 RCL 03
+14 /
+15 STO 03         ; R03 = n = 2$\pi$/T
+16 RCL 03
+17 X^2
+18 RCL 01
+19 X^2
+20 RCL 01
+21 *
+22 *              ; X = n² * a³
+23 STO 05         ; R05 = $\mu$ = n²a³
+24 1
+25 RCL 02
+26 +
+27 1
+28 RCL 02
+29 -
+30 /
+31 SQRT
+32 STO 06         ; R06 = K = sqrt((1+e)/(1-e))
+33 LBL 00         ; orb:temps --- boucle sur t
+34 "T ?"
+35 PROMPT         ; X=t choisi
+36 X<0?
+37 GTO 01         ; t<0 -> fin
+38 STO 00         ; R00=t
+39 RCL 00
+40 RCL 04
+41 -              ; X=t-$\tau$
+42 RCL 03
+43 *
+44 STO 00         ; R00 = M = n(t-$\tau$)
+45 PI
+46 2
+47 *
+48 RCL 00
+49 X<>Y           ; X=M Y=2$\pi$
+50 MOD            ; X = M mod 2$\pi$
+51 STO 00         ; R00 = M mod 2$\pi$
+52 RCL 00
+53 STO 07         ; R07 = E0 = M
+54 10
+55 STO 10         ; 10 itérations de Newton
+56 LBL 02         ; équation de Kepler E - e sinE = M
+57 RCL 07         ; X=E
+58 RCL 02
+59 RCL 07
+60 SIN
+61 *
+62 -              ; X=E - e sinE
+63 RCL 00
+64 -
+65 STO 08         ; R08 = f = E - e sinE - M
+66 1
+67 RCL 02
+68 RCL 07
+69 COS
+70 *
+71 -              ; X=1 - e cosE
+72 STO 09         ; R09 = f' = 1 - e cosE
+73 RCL 07
+74 RCL 08
+75 RCL 09
+76 /
+77 -              ; X=E - f/f'
+78 STO 07         ; R07 = E
+79 DSE 10
+80 GTO 02
+81 RCL 07
+82 2
+83 /
+84 TAN            ; X=tan(E/2)
+85 RCL 06
+86 *
+87 ATAN
+88 2
+89 *              ; X = u = 2 ATAN(K tan(E/2))
+90 PSE            ; affiche u (anomalie vraie)
+91 RCL 01
+92 1
+93 RCL 02
+94 RCL 07
+95 COS
+96 *
+97 -              ; X=1 - e cosE
+98 *              ; X=a(1 - e cosE)
+99 STO 11         ; R11 = r
+100 RCL 11
+101 PSE           ; affiche r
+102 2
+103 RCL 11
+104 /
+105 1
+106 RCL 01
+107 /
+108 -             ; X=2/r - 1/a
+109 RCL 05
+110 *
+111 SQRT          ; X=v=sqrt($\mu$(2/r - 1/a))
+112 PSE           ; affiche v
+113 GTO 00        ; pour tout nouveau t -> orb:temps
+114 LBL 01
+115 END

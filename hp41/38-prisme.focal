@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Mode DEG (angles en degrés).
 %%
 %% Utilisation :
-%%   A ENTER^ n R/S (LBL "A")  — angle au sommet A et indice n,
+%%   A ENTER^ n XEQ "PRISME"  — angle au sommet A et indice n,
 %%   puis, selon l'angle connu (valeur en X) :
 %%     XEQ "B" = i0 connu | XEQ "C" = r | XEQ "D" = i | XEQ "E" = r0 | XEQ "F" = D
 %%   -> affiche i0, r, i, r0, D (PSE).
@@ -16,7 +16,7 @@
 %%   (pas confié au chap. 17 dans le recueil ; réflexion totale non testée).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "PRISME"        ; point d'entrée (XEQ "PRISME")
 02 DEG            ; degrés
 03 STO 02         ; X=n -> R02        (pile : X=n Y=A)
 04 RDN

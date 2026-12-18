@@ -13,15 +13,15 @@
 %%              n <- q ; N' <- N' + r*m ; m <- m*G2).
 %%
 %% Utilisation :
-%%   N ENTER^ g1 ENTER^ g2 R/S     (pile : X=g2, Y=g1, Z=N)
+%%   N ENTER^ g1 ENTER^ g2 XEQ "BASES"     (pile : X=g2, Y=g1, Z=N)
 %%   Résultat : N' (écrit en base g2, groupes de G2 chiffres) dans X, imprimé
-%%   par PRX.  Ex. : 12041144 ENTER^ 7 ENTER^ 16 R/S.
+%%   par PRX.  Ex. : 12041144 ENTER^ 7 ENTER^ 16 XEQ "BASES".
 %%
 %% Registres : R00=G2, R01=g1, R02=G1, R03=m (facteur de boucle), R04=g2.
 %% Boucles : labels numériques 00 (phase 1), 01/02/03 (phase 2 et fin).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A"), X=g2, Y=g1, Z=N
+01 LBL "BASES"        ; point d'entrée (XEQ "BASES"), X=g2, Y=g1, Z=N
 02 STO 04         ; R04 = g2
 03 1              ; calcul de G2 = 10^(1+INT(LOG(g2-1)))
 04 -

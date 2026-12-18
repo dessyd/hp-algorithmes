@@ -1,0 +1,121 @@
+%% ===========================================================================
+%% Chapitre 11 --- Forme décimale d'une fraction t/n
+%% q = INT(t/n) (partie entière) ; t <- t - n*q (reste).
+%% E = exposant max de 2 et 5 dans n (nb de décimales non périodiques) :
+%%   divisions successives de N=n par 2 puis par 5, compteur i.
+%% Puis décimales : t <- 10 t, d = INT(t/n) affiché, t <- t - n d, i += 1 ;
+%%   dès que i = E on repart avec R = t (détection de la période) ;
+%%   arrêt quand t revient à R.  Affiche enfin E et i-E (longueur période).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   t ENTER^ n XEQ "FRCDEC"   (pile au lancement : X=n, Y=t)
+%%   -> affiche q, chaque décimale d (PSE), puis E et i-E.
+%%   Exemple : 1 ENTER^ 6 XEQ "FRCDEC" -> q=0, décimales 1, 6, puis E=1 et i-E=1
+%%   (1/6 = 0.1666... = 0.1(6)).
+%%
+%% Registres : R00=N, R01=t, R02=n, R03=i, R04=E, R05=R.
+%% ===========================================================================
+
+01 LBL "FRCDEC"        ; point d'entrée
+02 STO 02         ; R02 <- n                 ; pile (n, t)
+03 RDN
+04 STO 01         ; R01 <- t                 ; (t)
+05 RCL 02
+06 STO 00         ; R00 <- N = n
+07 RCL 01
+08 RCL 02
+09 /
+10 INT            ; X = q = INT(t/n)
+11 PSE            ; montre q (pause)
+12 RCL 02
+13 *              ; X = n*q
+14 RCL 01         ;                          ; (t, nq)
+15 X<>Y           ;
+16 -              ; X = t - n*q
+17 STO 01         ; R01 <- t (reste)
+18 0
+19 STO 03         ; R03 <- i = 0
+20 LBL 00         ; boucle "deux" : N <- N/2 tant que N pair
+21 RCL 00
+22 2
+23 MOD            ; X = N mod 2
+24 X=0?           ; si le reste = 0 (N pair), saute le pas suivant
+25 GTO 01         ; N impair -> LBL 01 (cinq)
+26 RCL 00
+27 2
+28 /
+29 STO 00         ; N <- N/2
+30 RCL 03
+31 1
+32 +
+33 STO 03         ; i += 1
+34 GTO 00         ; reboucle
+35 LBL 01         ; cinq : E = i, i = 0, puis boucle "div5"
+36 RCL 03
+37 STO 04         ; R04 <- E = i
+38 0
+39 STO 03         ; i = 0
+40 LBL 02         ; boucle "div5" : N <- N/5 tant que N multiple de 5
+41 RCL 00
+42 5
+43 MOD            ; X = N mod 5
+44 X=0?           ; si le reste = 0, saute le pas suivant
+45 GTO 03         ; non divisible par 5 -> LBL 03 (max)
+46 RCL 00
+47 5
+48 /
+49 STO 00         ; N <- N/5
+50 RCL 03
+51 1
+52 +
+53 STO 03         ; i += 1
+54 GTO 02         ; reboucle
+55 LBL 03         ; max : E <- max(E, i)
+56 RCL 04
+57 RCL 03         ; X = i, Y = E
+58 X>Y?           ; si i > E, saute le pas suivant
+59 GTO 04         ; i <= E -> on garde E
+60 STO 04         ; i > E : R04 <- i
+61 LBL 04
+62 0
+63 STO 03         ; i = 0
+64 LBL 05         ; période : R = t
+65 RCL 01
+66 STO 05         ; R05 <- R = t
+67 LBL 06         ; chiffre
+68 RCL 01
+69 10
+70 *
+71 STO 01         ; t <- 10 t
+72 RCL 01
+73 RCL 02
+74 /
+75 INT            ; X = d = INT(t/n)
+76 PSE            ; montre d (pause)
+77 RCL 02
+78 *
+79 RCL 01
+80 X<>Y
+81 -              ; X = t - n*d
+82 STO 01         ; R01 <- t
+83 RCL 03
+84 1
+85 +
+86 STO 03         ; i += 1
+87 RCL 04         ; test E = i ?
+88 RCL 03         ; X = i, Y = E
+89 X#Y?           ; si i <> E, saute le pas suivant
+90 GTO 05         ; i = E -> on repart de R = t (détection période)
+91 RCL 05         ; test R = t ?
+92 RCL 01         ; X = t, Y = R
+93 X=Y?           ; si t = R, saute le pas suivant
+94 GTO 06         ; t <> R -> chiffre suivant
+95 %% fin : montre E (décimales non périodiques) puis i-E (périodiques)
+96 RCL 04
+97 PSE            ; E
+98 RCL 03
+99 RCL 04
+100 -             ; X = i - E
+101 PSE            ; i - E (nb de décimales périodiques)
+102 END            ; fin

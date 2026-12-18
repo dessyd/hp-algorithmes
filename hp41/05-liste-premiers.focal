@@ -3,7 +3,7 @@
 %% Chapitre 05 du recueil. Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   N R/S   (pile : X=N, impair >= 3)   ou XEQ "A"
+%%   N XEQ "PRIMES"   (pile : X=N, impair >= 3)
 %%   -> boucle infinie : affiche (PSE) chaque nombre premier >= N.
 %%      R/S interrompt la liste. Ex. N=3 -> 3 5 7 11 13 ...
 %%
@@ -17,7 +17,7 @@
 %% 04 (affiche N).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A") ; X=N (impair >= 3)
+01 LBL "PRIMES"        ; point d'entrée (XEQ "PRIMES") ; X=N (impair >= 3)
 02 2
 03 -              ; N-2                             (étape 1)
 04 STO 01         ; R01 = N-2                        (étape 2)

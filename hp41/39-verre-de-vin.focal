@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Mode RAD (PI = π pour le volume).
 %%
 %% Utilisation :
-%%   r ENTER^ h R/S   (rayon du bord r, hauteur h du verre triangulaire)
+%%   r ENTER^ h XEQ "VIN"   (rayon du bord r, hauteur h du verre triangulaire)
 %%   -> affiche Rm (rayon donnant le volume maximal) puis Im,
 %%      puis boucle « R ? » PROMPT : R choisi (R<0 = fin) -> affiche I.
 %%
@@ -15,7 +15,7 @@
 %%   grand p=R-sqrt(R²-r²) ; u=p²(3R-p), I=πu/3.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "VIN"        ; point d'entrée (XEQ "VIN")
 02 RAD            ; PI = π
 03 STO 02         ; X=h -> R02        (pile : X=h Y=r)
 04 RDN

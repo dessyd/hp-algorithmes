@@ -1,0 +1,53 @@
+%% ===========================================================================
+%% CHAPITRE 23 --- Nombre naturel quelconque (RANDOM) de n chiffres
+%%   s $\leftarrow$ FRAC(10^4$\cdot$|sin s|) ; d = 1 + ENT(m$\cdot$s) ; N $\leftarrow$ 10N + d   (répété n fois)
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   n ENTER^ m ENTER^ s XEQ "ALEA"   (pile : X=s seed, Y=m, Z=n)
+%%   avec m $\leq$ 9 (chiffres de 1 à m) et n $\leq$ 10 (N tient en 10 chiffres).
+%%   Résultat : N dans X, imprimé par PRX.
+%%
+%% Registres : R01=n, R02=m, R03=s (seed), R04=N, R05=i (compteur).
+%% ===========================================================================
+
+01 LBL "ALEA"        ; point d'entrée (XEQ "ALEA")
+02 STO 03         ; pas 1-3 : s (seed) $\rightarrow$ R03   (X=s, Y=m, Z=n)
+03 RDN            ; X = m, Y = n
+04 STO 02         ;         m $\rightarrow$ R02
+05 RDN            ; X = n
+06 STO 01         ;         n $\rightarrow$ R01
+07 PI             ; pas 4 : s += $\pi$
+08 ST+ 03
+09 0              ; pas 5 : N = 0
+10 STO 04
+11 0              ; pas 6 : i = 0
+12 STO 05
+13 LBL 00         ; pas 7 (alea:chiffre)
+14 RCL 03         ; s := FRAC(10^4 $\cdot$ |sin s|)
+15 SIN
+16 ABS
+17 1 EEX 4
+18 $\times$
+19 FRAC
+20 STO 03
+21 RCL 02         ; d = 1 + ENT(m$\cdot$s)
+22 RCL 03
+23 $\times$
+24 INT
+25 1
+26 +
+27 RCL 04         ; N := 10N + d
+28 10
+29 $\times$
+30 +
+31 STO 04
+32 1              ; pas 8 : i += 1
+33 ST+ 05
+34 RCL 05         ; pas 9 : si i $\neq$ n $\rightarrow$ boucle
+35 RCL 01
+36 X#Y?           ; X = n, Y = i ; si n = i on saute le GTO
+37 GTO 00
+38 RCL 04         ; pas 10 : N est en R04, on le montre
+39 PRX
+40 END            ; fin (sert de RTN)

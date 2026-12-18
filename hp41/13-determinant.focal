@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") : saisir les 16 éléments a1..a16 un par un
+%%   XEQ "DETERM": saisir les 16 éléments a1..a16 un par un
 %%   (tapez chaque valeur puis R/S ; elle est stockée dans R01..R16).
 %%   Le calcul démarre ensuite : le déterminant est imprimé (PRX) et
 %%   reste dans X.
@@ -14,7 +14,7 @@
 %%   R00 = a0 (accumulateur), R01..R16 = a1..a16, R90 = compteur de saisie.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "DETERM"        ; point d'entrée (XEQ "DETERM")
 02 1.0016
 03 STO 90         ; compteur de saisie : k.0016 (k = 1..16)
 04 LBL 00         ; boucle de saisie

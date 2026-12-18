@@ -5,7 +5,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") : entrez les racines a, b, ... une par une
+%%   XEQ "RACINES": entrez les racines a, b, ... une par une
 %%   (valeur puis R/S). Après la DERNIERE racine, au lieu de R/S faites
 %%   GTO 01 : les coefficients a_k..a_0 du polynôme sont alors affichés
 %%   par pauses (PSE), de a_k à a_0, puis arrêt.
@@ -16,7 +16,7 @@
 %%   R92 = racine courante a, R93 = compteur i. (degré <= 90)
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "RACINES"        ; point d'entrée (XEQ "RACINES")
 02 CLRG           ; toutes les mémoires à zéro
 03 1
 04 STO 00         ; a0 = 1

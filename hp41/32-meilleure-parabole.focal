@@ -4,8 +4,7 @@
 %% « parab »). Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (LBL "A") puis, à chaque « X,Y ? » PROMPT : x ENTER^ y R/S
-%%   (x < 0 = fin des points)  ->  affiche a, b, c (PSE) de la parabole
+%%   XEQ "PARABO" puis, à chaque « X,Y ? » PROMPT : x ENTER^ y XEQ "PARABO"%%   (x < 0 = fin des points)  ->  affiche a, b, c (PSE) de la parabole
 %%   a x^2 + b x + c - y = 0  minimisant S = sum(...)^2.
 %%
 %% Registres (convention du livre : STO A=R13, STO B=R14) :
@@ -19,7 +18,7 @@
 %% réalisé ici par la règle de Cramer sur la matrice augmentée R01..R12.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "PARABO"        ; point d'entrée (XEQ "PARABO")
 02 CLREG          ; vide toutes les mémoires
 03 LBL 00         ; parab:donnees — boucle de saisie des couples (x,y)
 04 "X,Y ?"

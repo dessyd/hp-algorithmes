@@ -1,0 +1,89 @@
+%% ===========================================================================
+%% CHAPITRE 22 --- Rangement de nombres (naturels < 200, ordre croissant)
+%% Codage : le nombre n = 10i + j (j < 10) est représenté par le bit 2^-j
+%%   dans la mémoire s_i (s_i = somme des 2^-j des nombres de dizaines i).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   - Phase d'entrée : pour chaque nombre n, taper n puis XEQ "TRI".
+%%     (Au premier usage, mettre R00-R19 à 0 : 0 STO 00 ... 0 STO 19.)
+%%   - Phase de lecture : XEQ "B" $\rightarrow$ PRX des nombres dans l'ordre croissant,
+%%     puis PRX de C (nombre de nombres rangés).
+%%   Exemple : 5 XEQ "TRI", 23 XEQ "TRI", 105 XEQ "TRI", 5 XEQ "TRI" (doublon ignoré), XEQ "B"
+%%     $\rightarrow$ affiche 5, 23, 105, puis C = 3.
+%%
+%% Registres : R00-R19 = s_i (i = 0..19,adressage indirect via R20),
+%%   R20 = I (compteur i, "STO I" du recueil $\rightarrow$ R20),
+%%   R21 = D (j), R22 = E, R23 = C (compteur), R24 = z (2^-j, scratch).
+%% ===========================================================================
+
+01 LBL "TRI"        ; point d'entrée : ajout d'un nombre n (X = n, XEQ "TRI")
+02 10             ; X = 10, Y = n
+03 $\div$              ; X = n/10
+04 INT            ; X = i = ENT(n/10)   (LASTX <- n/10)
+05 STO 20         ; I = i
+06 LASTX          ; X = n/10
+07 FRAC
+08 10
+09 $\times$              ; X = j = n - 10i
+10 CHS            ; X = -j
+11 2
+12 X<>Y
+13 Y^X            ; X = z = 2^(-j)
+14 STO 24         ; z $\rightarrow$ R24
+15 RCL IND 20     ; X = s_i
+16 RCL 24         ; X = z, Y = s_i
+17 2
+18 $\times$              ; X = 2z, Y = s_i
+19 $\div$              ; X = s_i/(2z)
+20 FRAC           ; X = f = FRAC(s_i/2z)
+21 2
+22 $\times$
+23 INT            ; X = ENT(2f)
+24 X#0?           ; si ENT(2f) $\neq$ 0 $\rightarrow$ le bit j est déjà mis : fin
+25 GTO 00
+26 RCL 24         ; sinon s_i += z  (n n'apparaissait pas encore)
+27 ST+ IND 20
+28 LBL 00         ; fin de l'ajout (attend le n suivant par XEQ "TRI")
+29 END
+30 LBL "B"        ; lecture : montre la liste dans l'ordre croissant
+31 0 STO 20       ; i = 0 (I)
+32 0 STO 23       ; C = 0
+33 LBL 00         ; rang:lecture
+34 RCL IND 20     ; X = s_i
+35 STO 22         ; E = s_i
+36 0 STO 21       ; j = 0 (D)
+37 LBL 01         ; rang:decode
+38 RCL 22         ; X = E
+39 ENTER
+40 INT            ; X = k = ENT(E), Y = E
+41 X<>Y
+42 FRAC           ; X = f = FRAC(E), Y = k
+43 2
+44 $\times$
+45 STO 22         ; E := 2f
+46 X<>Y           ; X = k, Y = 2f
+47 X=0?           ; si k = 0 $\rightarrow$ rang:compte
+48 GTO 02
+49 RCL 20         ; sinon montre N = 10i + j
+50 10
+51 $\times$
+52 RCL 21
+53 +
+54 PRX
+55 1 ST+ 23       ; C += 1
+56 LBL 02         ; rang:compte
+57 RCL 22         ; X = E
+58 X=0?           ; si E = 0 $\rightarrow$ rang:avance
+59 GTO 03
+60 1 ST+ 21       ; sinon j += 1
+61 GTO 01         ; $\rightarrow$ rang:decode
+62 LBL 03         ; rang:avance
+63 1 ST+ 20       ; i += 1
+64 RCL 20
+65 20
+66 X>Y?           ; 20 > i  $\Leftrightarrow$  i < 20 : on ne saute pas
+67 GTO 00         ; $\rightarrow$ rang:lecture
+68 RCL 23         ; montre C
+69 PRX
+70 END            ; fin (sert de RTN)

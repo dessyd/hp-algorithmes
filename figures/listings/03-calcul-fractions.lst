@@ -1,0 +1,78 @@
+%% ===========================================================================
+%% CALCUL AVEC FRACTIONS --- somme et produit de deux fractions, résultat
+%% simplifié. Chapitre 03 du recueil. Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   a ENTER^ b ENTER^ c ENTER^ d XEQ "FRC"   (pile : X=d, Y=c, Z=b, T=a ; b,d <> 0)
+%%   XEQ "FRC": SOMME    a/b + c/d
+%%   XEQ "FRC*"            : PRODUIT  a/b * c/d
+%%   -> affiche t/D (numérateur simplifié, PSE) puis imprime n/D
+%%      (dénominateur simplifié, PRX).
+%%   La soustraction et la division se ramènent à une addition et une
+%%   multiplication (changer le signe de c ou inverser c/d).
+%%
+%% Principe : t = ad+bc (somme) ou t = ac (produit), n = bd, puis PGCD D de
+%% |t| et |n| calculé sur la pile avec MOD (cf. chapitre 01) ; le PGCD étant
+%% pris en valeur absolue, le dénominateur simplifié n/D reste positif.
+%%
+%% Registres : R01=a R02=b R03=c R04=d R05=t R06=n R07=D
+%% Flag 00 : 0 = somme (LBL "FRC"), 1 = produit (LBL "FRC*")
+%% Boucles : label numérique 00 (Euclide), 01 (somme), 02 (commun), 03 (prologue).
+%% ===========================================================================
+
+01 LBL "FRC"        ; point d'entrée SOMME : a/b + c/d
+02 CF 00          ; flag 00 = 0 -> somme
+03 GTO 03         ; saute au prologue
+04 LBL "FRC*"        ; point d'entrée PRODUIT : a/b * c/d
+05 SF 00          ; flag 00 = 1 -> produit
+06 LBL 03         ; --- prologue : a,b,c,d -> R01..R04 ---
+07 STO 04         ; R04 = d (X=d)
+08 RDN            ; X=c, Y=b, Z=a
+09 STO 03         ; R03 = c
+10 RDN            ; X=b, Y=a
+11 STO 02         ; R02 = b
+12 RDN            ; X=a
+13 STO 01         ; R01 = a
+14 FC? 00         ; flag 00 clair (somme) ?
+15 GTO 01         ;   oui -> somme
+16 RCL 01
+17 RCL 03
+18 *              ; X = a*c
+19 STO 05         ; R05 = t
+20 GTO 02         ;   -> partie commune
+21 LBL 01         ; --- somme : t = a*d + b*c ---
+22 RCL 01
+23 RCL 04
+24 *              ; X = a*d
+25 RCL 02
+26 RCL 03
+27 *              ; X = b*c, Y = a*d
+28 +
+29 STO 05         ; R05 = t
+30 LBL 02         ; --- commun : n = b*d ---
+31 RCL 02
+32 RCL 04
+33 *
+34 STO 06         ; R06 = n = b*d
+35 RCL 05
+36 ABS            ; X = |t|
+37 RCL 06
+38 ABS            ; X = |n|, Y = |t|
+39 LBL 00         ; --- PGCD de |t| et |n| sur la pile (cf. ch. 01) ---
+40 MOD            ; X = |t| mod |n|
+41 ENTER
+42 LASTX
+43 X<>Y
+44 X#0?           ; reste <> 0 ?
+45 GTO 00         ;   oui -> boucle PGCD
+46 X<>Y           ; X = D = PGCD(|t|,|n|)
+47 STO 07         ; R07 = D
+48 RCL 05
+49 RCL 07
+50 /              ; X = t/D
+51 PSE            ; montre le numérateur simplifié
+52 RCL 06
+53 RCL 07
+54 /              ; X = n/D
+55 PRX            ; imprime le dénominateur simplifié
+56 END            ; fin

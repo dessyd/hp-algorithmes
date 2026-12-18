@@ -3,7 +3,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A")   ou XEQ "A"
+%%   XEQ "PYTHA"
 %%   -> boucle infinie : pour chaque couple (a,b) avec a > b, a+b impair et
 %%      PGCD(a,b) = 1, affiche p = a^2+b^2 (PSE), q = 2ab (PSE),
 %%      r = a^2-b^2 (PSE). Premier triplet : a=2, b=1 -> p=5, q=4, r=3.
@@ -18,7 +18,7 @@
 %% Boucles : labels 00 (a suivant), 01 (b suivant), 02 (PGCD).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "PYTHA"        ; point d'entrée (XEQ "PYTHA")
 02 1 STO 01       ; R01 = a = 1                      (étape 1)
 03 LBL 00         ; --- étape 2 : a += 1 ---
 04 RCL 01

@@ -1,0 +1,229 @@
+%% ===========================================================================
+%% PLEINE LUNE --- date de la pleine lune à un jour près (chapitre 36)
+%% Source : algorithmes/36-pleine-lune.tex (organigramme << lune >>).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   m ENTER^ j XEQ "LUNE"   (mois m, année j ; 1583 $\leq$ j $\leq$ 2100 conseillé)
+%%   -> affiche la date de la pleine lune sous la forme dd.mmjjjj.
+%%
+%% Registres : R00=0.mmjjjj R01=m R02=j R03=d R04=J R05=x,y R06=r,L
+%%             R07=k,K R08=h R09=M R10=t
+%%
+%% Principe : ajustement julien/grégorien (d=0 si j<1583, sinon d=13 et boucle
+%% des siècles J=1900,1800,...), puis division de j+4712 par 76, de b par 4,
+%% y mod 30, division de y par 10, L=n-r, z=11k+9-y, K=z mod 3, M=(K+L) mod 3,
+%% h=10M+L (30 si 0), t=M-2 (+12 si $\leq$0, puis 2*INT(t/2) si $\leq$6),
+%% d final = (d+h+45-t) mod 30 ; date = 0.mmjjjj + d.
+%% ===========================================================================
+
+01 LBL "LUNE"        ; point d'entrée (XEQ "LUNE")
+02 STO 02         ; X=j -> R02        (pile : X=j Y=m)
+03 RDN
+04 STO 01         ; R01=m
+05 RCL 01
+06 10000
+07 *
+08 RCL 02
+09 +
+10 1000000
+11 /
+12 STO 00         ; R00 = 0.mmjjjj = (m*10000+j)/10^6
+13 RCL 01
+14 3
+15 X>Y?           ; 3>m -> m<3
+16 GTO 02
+17 GTO 03
+18 LBL 02         ; m<3 : j -> j-1
+19 RCL 02
+20 1
+21 -
+22 STO 02
+23 LBL 03
+24 0
+25 STO 03         ; d = 0
+26 RCL 02
+27 1583
+28 X>Y?           ; 1583>j -> j<1583
+29 GTO 04         ; j<1583 -> lune:greg directement
+30 13
+31 STO 03         ; d = 13
+32 1900
+33 STO 04         ; J = 1900
+34 LBL 05         ; lune:cent
+35 RCL 02
+36 RCL 04
+37 X<=Y?          ; J<=j -> j>=J
+38 GTO 04         ; j>=J -> lune:greg
+39 RCL 03
+40 1
+41 -
+42 STO 03         ; d -= 1
+43 RCL 04
+44 100
+45 -
+46 STO 04         ; J -= 100
+47 GTO 05
+48 LBL 04         ; lune:greg
+49 RCL 02
+50 4712
+51 +
+52 ENTER          ; X=j+4712 Y=j+4712
+53 76
+54 /
+55 INT
+56 STO 05         ; R05 = a = INT((j+4712)/76)
+57 X<>Y           ; X=j+4712 Y=a
+58 76
+59 MOD            ; X = (j+4712) mod 76 = b
+60 STO 06         ; R06 = b
+61 RCL 03
+62 RCL 05
+63 4
+64 /
+65 INT
+66 -              ; X = d - INT(a/4)
+67 STO 03         ; d -= INT(a/4)
+68 RCL 06
+69 ENTER
+70 4
+71 /
+72 INT
+73 STO 05         ; R05 = x = INT(b/4)
+74 RCL 06
+75 4
+76 MOD
+77 STO 06         ; R06 = r = b mod 4
+78 RCL 05         ; y = INT((3(x+INT(x/10))+1)/4 + 15x + 9)
+79 RCL 05
+80 10
+81 /
+82 INT
+83 +
+84 3
+85 *
+86 1
+87 +
+88 4
+89 /
+90 INT
+91 RCL 05
+92 15
+93 *
+94 +
+95 9
+96 +
+97 INT
+98 ENTER
+99 30
+100 MOD
+101 STO 05        ; R05 = y = (...) mod 30
+102 RCL 05
+103 ENTER
+104 10
+105 /
+106 INT
+107 STO 07        ; R07 = k = INT(y/10)
+108 RCL 05
+109 10
+110 MOD
+111 RCL 06
+112 -
+113 STO 06        ; R06 = L = n - r   (n = y mod 10)
+114 RCL 07
+115 11
+116 *
+117 9
+118 +
+119 RCL 05
+120 -             ; X = z = 11k + 9 - y
+121 ENTER
+122 3
+123 MOD
+124 STO 07        ; R07 = K = z mod 3
+125 RCL 06
+126 0
+127 X<=Y?         ; 0<=L -> L>=0
+128 GTO 08        ; L>=0 -> lune:mod3
+129 RCL 06
+130 10
+131 +
+132 STO 06        ; L += 10
+133 RCL 07
+134 2
+135 X=Y?          ; K=2 ?
+136 GTO 09
+137 GTO 08
+138 LBL 09        ; K=2 -> K=0
+139 0
+140 STO 07
+141 LBL 08        ; lune:mod3
+142 RCL 07
+143 RCL 06
+144 +
+145 ENTER
+146 3
+147 MOD
+148 STO 09        ; R09 = M = (K+L) mod 3
+149 10
+150 *
+151 RCL 06
+152 +
+153 STO 08        ; R08 = h = 10M + L
+154 RCL 08
+155 X=0?
+156 GTO 10
+157 GTO 11
+158 LBL 10        ; h=0 -> h=30
+159 30
+160 STO 08
+161 LBL 11
+162 RCL 03
+163 RCL 08
+164 +
+165 STO 03        ; d += h
+166 RCL 09
+167 2
+168 -
+169 STO 10        ; R10 = t = M - 2
+170 RCL 10
+171 0
+172 X>=Y?         ; 0>=t -> t<=0
+173 GTO 12
+174 GTO 13
+175 LBL 12
+176 RCL 10
+177 12
+178 +
+179 STO 10        ; t += 12
+180 LBL 13
+181 RCL 10
+182 6
+183 X>=Y?         ; 6>=t -> t<=6
+184 GTO 14
+185 GTO 15
+186 LBL 14
+187 RCL 10
+188 2
+189 /
+190 INT
+191 2
+192 *
+193 STO 10        ; t = 2*INT(t/2)
+194 LBL 15
+195 RCL 03
+196 45
+197 RCL 10
+198 -
+199 +             ; X = d + (45 - t)
+200 STO 03        ; d += 45 - t
+201 RCL 03
+202 ENTER
+203 30
+204 MOD
+205 STO 03        ; d = d mod 30
+206 RCL 00
+207 RCL 03
+208 +
+209 PRX           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
+210 END

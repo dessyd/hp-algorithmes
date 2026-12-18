@@ -1,0 +1,240 @@
+%% ===========================================================================
+%% LA MEILLEURE PARABOLE --- ajustement parabolique par les moindres carrés
+%% (chapitre 32). Source : algorithmes/32-meilleure-parabole.tex (organigramme
+%% << parab >>). Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   XEQ "PARABO" puis, à chaque << X,Y ? >> PROMPT : x ENTER^ y XEQ "PARABO"%%   (x < 0 = fin des points)  ->  affiche a, b, c (PSE) de la parabole
+%%   a x^2 + b x + c - y = 0  minimisant S = sum(...)^2.
+%%
+%% Registres (convention du livre : STO A=R13, STO B=R14) :
+%%   matrice augmentée 3x4 rangée ligne par ligne en R01..R12 :
+%%     R01=S40 R02=S30 R03=S20 R04=S21
+%%     R05=S30 R06=S20 R07=S10 R08=S11
+%%     R09=S20 R10=S10 R11=S00 R12=S01     avec S_pq = sum x^p y^q
+%%   R13=x_i R14=y_i R15=det R16,R17=termes temporaires.
+%%
+%% Le pas << Résolvez le système >> (confié au chap. 14 dans le recueil) est
+%% réalisé ici par la règle de Cramer sur la matrice augmentée R01..R12.
+%% ===========================================================================
+
+01 LBL "PARABO"        ; point d'entrée (XEQ "PARABO")
+02 CLREG          ; vide toutes les mémoires
+03 LBL 00         ; parab:donnees --- boucle de saisie des couples (x,y)
+04 "X,Y ?"
+05 PROMPT         ; X=y Y=x
+06 X<>Y           ; X=x
+07 X<0?
+08 GTO 01         ; x<0 -> résolution du système
+09 STO 13         ; R13=x  (livre : STO A)
+10 RDN            ; X=y
+11 STO 14         ; R14=y  (livre : STO B)
+12 1
+13 RCL 11
+14 +
+15 STO 11         ; S00 (R11) += 1
+16 RCL 13
+17 RCL 07
+18 +
+19 STO 07         ; S10 (R07) += x
+20 RCL 13
+21 RCL 10
+22 +
+23 STO 10         ; S10 (R10) += x
+24 RCL 14
+25 RCL 12
+26 +
+27 STO 12         ; S01 (R12) += y
+28 RCL 13
+29 RCL 14
+30 *
+31 RCL 08
+32 +
+33 STO 08         ; S11 (R08) += x*y
+34 RCL 13
+35 X^2
+36 RCL 03
+37 +
+38 STO 03         ; S20 (R03) += x^2
+39 RCL 13
+40 X^2
+41 RCL 06
+42 +
+43 STO 06         ; S20 (R06) += x^2
+44 RCL 13
+45 X^2
+46 RCL 09
+47 +
+48 STO 09         ; S20 (R09) += x^2
+49 RCL 13
+50 X^2
+51 RCL 14
+52 *
+53 RCL 04
+54 +
+55 STO 04         ; S21 (R04) += x^2*y
+56 RCL 13
+57 X^2
+58 RCL 13
+59 *
+60 RCL 02
+61 +
+62 STO 02         ; S30 (R02) += x^3
+63 RCL 13
+64 X^2
+65 RCL 13
+66 *
+67 RCL 05
+68 +
+69 STO 05         ; S30 (R05) += x^3
+70 RCL 13
+71 X^2
+72 X^2
+73 RCL 01
+74 +
+75 STO 01         ; S40 (R01) += x^4
+76 GTO 00         ; couple (x,y) suivant
+77 LBL 01         ; résolution du système 3x3 (R01..R12) par Cramer
+78 RCL 01
+79 RCL 06
+80 RCL 11
+81 *
+82 RCL 07
+83 RCL 10
+84 *
+85 -
+86 *
+87 STO 16         ; t1 = m11*(m22*m33 - m23*m32)
+88 RCL 02
+89 RCL 05
+90 RCL 11
+91 *
+92 RCL 07
+93 RCL 09
+94 *
+95 -
+96 *
+97 STO 17         ; t2 = m12*(m21*m33 - m23*m31)
+98 RCL 03
+99 RCL 05
+100 RCL 10
+101 *
+102 RCL 06
+103 RCL 09
+104 *
+105 -
+106 *
+107 RCL 16
+108 RCL 17
+109 -
+110 +             ; X = det
+111 STO 15         ; R15 = det
+112 RCL 04         ; det_a : colonne 1 remplacee par le second membre
+113 RCL 06
+114 RCL 11
+115 *
+116 RCL 07
+117 RCL 10
+118 *
+119 -
+120 *
+121 STO 16
+122 RCL 02
+123 RCL 08
+124 RCL 11
+125 *
+126 RCL 07
+127 RCL 12
+128 *
+129 -
+130 *
+131 STO 17
+132 RCL 03
+133 RCL 08
+134 RCL 10
+135 *
+136 RCL 06
+137 RCL 12
+138 *
+139 -
+140 *
+141 RCL 16
+142 RCL 17
+143 -
+144 +
+145 RCL 15
+146 /
+147 PSE           ; affiche a
+148 RCL 01         ; det_b : colonne 2 remplacee par le second membre
+149 RCL 08
+150 RCL 11
+151 *
+152 RCL 07
+153 RCL 12
+154 *
+155 -
+156 *
+157 STO 16
+158 RCL 04
+159 RCL 05
+160 RCL 11
+161 *
+162 RCL 07
+163 RCL 09
+164 *
+165 -
+166 *
+167 STO 17
+168 RCL 03
+169 RCL 05
+170 RCL 12
+171 *
+172 RCL 08
+173 RCL 09
+174 *
+175 -
+176 *
+177 RCL 16
+178 RCL 17
+179 -
+180 +
+181 RCL 15
+182 /
+183 PSE           ; affiche b
+184 RCL 01         ; det_c : colonne 3 remplacee par le second membre
+185 RCL 06
+186 RCL 12
+187 *
+188 RCL 08
+189 RCL 10
+190 *
+191 -
+192 *
+193 STO 16
+194 RCL 02
+195 RCL 05
+196 RCL 12
+197 *
+198 RCL 08
+199 RCL 09
+200 *
+201 -
+202 *
+203 STO 17
+204 RCL 04
+205 RCL 05
+206 RCL 10
+207 *
+208 RCL 06
+209 RCL 09
+210 *
+211 -
+212 *
+213 RCL 16
+214 RCL 17
+215 -
+216 +
+217 RCL 15
+218 /
+219 PRX           ; affiche c
+220 END

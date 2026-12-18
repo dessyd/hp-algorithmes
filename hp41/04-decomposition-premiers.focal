@@ -3,7 +3,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   N R/S   (pile : X=N, naturel)   ou XEQ "A"
+%%   N XEQ "DECOMP"   (pile : X=N, naturel)
 %%   -> affiche chaque facteur premier d (PSE) au fur et à mesure, puis
 %%      imprime le dernier facteur N restant (PRX) et s'arrête.
 %%      Ex. N=84 -> 2 2 3 7 ;  N=97 -> 97.
@@ -20,7 +20,7 @@
 %% Boucles : labels 00 (d suivant), 03 (tests), 04 (divisibilité), 05 (fin).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A") ; X=N
+01 LBL "DECOMP"        ; point d'entrée (XEQ "DECOMP") ; X=N
 02 STO 01         ; R01 = N                          (étape 1)
 03 1 STO 02       ; R02 = d = 1                      (étape 2)
 04 LBL 00         ; --- d suivant (étape 7 : d += e) ---

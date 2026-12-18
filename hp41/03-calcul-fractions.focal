@@ -3,9 +3,9 @@
 %% simplifié. Chapitre 03 du recueil. Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   a ENTER^ b ENTER^ c ENTER^ d R/S   (pile : X=d, Y=c, Z=b, T=a ; b,d <> 0)
-%%   R/S (lance LBL "A") : SOMME    a/b + c/d
-%%   XEQ "B"            : PRODUIT  a/b * c/d
+%%   a ENTER^ b ENTER^ c ENTER^ d XEQ "FRC"   (pile : X=d, Y=c, Z=b, T=a ; b,d <> 0)
+%%   XEQ "FRC": SOMME    a/b + c/d
+%%   XEQ "FRC*"            : PRODUIT  a/b * c/d
 %%   -> affiche t/D (numérateur simplifié, PSE) puis imprime n/D
 %%      (dénominateur simplifié, PRX).
 %%   La soustraction et la division se ramènent à une addition et une
@@ -16,14 +16,14 @@
 %% pris en valeur absolue, le dénominateur simplifié n/D reste positif.
 %%
 %% Registres : R01=a R02=b R03=c R04=d R05=t R06=n R07=D
-%% Flag 00 : 0 = somme (LBL "A"), 1 = produit (LBL "B")
+%% Flag 00 : 0 = somme (LBL "FRC"), 1 = produit (LBL "FRC*")
 %% Boucles : label numérique 00 (Euclide), 01 (somme), 02 (commun), 03 (prologue).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée SOMME : a/b + c/d
+01 LBL "FRC"        ; point d'entrée SOMME : a/b + c/d
 02 CF 00          ; flag 00 = 0 -> somme
 03 GTO 03         ; saute au prologue
-04 LBL "B"        ; point d'entrée PRODUIT : a/b * c/d
+04 LBL "FRC*"        ; point d'entrée PRODUIT : a/b * c/d
 05 SF 00          ; flag 00 = 1 -> produit
 06 LBL 03         ; --- prologue : a,b,c,d -> R01..R04 ---
 07 STO 04         ; R04 = d (X=d)

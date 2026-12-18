@@ -1,0 +1,132 @@
+%% ===========================================================================
+%% CHAPITRE 24 --- Racine carrée et reste à 4K chiffres d'un nombre N
+%%   Méthode par groupes de 4 chiffres : couple (r_i, a_i) mis en mémoire
+%%   sous la forme r_i + a_i/10^4.
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   N ENTER^ K XEQ "RACINE"   (pile : X=K, Y=N)
+%%   Sortie : PRX des K couples R01..R_K (r_i + a_i/10^4).
+%%   Exemple : 2 ENTER^ 2 XEQ "RACINE" $\rightarrow$ R01 = 604.1414 (a1=1414, r1=604 pour
+%%   N réduit à 2$\cdot$10^6) puis R02 = 17643189.21 (a = 14142135, r = 17641775 ;
+%%   14142135² + 17641775 = 2$\cdot$10^14), soit $\surd$2 $\approx$ 1.4142135.
+%%
+%% Registres : R01..R_K = couples (K $\leq$ 19), R00 = m ("STO 0"),
+%%   R21 = D (k, nb de couples), R22 = E (K), R23 = a, R24 = r,
+%%   R20 = i (boucle d'affichage), R25 = adresse scratch.
+%%
+%% NOTE : l'extrait source s'interrompt au pas 8 (pas 9-25 indisponibles).
+%%   Les pas 1-8 sont reproduits fidèlement ; la boucle est complétée au
+%%   minimum (mise à jour de a et r, rangement du couple k+1 en R_{k+1},
+%%   retour au pas 4), ce qui est le prolongement naturel de l'organigramme.
+%%   Précision : mantisse 10 chiffres ; N est réduit à 7-8 chiffres (pas 2) ;
+%%   les intermédiaires r$\cdot$10^4 ($\leq$ 2$\cdot$10^8) restent exacts, R1$\cdot$10^4 peut
+%%   dépasser 10 chiffres (arrondi HP-41), sans conséquence sur m tant que
+%%   l'erreur (< 10^3) reste << 2a.
+%% ===========================================================================
+
+01 LBL "RACINE"        ; point d'entrée (XEQ "RACINE")
+02 STO 22         ; pas 1 : K $\rightarrow$ R22 (E)   (X=K, Y=N)
+03 RDN
+04 STO 01         ;         N $\rightarrow$ R01
+05 RCL 01         ; pas 2 : N := N$\cdot$10^(2(3-ENT(log $\surd$N)))  (7-8 chiffres)
+06 SQRT
+07 LOG
+08 INT
+09 3
+10 X<>Y
+11 -
+12 2
+13 $\times$
+14 10
+15 X<>Y
+16 Y^X
+17 RCL 01
+18 $\times$
+19 STO 01
+20 RCL 01         ; pas 3 : a1 = ENT($\surd$N), r1 = N - a1², couple $\rightarrow$ R01
+21 SQRT
+22 INT
+23 STO 23         ; a := a1
+24 RCL 01
+25 RCL 23
+26 X^2
+27 -              ; X = N - a1² = r1
+28 STO 24         ; r := r1
+29 RCL 24
+30 RCL 23
+31 1 EEX 4
+32 $\div$
+33 +
+34 STO 01         ; R01 = r1 + a1/10^4 (couple)
+35 RCL 24
+36 X=0?           ; si r1 = 0 $\rightarrow$ pas 25 (fin)
+37 GTO 12
+38 LBL 00         ; pas 4 : boucle des groupes
+39 1 ST+ 21       ; k += 1 (k = nombre de couples)
+40 RCL 21
+41 RCL 22
+42 X=Y?           ; si k = K $\rightarrow$ pas 25 (fin)
+43 GTO 12
+44 RCL 24         ; pas 5 : m = 1 + ENT((r+1)/(2a)$\cdot$10^4) $\rightarrow$ R00
+45 1
+46 +
+47 RCL 23
+48 2
+49 $\times$
+50 $\div$
+51 1 EEX 4
+52 $\times$
+53 INT
+54 1
+55 +
+56 STO 00
+57 LBL 01         ; pas 6 (rac:dec) : m -= 1
+58 1 ST- 00
+59 RCL 24         ; pas 7 : R1 = r$\cdot$10^4 - 2am ; si R1 < 0 $\rightarrow$ dec
+60 1 EEX 4
+61 $\times$
+62 RCL 23
+63 2
+64 $\times$
+65 RCL 00
+66 $\times$
+67 -
+68 X<0?
+69 GTO 01
+70 1 EEX 4        ; pas 8 : R2 = R1$\cdot$10^4 - m² ; si R2 < 0 $\rightarrow$ dec
+71 $\times$
+72 RCL 00
+73 X^2
+74 -
+75 X<0?
+76 GTO 01
+77 STO 24         ; --- complétion (pas 9-24 absents de l'extrait) ---
+78 RCL 23         ; r := R2   (X = R2)
+79 1 EEX 4        ; a := a$\cdot$10^4 + m
+80 $\times$
+81 RCL 00
+82 +
+83 STO 23
+84 RCL 21         ; couple k+1 $\rightarrow$ R_{k+1} = r + a/10^4
+85 1
+86 +
+87 STO 25         ; R25 = k+1 (adresse indirecte)
+88 RCL 24
+89 RCL 23
+90 1 EEX 4
+91 $\div$
+92 +
+93 STO IND 25
+94 GTO 00         ; $\rightarrow$ pas 4
+95 LBL 12         ; pas 25 (fin) : montre les couples R01..R_K
+96 1 STO 20
+97 LBL 13
+98 RCL IND 20
+99 PRX
+100 1 ST+ 20
+101 RCL 20
+102 RCL 22
+103 X>=Y?         ; K $\geq$ i  $\Leftrightarrow$  i $\leq$ K : on ne saute pas
+104 GTO 13
+105 END           ; fin (sert de RTN)

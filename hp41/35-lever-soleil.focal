@@ -7,7 +7,7 @@
 %%   Placer d'abord (STO manuels, 1ers pas de l'organigramme) :
 %%     λ (longitude) ->R01, φ (latitude) ->R02, z (zone horaire) ->R03,
 %%     j (jour) ->R04, m (mois) ->R05, a (année) ->R06   (degrés décimaux)
-%%   puis R/S (LBL "A")  ->  affiche en HMS : culmination, lever, coucher.
+%%   puis XEQ "SOLEIL"  ->  affiche en HMS : culmination, lever, coucher.
 %%   (|cos h|>1 : « SOLEIL JAMAIS LEVE », nuit ou jour polaire.)
 %%
 %% Registres : R00=ΔD R01=λ R02=φ R03=z R04=D R05=x(M,K) R06=h(θ,sinδ) R07=ε,cosδ
@@ -23,7 +23,7 @@
 %%   avec ΔD=h/360 et E appliqué à D, D-ΔD, D+ΔD.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S) — R01..R06 préchargés
+01 LBL "SOLEIL"        ; point d'entrée (XEQ "SOLEIL") — R01..R06 préchargés
 02 DEG            ; degrés
 03 RCL 05
 04 3

@@ -9,17 +9,17 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   j ENTER^ m ENTER^ a R/S   (pile au lancement : X=a, Y=m, Z=j)
+%%   j ENTER^ m ENTER^ a XEQ "CALEND"   (pile au lancement : X=a, Y=m, Z=j)
 %%   -> D dans X, imprimé par PRX.
-%%   Exemples : 14 ENTER^ 7 ENTER^ 1789 R/S -> 2 (mardi)
-%%              1 ENTER^ 1 ENTER^ 2000 R/S  -> 6 (samedi)
-%%              4 ENTER^ 10 ENTER^ 1582 R/S -> 4 (jeudi, Julien)
-%%              10 ENTER^ 10 ENTER^ 1582 R/S -> DATE INEXISTANTE
+%%   Exemples : 14 ENTER^ 7 ENTER^ 1789 XEQ "CALEND" -> 2 (mardi)
+%%              1 ENTER^ 1 ENTER^ 2000 XEQ "CALEND"  -> 6 (samedi)
+%%              4 ENTER^ 10 ENTER^ 1582 XEQ "CALEND" -> 4 (jeudi, Julien)
+%%              10 ENTER^ 10 ENTER^ 1582 XEQ "CALEND" -> DATE INEXISTANTE
 %%
 %% Registres : R01=j, R02=m, R03=a, R04=k, R05=c.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée
+01 LBL "CALEND"        ; point d'entrée
 02 STO 03         ; R03 <- a                 ; pile (a, m, j)
 03 RDN
 04 STO 02         ; R02 <- m                 ; (m, j)

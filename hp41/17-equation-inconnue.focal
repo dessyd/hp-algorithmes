@@ -8,7 +8,7 @@
 %%   L'utilisateur fournit deux sous-programmes :
 %%     LBL "F" : X = x -> X = f(x)    ex. f(x)=x^2-2 : LBL "F" X^2 2 - RTN
 %%     LBL "G" : X = x -> X = f'(x)   ex. f'(x)=2x   : LBL "G" 2 * RTN
-%%   R/S (lance LBL "A") : entrez la valeur de départ x0, R/S.
+%%   XEQ "EQINC": entrez la valeur de départ x0, XEQ "EQINC".
 %%   Chaque itération calcule le nouveau x, l'affiche par une pause (PSE)
 %%   et reboucle. Pour arrêter : R/S pendant la pause fige le résultat
 %%   dans X (le texte source laisse l'arrêt au jugement de l'utilisateur ;
@@ -17,7 +17,7 @@
 %% Registres : R01 = x. Pile : X = résultat courant, Y = f(x) ou x.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "EQINC"        ; point d'entrée (XEQ "EQINC")
 02 STOP           ; entrez la valeur de départ x0, R/S
 03 LBL 00         ; une itération de Newton (pas eq:depart)
 04 STO 01         ; x -> R01

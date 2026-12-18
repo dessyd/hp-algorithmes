@@ -1,0 +1,117 @@
+%% ===========================================================================
+%% Chapitre 12 --- Calendrier perpétuel (jour de la semaine d'une date j/m/a)
+%% Jours : LU=1 MA=2 ME=3 JE=4 VE=5 SA=6 DI=0.
+%% k = 10000a + 100m + j ; janv./févr. = mois 13/14 de l'année précédente.
+%%   k < 15821005        -> calendrier Julien  (c = 0)
+%%   15821005 <= k < 15821015 -> "DATE INEXISTANTE"
+%%   k >= 15821015       -> Grégorien : c = 2 - INT(a/100) + INT(a/400) - INT(a/40000)
+%% b = c + j + INT((13m-2)/5) + INT(5a/4) ;  D = b mod 7.
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   j ENTER^ m ENTER^ a XEQ "CALEND"   (pile au lancement : X=a, Y=m, Z=j)
+%%   -> D dans X, imprimé par PRX.
+%%   Exemples : 14 ENTER^ 7 ENTER^ 1789 XEQ "CALEND" -> 2 (mardi)
+%%              1 ENTER^ 1 ENTER^ 2000 XEQ "CALEND"  -> 6 (samedi)
+%%              4 ENTER^ 10 ENTER^ 1582 XEQ "CALEND" -> 4 (jeudi, Julien)
+%%              10 ENTER^ 10 ENTER^ 1582 XEQ "CALEND" -> DATE INEXISTANTE
+%%
+%% Registres : R01=j, R02=m, R03=a, R04=k, R05=c.
+%% ===========================================================================
+
+01 LBL "CALEND"        ; point d'entrée
+02 STO 03         ; R03 <- a                 ; pile (a, m, j)
+03 RDN
+04 STO 02         ; R02 <- m                 ; (m, j)
+05 RDN
+06 STO 01         ; R01 <- j                 ; (j)
+07 RCL 03
+08 10000
+09 *
+10 RCL 02
+11 100
+12 *
+13 +
+14 RCL 01
+15 +
+16 STO 04         ; R04 <- k = 10000a + 100m + j
+17 0
+18 STO 05         ; R05 <- c = 0
+19 RCL 02
+20 2
+21 X<>Y           ;                          ; (m, 2)
+22 X>Y?           ; si m > 2, saute le pas suivant
+23 GTO 01         ; m <= 2 -> ajustement janv./févr.
+24 GTO 00         ; m > 2 -> date directement
+25 LBL 01         ; m += 12, a -= 1
+26 RCL 02
+27 12
+28 +
+29 STO 02
+30 RCL 03
+31 1
+32 -
+33 STO 03
+34 LBL 00         ; date
+35 RCL 04
+36 15821005
+37 X<>Y           ;                          ; (k, 15821005)
+38 X<Y?           ; si k < 15821005, saute le pas suivant
+39 GTO 02         ; k >= 15821005 -> test suivant
+40 GTO 03         ; k < 15821005 -> Julien (c=0) -> jour
+41 LBL 02         ; 15821005 <= k < 15821015 ?
+42 RCL 04
+43 15821015
+44 X<>Y           ;                          ; (k, 15821015)
+45 X<Y?           ; si k < 15821015, saute le pas suivant
+46 GTO 04         ; k >= 15821015 -> Grégorien
+47 "DATE INEXISTANTE"  ; charge le registre alpha
+48 AVIEW          ; affiche le message
+49 GTO 05         ; -> fin
+50 LBL 04         ; Grégorien : c = 2 - INT(a/100) + INT(a/400) - INT(a/40000)
+51 2
+52 RCL 03
+53 100
+54 /
+55 INT
+56 -              ; X = 2 - INT(a/100)
+57 RCL 03
+58 400
+59 /
+60 INT
+61 +              ; X += INT(a/400)
+62 RCL 03
+63 40000
+64 /
+65 INT
+66 -
+67 STO 05         ; R05 <- c
+68 LBL 03         ; jour : b = c + j + INT((13m-2)/5) + INT(5a/4)
+69 RCL 05
+70 RCL 01
+71 +              ; X = c + j
+72 RCL 02
+73 13             ; lift ON (après RCL)     ; (13, m, c+j)
+74 *              ; X = 13m
+75 ENTER
+76 2              ; X = 2 (écrase la copie)
+77 -              ; X = 13m - 2
+78 ENTER
+79 5
+80 /
+81 INT            ; X = INT((13m-2)/5)
+82 +              ; X = c+j + INT((13m-2)/5)
+83 RCL 03
+84 5              ; lift ON (après RCL)
+85 *              ; X = 5a
+86 ENTER
+87 4
+88 /
+89 INT            ; X = INT(5a/4)
+90 +              ; X = b = c + j + INT((13m-2)/5) + INT(5a/4)
+91 ENTER
+92 7
+93 MOD            ; X = D = b mod 7
+94 PRX            ; imprime D (jour de la semaine)
+95 LBL 05
+96 END            ; fin

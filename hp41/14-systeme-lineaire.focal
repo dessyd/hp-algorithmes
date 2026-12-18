@@ -5,7 +5,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") : saisir les 20 éléments a0..a19 de la matrice
+%%   XEQ "SYSLIN": saisir les 20 éléments a0..a19 de la matrice
 %%   augmentée 4x5 un par un, ligne par ligne (valeur puis R/S ; ils vont
 %%   dans R00..R19). Le calcul démarre ensuite.
 %%   Solution : x1 = R04, x2 = R09, x3 = R14, x4 = R19, affichés avec
@@ -16,7 +16,7 @@
 %%   R00..R19 = a0..a19, R90 = compteur de saisie.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "SYSLIN"        ; point d'entrée (XEQ "SYSLIN")
 02 0.0019
 03 STO 90         ; compteur de saisie : k.0019 (k = 0..19)
 04 LBL 00         ; boucle de saisie

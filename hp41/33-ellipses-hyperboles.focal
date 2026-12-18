@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   Placer d'abord les coefficients en registres (STO manuels, 1er pas de
 %%   l'organigramme) : a->R01  b''->R02  a'->R03  b'->R04  b->R05  a''->R06,
-%%   puis R/S (LBL "A") -> affiche δ, x0, y0, Δ, α, a, b, c, puis les
+%%   puis XEQ "ELLHYP" -> affiche δ, x0, y0, Δ, α, a, b, c, puis les
 %%   coordonnées (x,y) des 2 foyers, des 4 sommets et de 18 points de la
 %%   courbe (PSE). Flag 0 armé = hyperbole (δ<0), clair = ellipse.
 %%
@@ -17,7 +17,7 @@
 %%    à chaque XEQ 06 la pile doit contenir X=abscisse, Y=ordonnée du point)
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S) — R01..R06 préchargés
+01 LBL "ELLHYP"        ; point d'entrée (XEQ "ELLHYP") — R01..R06 préchargés
 02 DEG            ; angles en degrés
 03 CF 00          ; indicateur 0 : clair par défaut (ellipse)
 04 RCL 01

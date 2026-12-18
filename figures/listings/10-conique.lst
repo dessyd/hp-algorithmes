@@ -1,0 +1,76 @@
+%% ===========================================================================
+%% Chapitre 10 --- Dessin d'une conique
+%% A x² + B x y + C y² + D x + E y + F = 0
+%% Pour un x donné :  a = A x² + D x + F,  b = B x + E.
+%%   si C <> 0 : d = b² - 4 a C ;  y1 = (-b + sqrt d)/(2C), y2 = y1 - sqrt d/C
+%%   si C = 0  : y = -a/b
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   1) Saisir les coefficients (cf. organigramme "Mettez A..F dans R1..R6") :
+%%        A STO 01   B STO 02   C STO 03   D STO 04   E STO 05   F STO 06
+%%   2) Pour chaque x :  x XEQ "CONIQUE"  -> affiche y1 puis y2 (si C<>0), ou y (si C=0).
+%%   Exemple (cercle x²+y²-25=0, A=1 B=0 C=1 D=0 E=0 F=-25) :
+%%     1 STO 01 ... -25 STO 06, puis 3 XEQ "CONIQUE"  -> y1 = 4, y2 = -4.
+%%
+%% Registres : R01..R06 = A..F, R07 = a, R08 = b, R09 = d.
+%% Pile : X = x au lancement, puis résultat courant.
+%% ===========================================================================
+
+01 LBL "CONIQUE"        ; point d'entrée : X = x
+02 ENTER
+03 X²             ;                          ; (x², x)
+04 RCL 01         ;                          ; (A, x², x)
+05 *              ; X = A x²                 ; (Ax², x)
+06 X<>Y           ;                          ; (x, Ax²)
+07 RCL 04         ;                          ; (D, x, Ax²)
+08 *              ; X = D x                  ; (Dx, Ax²)
+09 +              ; X = A x² + D x = s       ; Y = x conservé
+10 RCL 06         ;                          ; (F, s, x)
+11 +              ; X = a = s + F            ; Y = x
+12 STO 07         ; R07 <- a
+13 RCL 02         ;                          ; (B, a, x)
+14 X<>Y           ;                          ; (a, B, x)
+15 RDN            ;                          ; (B, x)   (a est en R07)
+16 *              ; X = B x
+17 RCL 05         ;                          ; (E, Bx)
+18 +              ; X = b = B x + E
+19 STO 08         ; R08 <- b
+20 RCL 03         ; X = C
+21 X#0?           ; si C <> 0, saute le pas suivant
+22 GTO 01         ; C = 0 -> cas linéaire
+23 RCL 08         ; cas quadratique : d = b² - 4 a C
+24 X²             ; X = b²
+25 RCL 07         ;                          ; (a, b²)
+26 4
+27 *              ; X = 4a
+28 RCL 03         ;                          ; (C, 4a, b²)
+29 *              ; X = 4aC
+30 -              ; X = b² - 4aC = d
+31 STO 09         ; R09 <- d
+32 RCL 09
+33 SQRT           ; X = sqrt d               ; (sqrt d)
+34 RCL 08
+35 CHS            ; X = -b                   ; (-b, sqrt d)
+36 +              ; X = sqrt d - b
+37 RCL 03
+38 2
+39 *              ; X = 2C
+40 /              ; X = (sqrt d - b)/(2C) = y1
+41 PSE            ; montre y1 (pause)
+42 ENTER          ;                          ; (y1, y1)
+43 RCL 09
+44 SQRT           ;                          ; (sqrt d, y1, y1)
+45 RCL 03
+46 /              ; X = sqrt d / C           ; (sqrt d/C, y1)
+47 -              ; X = y1 - sqrt d/C = y2
+48 PSE            ; montre y2 (pause)
+49 GTO 02         ; -> fin
+50 LBL 01         ; cas linéaire (C = 0) : y = -a/b
+51 RCL 07
+52 CHS            ; X = -a
+53 RCL 08
+54 /              ; X = -a/b = y
+55 PSE            ; montre y (pause)
+56 LBL 02
+57 END            ; fin

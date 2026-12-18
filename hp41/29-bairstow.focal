@@ -13,8 +13,8 @@
 %% recommence ; n = 2 -> facteur x^2+a1*x+a2, n = 1 -> facteur x+a1.
 %%
 %% Utilisation :
-%%   n R/S (lance LBL "A"), puis a_1, a_2, ..., a_n au PROMPT (R/S ou ENTER
-%%   après chaque coefficient).  Ex. x^3-6x^2+11x-6 :  3 R/S, -6, 11, -6.
+%%   n XEQ "BAIRSTW", puis a_1, a_2, ..., a_n au PROMPT (R/S ou ENTER
+%%   après chaque coefficient).  Ex. x^3-6x^2+11x-6 :  3 XEQ "BAIRSTW", -6, 11, -6.
 %%   Sortie (PRX) : s, p du facteur x^2+s*x+p trouvé, puis division et
 %%   facteurs restants (x^2+a1*x+a2 si n=2, x+a1 si n=1).
 %%   Degré initial n > 2 et n <= 19 (coefficients a_i dans R01..R0n).
@@ -26,7 +26,7 @@
 %%   03 (récurrence), 04 (fin), 05 (division), 06/07 (facteurs restants).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A"), X = n
+01 LBL "BAIRSTW"        ; point d'entrée (XEQ "BAIRSTW"), X = n
 02 STO 00         ; R00 = n
 03 1
 04 STO 26         ; i = 1

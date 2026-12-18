@@ -9,15 +9,15 @@
 %% Utilisation :
 %%   1) Saisir les coefficients (cf. organigramme "Mettez A..F dans R1..R6") :
 %%        A STO 01   B STO 02   C STO 03   D STO 04   E STO 05   F STO 06
-%%   2) Pour chaque x :  x R/S  -> affiche y1 puis y2 (si C<>0), ou y (si C=0).
+%%   2) Pour chaque x :  x XEQ "CONIQUE"  -> affiche y1 puis y2 (si C<>0), ou y (si C=0).
 %%   Exemple (cercle x²+y²-25=0, A=1 B=0 C=1 D=0 E=0 F=-25) :
-%%     1 STO 01 ... -25 STO 06, puis 3 R/S  -> y1 = 4, y2 = -4.
+%%     1 STO 01 ... -25 STO 06, puis 3 XEQ "CONIQUE"  -> y1 = 4, y2 = -4.
 %%
 %% Registres : R01..R06 = A..F, R07 = a, R08 = b, R09 = d.
 %% Pile : X = x au lancement, puis résultat courant.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée : X = x
+01 LBL "CONIQUE"        ; point d'entrée : X = x
 02 ENTER
 03 X²             ;                          ; (x², x)
 04 RCL 01         ;                          ; (A, x², x)

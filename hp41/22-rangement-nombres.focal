@@ -5,11 +5,11 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   - Phase d'entrée : pour chaque nombre n, taper n puis R/S (LBL "A").
+%%   - Phase d'entrée : pour chaque nombre n, taper n puis XEQ "TRI".
 %%     (Au premier usage, mettre R00-R19 à 0 : 0 STO 00 ... 0 STO 19.)
 %%   - Phase de lecture : XEQ "B" → PRX des nombres dans l'ordre croissant,
 %%     puis PRX de C (nombre de nombres rangés).
-%%   Exemple : 5 R/S, 23 R/S, 105 R/S, 5 R/S (doublon ignoré), XEQ "B"
+%%   Exemple : 5 XEQ "TRI", 23 XEQ "TRI", 105 XEQ "TRI", 5 XEQ "TRI" (doublon ignoré), XEQ "B"
 %%     → affiche 5, 23, 105, puis C = 3.
 %%
 %% Registres : R00-R19 = s_i (i = 0..19,adressage indirect via R20),
@@ -17,7 +17,7 @@
 %%   R21 = D (j), R22 = E, R23 = C (compteur), R24 = z (2^-j, scratch).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée : ajout d'un nombre n (X = n, R/S)
+01 LBL "TRI"        ; point d'entrée : ajout d'un nombre n (X = n, XEQ "TRI")
 02 10             ; X = 10, Y = n
 03 ÷              ; X = n/10
 04 INT            ; X = i = ENT(n/10)   (LASTX <- n/10)
@@ -44,7 +44,7 @@
 25 GTO 00
 26 RCL 24         ; sinon s_i += z  (n n'apparaissait pas encore)
 27 ST+ IND 20
-28 LBL 00         ; fin de l'ajout (attend le n suivant par R/S)
+28 LBL 00         ; fin de l'ajout (attend le n suivant par XEQ "TRI")
 29 END
 30 LBL "B"        ; lecture : montre la liste dans l'ordre croissant
 31 0 STO 20       ; i = 0 (I)

@@ -1,0 +1,55 @@
+%% ===========================================================================
+%% LISTE DES NOMBRES PREMIERS à partir d'un nombre impair N >= 3
+%% Chapitre 05 du recueil. Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   N XEQ "PRIMES"   (pile : X=N, impair >= 3)
+%%   -> boucle infinie : affiche (PSE) chaque nombre premier >= N.
+%%      R/S interrompt la liste. Ex. N=3 -> 3 5 7 11 13 ...
+%%
+%% Principe : pour chaque impair N, on teste la divisibilité par
+%% d = 3, 5, 7, 9, ... tant que d^2 <= N ; si aucune division n'est
+%% exacte (FRAC(N/d) <> 0), N est premier et on l'affiche, puis on passe
+%% à N+2. Si N est divisible, on passe directement à N+2 sans l'afficher.
+%%
+%% Registres : R01=N, R02=d.
+%% Boucles : labels 00 (N suivant), 01 (d suivant), 02 (tests), 03 (q=N/d),
+%% 04 (affiche N).
+%% ===========================================================================
+
+01 LBL "PRIMES"        ; point d'entrée (XEQ "PRIMES") ; X=N (impair >= 3)
+02 2
+03 -              ; N-2                             (étape 1)
+04 STO 01         ; R01 = N-2                        (étape 2)
+05 LBL 00         ; --- étape 3 : N += 2 ---
+06 RCL 01
+07 2
+08 +
+09 STO 01         ; R01 = N
+10 1 STO 02       ; R02 = d = 1                      (étape 4)
+11 LBL 01         ; --- étape 5 : d += 2 ---
+12 RCL 02
+13 2
+14 +
+15 STO 02         ; R02 = d
+16 LBL 02         ; --- étape 6 : N < d^2 ? ---
+17 RCL 02
+18 X^2            ; X = d^2
+19 RCL 01         ; X = N, Y = d^2
+20 X<Y?           ; N < d^2 ?
+21 GTO 04         ;   oui -> étape 10 : N premier, on l'affiche
+22 GTO 03         ;   non -> q = N/d (étape 7)
+23 LBL 03         ; --- étape 7 : q = N/d entier ? ---
+24 RCL 01
+25 RCL 02
+26 /
+27 ENTER
+28 FRAC           ; X = partie fractionnaire de N/d
+29 X#0?           ; q non entier ?
+30 GTO 01         ;   oui -> d suivant (étape 9 -> 5)
+31 GTO 00         ;   non (q entier, N divisible) -> N suivant (étape 8 -> 3)
+32 LBL 04         ; --- étape 10 : montre N (pause) ---
+33 RCL 01
+34 PSE            ; affiche le nombre premier N
+35 GTO 00         ; étape 11 -> N suivant
+36 END            ; fin (boucle infinie ; END = sécurité)

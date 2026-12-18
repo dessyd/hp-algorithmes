@@ -7,8 +7,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Régler la calculatrice en degrés (DEG).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") : saisir a1, a2, b1, b2, c1, c2 (valeur puis R/S
-%%   à chaque fois ; ils vont dans R01..R06). Le calcul démarre ensuite.
+%%   XEQ "DEG2CX": saisir a1, a2, b1, b2, c1, c2 (valeur puis XEQ "DEG2CX"%%   à chaque fois ; ils vont dans R01..R06). Le calcul démarre ensuite.
 %%   Affichage : 3 pauses (PSE) puis la dernière composante reste dans X
 %%   à l'arrêt ; dans l'ordre :
 %%     (e1+m1)/2, (e2+m2)/2  = composantes de la 1re racine,
@@ -21,7 +20,7 @@
 %%   R13,R14 = 4F ; R90 = compteur de saisie ; R91..R94 = e, ε, f, φ.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "DEG2CX"        ; point d'entrée (XEQ "DEG2CX")
 02 1.0006
 03 STO 90         ; compteur de saisie : k.0006 (k = 1..6)
 04 LBL 00         ; boucle de saisie

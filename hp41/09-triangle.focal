@@ -5,15 +5,15 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   a ENTER^ b ENTER^ c R/S   (pile au lancement : X=c, Y=b, Z=a)
+%%   a ENTER^ b ENTER^ c XEQ "TRIANG"   (pile au lancement : X=c, Y=b, Z=a)
 %%   -> affiche A, puis B, puis C en boucle (PSE) ; R/S arrête.
-%%   Exemple : 3 ENTER^ 4 ENTER^ 5 R/S -> 36.87, 53.13, 90 (environ).
+%%   Exemple : 3 ENTER^ 4 ENTER^ 5 XEQ "TRIANG" -> 36.87, 53.13, 90 (environ).
 %%
 %% Registres : R00=a, R01=b, R02=c, R03=temporaire de la permutation.
 %% Pile : X = résultat de calcul courant.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée
+01 LBL "TRIANG"        ; point d'entrée
 02 STO 02         ; R02 <- c                 ; pile (c, b, a)
 03 RDN            ;                          ; (b, a)
 04 STO 01         ; R01 <- b                 ; (b, a)

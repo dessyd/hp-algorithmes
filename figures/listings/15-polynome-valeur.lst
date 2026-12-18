@@ -1,0 +1,60 @@
+%% ===========================================================================
+%% VALEUR NUMERIQUE D'UN POLYNOME P(x) = a_n x^n + ... + a_1 x + a_0
+%% (méthode de Horner : P(x) = (...(a_n x + a_{n-1})x + ... + a_1)x + a_0).
+%% Chapitre 15 du recueil << Guide pratique de programmation >> (p. 16).
+%% Cible : HP-41C/CV/CX (FOCAL).
+%%
+%% Utilisation :
+%%   XEQ "POLVAL":
+%%     1) entrez le degré n, XEQ "POLVAL"            -> n dans R91
+%%     2) entrez a0, a1, ..., an (valeur puis R/S à chaque fois) -> R00..Rn
+%%     3) entrez x, XEQ "POLVAL"                     -> P(x) est imprimé (PRX)
+%%                                            et reste dans X
+%%   Nouvelle valeur de x sans ressaisir les coefficients :
+%%     XEQ "B" (touche B), entrez x, XEQ "POLVAL"      -> P(x) dans X
+%%   Domaine : n >= 1 (le cas n = 0 n'est pas prévu, comme dans le texte).
+%%
+%% Registres : R00..Rn = a0..an, R91 = n, R92 = compteur (saisie, puis i).
+%%   (n <= 90 pour ne pas écraser R91/R92.)
+%% Pile : la boucle de Horner garde A dans X et x dans Y, Z, T :
+%%   invariant au label LBL 02 : X = A, Y = Z = T = x.
+%% ===========================================================================
+
+01 LBL "POLVAL"        ; point d'entrée (XEQ "POLVAL")
+02 STOP           ; entrez le degré n, R/S
+03 STO 91         ; n -> R91
+04 100000
+05 /
+06 STO 92         ; compteur de saisie = 0.000n (k = 0..n)
+07 LBL 00         ; boucle de saisie des coefficients
+08 STOP           ; entrez a_k, R/S
+09 RCL 92
+10 INT
+11 STO IND X      ; a_k -> R(k)   (R00..Rn)
+12 ISG 92         ; k++ ; saute la ligne suivante si k > n
+13 GTO 00         ; boucle de saisie (sautée quand k = n+1)
+14 GTO 01         ; saisie terminée
+15 LBL 01
+16 LBL "B"        ; pas pol:x : nouvelle valeur de x
+17 RCL 91
+18 1
+19 -
+20 STO 92         ; i = n-1 -> R92
+21 STOP           ; entrez x, R/S
+22 ENTER
+23 ENTER          ; X = x, Y = x, Z = x, T = x
+24 RCL IND 91     ; X = a_n = A, Y = x, Z = x, T = x
+25 LBL 02         ; boucle de Horner : X = A, Y = Z = T = x
+26 *              ; X = A*x, Y = x, Z = x, T = x
+27 RCL IND 92     ; X = a_i
+28 +              ; X = A*x + a_i, Y = x, Z = x, T = x
+29 RCL 92
+30 1
+31 -
+32 STO 92         ; i--
+33 RCL 92
+34 X<0?           ; si i < 0 : saute GTO 02 (fin de boucle)
+35 GTO 02         ; boucle (i de n-1 à 0)
+36 LBL 03
+37 PRX            ; P(x) = A dans X
+38 END            ; fin (sert de RTN)

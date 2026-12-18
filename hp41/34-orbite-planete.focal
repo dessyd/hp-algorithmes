@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL). Mode RAD (équation de Kepler en radians).
 %%
 %% Utilisation :
-%%   a ENTER^ e ENTER^ T ENTER^ τ R/S   (demi-grand axe a, excentricité e,
+%%   a ENTER^ e ENTER^ T ENTER^ τ XEQ "ORBITE"   (demi-grand axe a, excentricité e,
 %%   période T, instant du périhélie τ)
 %%   puis boucle « T ? » PROMPT : t choisi (t < 0 = fin)
 %%   -> affiche u (anomalie vraie), r (rayon), v (vitesse) pour chaque t.
@@ -18,7 +18,7 @@
 %%   tan(u/2)=K tan(E/2), r=a(1-e cosE), v²=μ(2/r - 1/a).
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S)
+01 LBL "ORBITE"        ; point d'entrée (XEQ "ORBITE")
 02 RAD            ; radians (équation de Kepler)
 03 STO 04         ; X=τ -> R04          (pile : X=τ Y=T Z=e T=a)
 04 RDN

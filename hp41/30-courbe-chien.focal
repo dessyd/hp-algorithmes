@@ -4,7 +4,7 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   a ENTER^ b ENTER^ k ENTER^ q R/S   (a < b ; lièvre parti de (k,q) vers le
+%%   a ENTER^ b ENTER^ k ENTER^ q XEQ "CHIEN"   (a < b ; lièvre parti de (k,q) vers le
 %%   Nord à la vitesse a, chien parti de l'origine à la vitesse b)
 %%   -> affiche Ymax (point de capture), puis boucle sur x :
 %%      « X ? » PROMPT -> x choisi -> affiche y, Y, t (PSE) ; x < 0 = fin.
@@ -20,7 +20,7 @@
 %%   X=E^(-m), z=(X^2-1)/(2X), Y=y+z*E*K, t=(Y-q)/a.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "CHIEN"        ; point d'entrée (XEQ "CHIEN")
 02 STO 03         ; X=q -> R03            (pile : X=q Y=k Z=b T=a)
 03 RDN            ; X=k
 04 STO 02         ; R02=k

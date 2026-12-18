@@ -5,13 +5,13 @@
 %% Cible : HP-41C/CV/CX (FOCAL).
 %%
 %% Utilisation :
-%%   R/S (lance LBL "A") :
-%%     1) entrez le degré n, R/S            -> n dans R91
+%%   XEQ "POLVAL":
+%%     1) entrez le degré n, XEQ "POLVAL"            -> n dans R91
 %%     2) entrez a0, a1, ..., an (valeur puis R/S à chaque fois) -> R00..Rn
-%%     3) entrez x, R/S                     -> P(x) est imprimé (PRX)
+%%     3) entrez x, XEQ "POLVAL"                     -> P(x) est imprimé (PRX)
 %%                                            et reste dans X
 %%   Nouvelle valeur de x sans ressaisir les coefficients :
-%%     XEQ "B" (touche B), entrez x, R/S      -> P(x) dans X
+%%     XEQ "B" (touche B), entrez x, XEQ "POLVAL"      -> P(x) dans X
 %%   Domaine : n >= 1 (le cas n = 0 n'est pas prévu, comme dans le texte).
 %%
 %% Registres : R00..Rn = a0..an, R91 = n, R92 = compteur (saisie, puis i).
@@ -20,7 +20,7 @@
 %%   invariant au label LBL 02 : X = A, Y = Z = T = x.
 %% ===========================================================================
 
-01 LBL "A"        ; point d'entrée (R/S lance LBL "A")
+01 LBL "POLVAL"        ; point d'entrée (XEQ "POLVAL")
 02 STOP           ; entrez le degré n, R/S
 03 STO 91         ; n -> R91
 04 100000
