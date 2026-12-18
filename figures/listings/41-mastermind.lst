@@ -114,5 +114,5 @@
 95 X#0?
 96 GTO 04         ; Y$\neq$0 -> reste suivant
 97 RCL 08
-98 PRX            ; affiche P = r.g
+98 VIEW X            ; affiche P = r.g
 99 END

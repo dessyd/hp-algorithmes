@@ -5,7 +5,7 @@
 %%
 %% Utilisation :
 %%   a ENTER^ b ENTER^ n XEQ "INTEG"   (pile : X=n, Y=b, Z=a)
-%%   Résultat : I dans X, imprimé par PRX.
+%%   Résultat : I dans X, affiché par VIEW X.
 %%
 %% Sous-routine f : LBL 03 en tête du programme, X = x $\rightarrow$ X = f(x).
 %%   *** Exemple fourni : f(x) = SIN x --- remplacer le corps de LBL 03 ***
@@ -80,5 +80,5 @@
 62 GTO 00         ; $\rightarrow$ int:boucle
 63 LBL 01         ; pas 12 (int:fin)
 64 RCL 05         ; montre I
-65 PRX
+65 VIEW X
 66 END            ; fin (sert de RTN)

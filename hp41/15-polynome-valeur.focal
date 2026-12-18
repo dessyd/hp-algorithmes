@@ -8,7 +8,7 @@
 %%   XEQ "POLVAL":
 %%     1) entrez le degré n, XEQ "POLVAL"            -> n dans R91
 %%     2) entrez a0, a1, ..., an (valeur puis R/S à chaque fois) -> R00..Rn
-%%     3) entrez x, XEQ "POLVAL"                     -> P(x) est imprimé (PRX)
+%%     3) entrez x, XEQ "POLVAL"                     -> P(x) est affiché (VIEW X)
 %%                                            et reste dans X
 %%   Nouvelle valeur de x sans ressaisir les coefficients :
 %%     XEQ "B" (touche B), entrez x, XEQ "POLVAL"      -> P(x) dans X
@@ -56,5 +56,5 @@
 34 X<0?           ; si i < 0 : saute GTO 02 (fin de boucle)
 35 GTO 02         ; boucle (i de n-1 à 0)
 36 LBL 03
-37 PRX            ; P(x) = A dans X
+37 VIEW X            ; P(x) = A dans X
 38 END            ; fin (sert de RTN)

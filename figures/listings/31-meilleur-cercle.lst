@@ -248,5 +248,5 @@
 228 +             ; X = det_c
 229 RCL 15
 230 /
-231 PRX           ; affiche c = det_c/det
+231 VIEW X           ; affiche c = det_c/det
 232 END

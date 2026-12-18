@@ -23,7 +23,9 @@ Conventions clés :
   RCL 00-15 = 20-2F ; STO 00-15 = 30-3F ; sinon RCL/STO/ST±*/ISG/DSE nn = 90/91/92/93/94/95/96/97 nn
   (IND = +0x80 ; IND X = F3) ; FIX/SCI/ENG/TONE n = 9C/9D/9E/9F n ; SF/CF/FS?C/FC?C/FS?/FC? n = A8..AD n
   littéral : chiffre d -> 1d, '.' -> 1A, 'E' -> 1B, '-' -> 1C, fin 00  (ex. 12.5 -> 11 12 1A 15 00)
-  chaîne "s" = F<n> <cars> ; END = C0 00 0D ; PRX = A7 54 (XROM 29,20) ; X>=Y? = A2 60, X>=0? = A2 5F
+  chaîne "s" = F<n> <cars> ; END = C0 00 0D ; VIEW X = 98 73 (affichage sans
+  imprimante) ; PRX = A7 54 (XROM 29,20, exige l'imprimante sinon NONEXISTENT)
+  ; X>=Y? = A2 60, X>=0? = A2 5F
 
 Code-barres (FocalMaster BarcodeGenerator.cs) : lignes de 13 octets de données
 + en-tête 3 octets [checksum, 0x10|numéro%16, (trailing<<4)|leading] ; checksum =
@@ -203,7 +205,7 @@ def split_statements(body: str):
                          key=len, reverse=True):
             if rest == mn or rest.startswith(mn + " ") or rest.startswith(mn + "\t"):
                 # consommer le mnémonique + son paramètre éventuel
-                m2 = re.match(re.escape(mn) + r'(?:\s+("[^"]*"|IND\s+\w+|\d+))?', rest)
+                m2 = re.match(re.escape(mn) + r'(?:\s+("[^"]*"|IND\s+\w+|[XYZTL]|\d+))?', rest)
                 stmts.append(m2.group(0).strip())
                 rest = rest[m2.end():].strip()
                 break

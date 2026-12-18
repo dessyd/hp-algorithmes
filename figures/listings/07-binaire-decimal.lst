@@ -8,7 +8,7 @@
 %%
 %% Utilisation :
 %%   N ENTER^ B ENTER^ A XEQ "BIN2DEC"     (pile au lancement : X=A, Y=B, Z=N)
-%%     de 10 vers 2 : A=10, B=2   ex. 149 ENTER^ 2 ENTER^ 10 XEQ "BIN2DEC"%%     de 2 vers 10 : A=2,  B=10  ex. 10010101 ENTER^ 10 ENTER^ 2 XEQ "BIN2DEC"%%   Résultat n (nombre converti) dans X, imprimé par PRX.
+%%     de 10 vers 2 : A=10, B=2   ex. 149 ENTER^ 2 ENTER^ 10 XEQ "BIN2DEC"%%     de 2 vers 10 : A=2,  B=10  ex. 10010101 ENTER^ 10 ENTER^ 2 XEQ "BIN2DEC"%%   Résultat n (nombre converti) dans X, affiché par VIEW X.
 %%   Exemples : 149 -> 10010101   et   10010101 -> 149.
 %%
 %% Registres : R00=A, R01=B, R02=compteur i (format ISG i.99901 :
@@ -49,5 +49,5 @@
 31 X#0?           ; si q # 0 (vrai) -> boucle, sinon on sort
 32 GTO 00         ; q <> 0 -> reboucle
 33 RCL 03         ; X = n
-34 PRX            ; imprime n (nombre converti)
+34 VIEW X            ; affiche n (nombre converti)
 35 END            ; fin

@@ -106,5 +106,5 @@
 89 +
 90 X<>Y
 91 -              ; X = P = 28 + d - w
-92 PRX            ; affiche P (jour de mars, ou P-31 = avril si P>31)
+92 VIEW X            ; affiche P (jour de mars, ou P-31 = avril si P>31)
 93 END

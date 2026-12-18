@@ -5,7 +5,7 @@
 %% Utilisation :
 %%   N XEQ "DECOMP"   (pile : X=N, naturel)
 %%   -> affiche chaque facteur premier d (PSE) au fur et à mesure, puis
-%%      imprime le dernier facteur N restant (PRX) et s'arrête.
+%%      affiche le dernier facteur N restant (VIEW X) et s'arrête.
 %%      Ex. N=84 -> 2 2 3 7 ;  N=97 -> 97.
 %%
 %% Principe : on divise N successivement par d = 2, 3, 5, 7, 9, ... tant que
@@ -60,5 +60,5 @@
 38 GTO 03         ; retour à l'étape 8 (même d)
 39 LBL 05         ; --- étape 13 : montre N et arrêt ---
 40 RCL 01
-41 PRX            ; imprime le dernier facteur (N premier)
+41 VIEW X            ; affiche le dernier facteur (N premier)
 42 END            ; fin

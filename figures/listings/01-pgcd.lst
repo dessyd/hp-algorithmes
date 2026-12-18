@@ -10,7 +10,7 @@
 %%
 %% Utilisation :
 %%   a ENTER^ b XEQ "PGCD"   (pile : X=b, Y=a)
-%%   Résultat D = PGCD(a,b) dans X, imprimé par PRX.
+%%   Résultat D = PGCD(a,b) dans X, affiché par VIEW X.
 %%
 %% Principe : MOD calcule Y mod X. Boucle sur la pile :
 %%   (X=b, Y=a) -> MOD donne r = a mod b -> on reconstruit (X=r, Y=b)
@@ -26,5 +26,5 @@
 07 X#0?           ; si r <> 0 :
 08 GTO 00         ;   boucle
 09 X<>Y           ; X = b = D
-10 PRX            ; imprime D
+10 VIEW X            ; affiche D
 11 END            ; fin (sert de RTN)

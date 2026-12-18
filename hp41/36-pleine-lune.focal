@@ -225,5 +225,5 @@
 206 RCL 00
 207 RCL 03
 208 +
-209 PRX           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
+209 VIEW X           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
 210 END

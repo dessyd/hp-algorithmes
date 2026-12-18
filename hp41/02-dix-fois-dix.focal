@@ -4,7 +4,7 @@
 %%
 %% Utilisation :
 %%   A ENTER^ B XEQ "DIX*DIX"   (pile : X=B, Y=A ; A et B < 10^10)
-%%   -> affiche R (partie haute, PSE) puis imprime S (partie basse, PRX) ;
+%%   -> affiche R (partie haute, PSE) puis affiche S (partie basse, VIEW X) ;
 %%      le produit vaut A*B = 10^10 * R + S.
 %%
 %% Principe : on écrit A = 10^5*a1 + a0 et B = 10^5*b1 + b0 (a0, b0 < 10^5).
@@ -84,5 +84,5 @@
 64 *              ; X = 10^5*q0
 65 RCL 05
 66 +              ; X = S = 10^5*q0 + p0
-67 PRX            ; imprime S (partie basse)
+67 VIEW X            ; affiche S (partie basse)
 68 END            ; fin

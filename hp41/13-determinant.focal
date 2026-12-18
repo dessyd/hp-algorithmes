@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   XEQ "DETERM": saisir les 16 éléments a1..a16 un par un
 %%   (tapez chaque valeur puis R/S ; elle est stockée dans R01..R16).
-%%   Le calcul démarre ensuite : le déterminant est imprimé (PRX) et
+%%   Le calcul démarre ensuite : le déterminant est affiché (VIEW X) et
 %%   reste dans X.
 %%   Ordre 3 : remplacer une rangée par 1, 0, 0, 0 avant la saisie.
 %%
@@ -149,5 +149,5 @@
 133 *
 134 STO 00        ; a0 <- a0*a16 = déterminant
 135 RCL 00
-136 PRX           ; imprime le déterminant
+136 VIEW X           ; affiche le déterminant
 137 END           ; fin (sert de RTN)

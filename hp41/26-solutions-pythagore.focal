@@ -8,8 +8,8 @@
 %% c = p^2+q^2, où p > q, p+q impair et PGCD(p,q) = 1.
 %%
 %% Utilisation :
-%%   XEQ "PYTH2": la boucle infinie imprime les triplets
-%%   x = a*c, y = b*c, z = a*b (par PRX) ; R/S interrompt la liste.
+%%   XEQ "PYTH2": la boucle infinie affiche les triplets
+%%   x = a*c, y = b*c, z = a*b (par VIEW X) ; R/S interrompt la liste.
 %%   Premier triplet : p=2, q=1 -> a=3, b=4, c=5 -> x=15, y=20, z=12.
 %%
 %% Registres : R01=p, R02=q, R03=a, R04=b, R05=c.
@@ -77,14 +77,14 @@
 58 RCL 03
 59 RCL 05
 60 *
-61 PRX            ; x = a*c
+61 VIEW X            ; x = a*c
 62 RCL 04
 63 RCL 05
 64 *
-65 PRX            ; y = b*c
+65 VIEW X            ; y = b*c
 66 RCL 03
 67 RCL 04
 68 *
-69 PRX            ; z = a*b
+69 VIEW X            ; z = a*b
 70 GTO 01         ; q suivant
 71 END            ; fin (sert de RTN)

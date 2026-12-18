@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   1) Effacer R01-R04 (0 STO 01 ... 0 STO 04).
 %%   2) Entrer les 2 données connues : ex. e STO 01 et t STO 03.
-%%   3) XEQ "CINEM" $\rightarrow$ PRX de e, v, t, a (R01, R02, R03, R04).
+%%   3) XEQ "CINEM" $\rightarrow$ VIEW X de e, v, t, a (R01, R02, R03, R04).
 %%   Le code 4$\cdot$[e$\neq$0] + 2$\cdot$[v$\neq$0] + 1$\cdot$[t$\neq$0] choisit le sous-programme 1..6
 %%   (GTO IND 00) ; a (R04) n'est pas testé : avec exactement 2 données,
 %%   les codes 1, 2, 4 correspondent aux cas où a est une donnée.
@@ -110,11 +110,11 @@
 90 RTN
 91 LBL 12         ; pas 10 (mru:fin) : montre e, v, t, a
 92 RCL 01
-93 PRX
+93 VIEW X
 94 RCL 02
-95 PRX
+95 VIEW X
 96 RCL 03
-97 PRX
+97 VIEW X
 98 RCL 04
-99 PRX
+99 VIEW X
 100 END           ; fin (sert de RTN)

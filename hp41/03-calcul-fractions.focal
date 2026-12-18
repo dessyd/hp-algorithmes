@@ -6,8 +6,8 @@
 %%   a ENTER^ b ENTER^ c ENTER^ d XEQ "FRC"   (pile : X=d, Y=c, Z=b, T=a ; b,d <> 0)
 %%   XEQ "FRC": SOMME    a/b + c/d
 %%   XEQ "FRC*"            : PRODUIT  a/b * c/d
-%%   -> affiche t/D (numérateur simplifié, PSE) puis imprime n/D
-%%      (dénominateur simplifié, PRX).
+%%   -> affiche t/D (numérateur simplifié, PSE) puis affiche n/D
+%%      (dénominateur simplifié, VIEW X).
 %%   La soustraction et la division se ramènent à une addition et une
 %%   multiplication (changer le signe de c ou inverser c/d).
 %%
@@ -74,5 +74,5 @@
 52 RCL 06
 53 RCL 07
 54 /              ; X = n/D
-55 PRX            ; imprime le dénominateur simplifié
+55 VIEW X            ; affiche le dénominateur simplifié
 56 END            ; fin

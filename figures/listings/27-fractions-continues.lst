@@ -13,7 +13,7 @@
 %%
 %% Utilisation :
 %%   r XEQ "FRCONT"   (ex. 3.141592654 R/S pour pi)
-%%   A chaque itération, PRX imprime a_i, t_i, n_i, f_i.
+%%   A chaque itération, VIEW X affiche a_i, t_i, n_i, f_i.
 %%   Pour pi : 3/1, 22/7, 333/106, 355/113, 103993/33102, ...
 %%
 %% Registres : R01=t_{i-2}, R02=t_{i-1}, R03=n_{i-2}, R04=n_{i-1},
@@ -36,7 +36,7 @@
 13 RCL 05
 14 INT
 15 STO 07         ; a_i = INT(r)
-16 PRX            ; imprime a_i
+16 VIEW X            ; affiche a_i
 17 RCL 01
 18 RCL 07
 19 RCL 02
@@ -48,7 +48,7 @@
 25 RCL 08
 26 STO 02         ; t_{i-1} <- t_i
 27 RCL 08
-28 PRX            ; imprime t_i
+28 VIEW X            ; affiche t_i
 29 RCL 03
 30 RCL 07
 31 RCL 04
@@ -60,7 +60,7 @@
 37 RCL 08
 38 STO 04         ; n_{i-1} <- n_i
 39 RCL 08
-40 PRX            ; imprime n_i
+40 VIEW X            ; affiche n_i
 41 RCL 06
 42 RCL 02
 43 RCL 04
@@ -68,7 +68,7 @@
 45 -
 46 STO 09         ; f_i = R - t_i/n_i
 47 RCL 09
-48 PRX            ; imprime f_i
+48 VIEW X            ; affiche f_i
 49 RCL 09
 50 ABS
 51 0.000000003    ; X = 3*10^-9, Y = |f_i|

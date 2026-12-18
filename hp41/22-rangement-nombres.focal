@@ -7,8 +7,8 @@
 %% Utilisation :
 %%   - Phase d'entrée : pour chaque nombre n, taper n puis XEQ "TRI".
 %%     (Au premier usage, mettre R00-R19 à 0 : 0 STO 00 ... 0 STO 19.)
-%%   - Phase de lecture : XEQ "B" → PRX des nombres dans l'ordre croissant,
-%%     puis PRX de C (nombre de nombres rangés).
+%%   - Phase de lecture : XEQ "B" → VIEW X des nombres dans l'ordre croissant,
+%%     puis VIEW X de C (nombre de nombres rangés).
 %%   Exemple : 5 XEQ "TRI", 23 XEQ "TRI", 105 XEQ "TRI", 5 XEQ "TRI" (doublon ignoré), XEQ "B"
 %%     → affiche 5, 23, 105, puis C = 3.
 %%
@@ -70,7 +70,7 @@
 51 ×
 52 RCL 21
 53 +
-54 PRX
+54 VIEW X
 55 1 ST+ 23       ; C += 1
 56 LBL 02         ; rang:compte
 57 RCL 22         ; X = E
@@ -85,5 +85,5 @@
 66 X>Y?           ; 20 > i  ⇔  i < 20 : on ne saute pas
 67 GTO 00         ; → rang:lecture
 68 RCL 23         ; montre C
-69 PRX
+69 VIEW X
 70 END            ; fin (sert de RTN)

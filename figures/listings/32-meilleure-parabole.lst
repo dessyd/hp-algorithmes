@@ -236,5 +236,5 @@
 216 +
 217 RCL 15
 218 /
-219 PRX           ; affiche c
+219 VIEW X           ; affiche c
 220 END

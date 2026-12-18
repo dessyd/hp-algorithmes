@@ -11,8 +11,8 @@
 %%     ci-dessus (C lu dans R01).
 %%
 %% Utilisation :
-%%   A  XEQ "EULER"  : calcule C (n = 10) -> C dans X (et R01), PRX.
-%%   n XEQ "EULER" puis B (XEQ "B") : S_n dans X, PRX.  Ex. 100 B -> 5.187377518.
+%%   A  XEQ "EULER"  : calcule C (n = 10) -> C dans X (et R01), VIEW X.
+%%   n XEQ "EULER" puis B (XEQ "B") : S_n dans X, VIEW X.  Ex. 100 B -> 5.187377518.
 %%
 %% Registres : R00=i (compteur), R01=C, R02=n.
 %% Boucle : label numérique 00 (somme harmonique), 03 (sortie commune).
@@ -111,5 +111,5 @@
 91 1/X
 92 -              ; X = S_n
 93 LBL 03         ; --- sortie commune ---
-94 PRX            ; imprime X (C ou S_n)
+94 VIEW X            ; affiche X (C ou S_n)
 95 END            ; fin (sert de RTN)

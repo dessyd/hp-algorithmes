@@ -4,7 +4,7 @@
 %%
 %% Utilisation :
 %%   XEQ "NBRE-E", aucun argument.
-%%   Sortie : PRX de S (= 2718281828) puis PRX de s (= 45904512),
+%%   Sortie : VIEW X de S (= 2718281828) puis VIEW X de s (= 45904512),
 %%   soit e ≈ 2,71828182845904512  (S·10^8 + s = e·10^17).
 %%
 %% Registres (5 variables persistantes, d'où STO/RCL inévitables ici) :
@@ -66,7 +66,7 @@
 48 X<Y?           ; si 1 < T+t (T+t > 1) on ne saute pas :
 49 GTO 00         ;   → boucle (pas 10)
 50 RCL 01         ; pas 11 (exp:fin) : montre S
-51 PRX            ;   S = 2718281828
+51 VIEW X            ;   S = 2718281828
 52 RCL 02         ; montre s
-53 PRX            ;   s = 45904512
+53 VIEW X            ;   s = 45904512
 54 END            ; fin (sert de RTN)

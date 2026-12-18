@@ -89,8 +89,10 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
   (table 2-1 « HP-41C Byte Table » ; LBL 00-14 = `01`-`0F`, RCL/STO 00-15 =
   `20`-`3F`, GTO 00-14 = `B1`-`BF`, `AE` = GTO IND, `CF` = LBL 15-99,
   `D0 00 nn` = GTO 15-99, `E0 00 nn` = XEQ nn, `C0 .. F<len> ..` = labels
-  globaux, `1D`/`1E` = GTO/XEQ alpha, `F0`-`FF` = chaînes, PRX = `A7 54` =
-  XROM 29,20, END = `C0 00 0D` en mémoire).
+  globaux, `1D`/`1E` = GTO/XEQ alpha, `F0`-`FF` = chaînes, VIEW X = `98 73`
+  (affichage sans imprimante — utilisé par tous les programmes à la place de
+  PRX = `A7 54` = XROM 29,20, qui exige l'imprimante sinon NONEXISTENT),
+  END = `C0 00 0D` en mémoire).
 - **Codes-barres** : manuel HP faisant autorité — *Creating Your Own HP-41
   Bar Code Manual* (82153-90019, mars 1981) :
   [literature.hpcalc.org/community/hp41-createbarcode.pdf](https://literature.hpcalc.org/community/hp41-createbarcode.pdf).

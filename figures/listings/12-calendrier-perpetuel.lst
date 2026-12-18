@@ -10,7 +10,7 @@
 %%
 %% Utilisation :
 %%   j ENTER^ m ENTER^ a XEQ "CALEND"   (pile au lancement : X=a, Y=m, Z=j)
-%%   -> D dans X, imprimé par PRX.
+%%   -> D dans X, affiché par VIEW X.
 %%   Exemples : 14 ENTER^ 7 ENTER^ 1789 XEQ "CALEND" -> 2 (mardi)
 %%              1 ENTER^ 1 ENTER^ 2000 XEQ "CALEND"  -> 6 (samedi)
 %%              4 ENTER^ 10 ENTER^ 1582 XEQ "CALEND" -> 4 (jeudi, Julien)
@@ -112,6 +112,6 @@
 91 ENTER
 92 7
 93 MOD            ; X = D = b mod 7
-94 PRX            ; imprime D (jour de la semaine)
+94 VIEW X            ; affiche D (jour de la semaine)
 95 LBL 05
 96 END            ; fin

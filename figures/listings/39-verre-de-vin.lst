@@ -58,7 +58,7 @@
 41 /              ; X = a h r / ((a+2r)(a-r))
 42 STO 06         ; R06 = Rm
 43 RCL 06
-44 PRX            ; affiche Rm
+44 VIEW X            ; affiche Rm
 45 RCL 06
 46 XEQ 00         ; volume pour R=Rm -> affiche Im
 47 LBL 01         ; vin:choix --- boucle sur R

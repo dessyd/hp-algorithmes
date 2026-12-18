@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   n ENTER^ m ENTER^ s XEQ "ALEA"   (pile : X=s seed, Y=m, Z=n)
 %%   avec m $\leq$ 9 (chiffres de 1 à m) et n $\leq$ 10 (N tient en 10 chiffres).
-%%   Résultat : N dans X, imprimé par PRX.
+%%   Résultat : N dans X, affiché par VIEW X.
 %%
 %% Registres : R01=n, R02=m, R03=s (seed), R04=N, R05=i (compteur).
 %% ===========================================================================
@@ -49,5 +49,5 @@
 36 X#Y?           ; X = n, Y = i ; si n = i on saute le GTO
 37 GTO 00
 38 RCL 04         ; pas 10 : N est en R04, on le montre
-39 PRX
+39 VIEW X
 40 END            ; fin (sert de RTN)

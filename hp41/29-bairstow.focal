@@ -15,7 +15,7 @@
 %% Utilisation :
 %%   n XEQ "BAIRSTW", puis a_1, a_2, ..., a_n au PROMPT (R/S ou ENTER
 %%   après chaque coefficient).  Ex. x^3-6x^2+11x-6 :  3 XEQ "BAIRSTW", -6, 11, -6.
-%%   Sortie (PRX) : s, p du facteur x^2+s*x+p trouvé, puis division et
+%%   Sortie (VIEW X) : s, p du facteur x^2+s*x+p trouvé, puis division et
 %%   facteurs restants (x^2+a1*x+a2 si n=2, x+a1 si n=1).
 %%   Degré initial n > 2 et n <= 19 (coefficients a_i dans R01..R0n).
 %%
@@ -188,9 +188,9 @@
 160 GTO 02         ;   oui -> itération suivante
 161 LBL 04         ; --- fin : on montre s et p ---
 162 RCL 20
-163 PRX            ; imprime s
+163 VIEW X            ; affiche s
 164 RCL 21
-165 PRX            ; imprime p (facteur x^2 + s*x + p)
+165 VIEW X            ; affiche p (facteur x^2 + s*x + p)
 166 1
 167 STO 22         ; RC = b_0 = 1
 168 0
@@ -236,12 +236,12 @@
 208 X=Y?           ; n = 2 ?
 209 GTO 06         ;   oui -> a1, a2
 210 RCL 01
-211 PRX            ; n = 1 : a1 (facteur x + a1)
+211 VIEW X            ; n = 1 : a1 (facteur x + a1)
 212 GTO 07
 213 LBL 06         ; --- n = 2 : facteur x^2 + a1*x + a2 ---
 214 RCL 01
-215 PRX            ; a1
+215 VIEW X            ; a1
 216 RCL 02
-217 PRX            ; a2
+217 VIEW X            ; a2
 218 LBL 07
 219 END            ; fin (sert de RTN)

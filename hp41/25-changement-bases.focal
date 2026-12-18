@@ -14,8 +14,8 @@
 %%
 %% Utilisation :
 %%   N ENTER^ g1 ENTER^ g2 XEQ "BASES"     (pile : X=g2, Y=g1, Z=N)
-%%   Résultat : N' (écrit en base g2, groupes de G2 chiffres) dans X, imprimé
-%%   par PRX.  Ex. : 12041144 ENTER^ 7 ENTER^ 16 XEQ "BASES".
+%%   Résultat : N' (écrit en base g2, groupes de G2 chiffres) dans X, affiché
+%%   par VIEW X.  Ex. : 12041144 ENTER^ 7 ENTER^ 16 XEQ "BASES".
 %%
 %% Registres : R00=G2, R01=g1, R02=G1, R03=m (facteur de boucle), R04=g2.
 %% Boucles : labels numériques 00 (phase 1), 01/02/03 (phase 2 et fin).
@@ -101,5 +101,5 @@
 78 GTO 02         ; boucle phase 2
 79 LBL 03         ; --- fin : X = 0, Y = N' ---
 80 X<>Y           ; X = N'
-81 PRX            ; imprime N'
+81 VIEW X            ; affiche N'
 82 END            ; fin (sert de RTN)
