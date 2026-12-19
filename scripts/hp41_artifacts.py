@@ -307,10 +307,12 @@ def decode(raw: bytes):
             continue
         if 0x10 <= b <= 0x1C:                                         # littéral numérique
             j = i
-            while j < n and raw[j] != 0x00:
+            while j < n and 0x10 <= raw[j] <= 0x1C:   # terminé par un non-chiffre
                 j += 1
-            stmts.append(raw[i:j + 1])
-            i = j + 1
+            if j < n and raw[j] == 0x00:             # ou par un 00 explicite
+                j += 1
+            stmts.append(raw[i:j])
+            i = j
             continue
         stmts.append(bytes([b]))                                       # op 1 octet
         i += 1
@@ -531,6 +533,18 @@ def main():
         statements = parse_focal(focal)
         if not statements or statements[-1] != bytes(END):
             statements.append(bytes(END))   # comme prog41bar : END toujours présent
+        # Optimisation « sans NOP » (comp41 de dessyd/lifutils) : le 0x00 de fin
+        # d'un littéral numérique est inutile si l'octet suivant n'est pas un
+        # chiffre (0x10-0x1C) — le CPU termine le nombre au premier non-chiffre.
+        # On ne le garde que devant un autre littéral numérique.
+        optimized = []
+        for k, st in enumerate(statements):
+            if st and 0x10 <= st[0] <= 0x1C and st[-1] == 0x00:
+                nxt = statements[k + 1] if k + 1 < len(statements) else b""
+                if not nxt or not (0x10 <= nxt[0] <= 0x1C):
+                    st = st[:-1]
+            optimized.append(st)
+        statements = optimized
         raw = b"".join(statements)
         # auto-vérification : le décodage doit redonner les mêmes instructions
         back = decode(raw)

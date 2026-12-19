@@ -93,6 +93,13 @@ l'émulateur [talent-factory/hp41-calculator-emulator](https://github.com/talent
   (affichage sans imprimante — utilisé par tous les programmes à la place de
   PRX = `A7 54` = XROM 29,20, qui exige l'imprimante sinon NONEXISTENT),
   END = `C0 00 0D` en mémoire).
+- **Optimisation « sans NOP »** : le `00` de fin d'un littéral numérique est
+  omis quand l'octet suivant n'est pas un chiffre (`0x10`-`0x1C`) — le CPU
+  termine le nombre au premier non-chiffre (optimisation de `comp41` dans
+  dessyd/lifutils, validée ici : `.raw` identiques octet par octet à `comp41`
+  sur les 22 programmes compilables par son dialecte, et codes-barres
+  identiques à `prog41bar` 41/41). Le `00` n'est conservé qu'entre deux
+  littéraux numériques consécutifs.
 - **Codes-barres** : manuel HP faisant autorité — *Creating Your Own HP-41
   Bar Code Manual* (82153-90019, mars 1981) :
   [literature.hpcalc.org/community/hp41-createbarcode.pdf](https://literature.hpcalc.org/community/hp41-createbarcode.pdf).
