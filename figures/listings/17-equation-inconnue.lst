@@ -6,8 +6,8 @@
 %%
 %% Utilisation :
 %%   L'utilisateur fournit deux sous-programmes :
-%%     LBL "F" : X = x -> X = f(x)    ex. f(x)=x^2-2 : LBL "F" X^2 2 - RTN
-%%     LBL "G" : X = x -> X = f'(x)   ex. f'(x)=2x   : LBL "G" 2 * RTN
+%%     LBL F : X = x -> X = f(x)     ex. f(x)=x^2-2 : LBL F X^2 2 - RTN
+%%     LBL G : X = x -> X = f'(x)    ex. f'(x)=2x   : LBL G 2 * RTN
 %%   XEQ "EQINC": entrez la valeur de départ x0, XEQ "EQINC".
 %%   Chaque itération calcule le nouveau x, l'affiche par une pause (PSE)
 %%   et reboucle. Pour arrêter : R/S pendant la pause fige le résultat
@@ -22,9 +22,9 @@
 03 LBL 00         ; une itération de Newton (pas eq:depart)
 04 STO 01         ; x -> R01
 05 RCL 01
-06 XEQ "F"        ; X = f(x), Y = x
+06 XEQ F          ; X = f(x), Y = x (alpha local : F clé dans le même programme)
 07 RCL 01
-08 XEQ "G"        ; X = f'(x), Y = f(x)
+08 XEQ G          ; X = f'(x), Y = f(x) (alpha local : G clé dans le même programme)
 09 X<>Y
 10 /              ; X = f(x)/f'(x)
 11 RCL 01         ; X = x, Y = f(x)/f'(x)

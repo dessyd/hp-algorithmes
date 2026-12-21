@@ -11,7 +11,7 @@
 %%     3) entrez x, XEQ "POLVAL"                     -> P(x) est affiché (VIEW X)
 %%                                            et reste dans X
 %%   Nouvelle valeur de x sans ressaisir les coefficients :
-%%     XEQ "B" (touche B), entrez x, XEQ "POLVAL"      -> P(x) dans X
+%%     XEQ B (touche B), entrez x, XEQ "POLVAL"        -> P(x) dans X
 %%   Domaine : n >= 1 (le cas n = 0 n'est pas prévu, comme dans le texte).
 %%
 %% Registres : R00..Rn = a0..an, R91 = n, R92 = compteur (saisie, puis i).
@@ -34,7 +34,7 @@
 12 ISG 92         ; k++ ; saute la ligne suivante si k > n
 13 GTO 00         ; boucle de saisie (sautée quand k = n+1)
 14 LBL 01
-15 LBL "B"        ; pas pol:x : nouvelle valeur de x
+15 LBL B          ; pas pol:x (alpha local, touche B) : nouvelle valeur de x
 16 RCL 91
 17 1
 18 -

@@ -7,12 +7,12 @@
 %%   S_n = LN(n) + C + 1/(2n) - 1/(12n^2) + 1/(120n^4) - 1/(252n^6).
 %%   Premier organigramme (LBL "EULER") : C = S_10 - LN(10) - 1/20 + 1/1200
 %%     - 1/1200000 + 1/252000000  avec S_10 = somme des 1/i, i=10..1.
-%%   Second organigramme (LBL "B") : pour un n choisi, S_n par la formule
+%%   Second organigramme (LBL B, alpha local) : pour un n choisi, S_n par la formule
 %%     ci-dessus (C lu dans R01).
 %%
 %% Utilisation :
 %%   A  XEQ "EULER"  : calcule C (n = 10) -> C dans X (et R01), VIEW X.
-%%   n XEQ "EULER" puis B (XEQ "B") : S_n dans X, VIEW X.  Ex. 100 B -> 5.187377518.
+%%   n XEQ "EULER" puis B (XEQ B) : S_n dans X, VIEW X.  Ex. 100 B -> 5.187377518.
 %%
 %% Registres : R00=i (compteur), R01=C, R02=n.
 %% Boucle : label numérique 00 (somme harmonique), 03 (sortie commune).
@@ -78,7 +78,7 @@
 58 +
 59 STO 01         ; C <- C + 1/(252n^6)   (X = C)
 60 GTO 03         ; -> impression commune
-61 LBL "B"        ; second organigramme : S_n pour n choisi (X = n)
+61 LBL B          ; second organigramme (alpha local) : S_n pour n choisi (X = n)
 62 STO 02         ; R02 = n
 63 RCL 01
 64 RCL 02

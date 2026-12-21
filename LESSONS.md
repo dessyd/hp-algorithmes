@@ -173,11 +173,24 @@ prochaines sessions.
      les `END`) ; `LBL = C0 00 F<1+n> 00 <cars>`, `GTO = 1D F<n> <cars>`,
      `XEQ = 1E F<n> <cars>`. Dans nos `.focal` : **avec guillemets**.
   Seul `END` délimite un programme ; un programme peut comporter plusieurs
-  labels globaux. Attention : un label alpha d'un caractère A-J/a-e **entre
-  guillemets** est encodé en forme globale (forme synthétique, pas ce que le
-  clavier produit) — les fichiers 08, 15, 17, 22, 28, 38 ont des labels
-  `"B""C""D""E""F""G"` ainsi encodés (fonctionnels en global, mais pas
-  déclenchables par XEQ clavier/USER qui produisent la forme locale).
+  labels globaux. Règle de conversion appliquée (session labels) : le label
+  **initial** de chaque programme reste global (éventuellement suivi d'un
+  label local pour la boucle, ex. `LBL "PGCD"` / `LBL 00`) ; les autres
+  labels alpha d'un caractère passent en **alpha local** (sans guillemets).
+  Convertis : 08 (`B`, entrée clavier itération), 15 (`B`, touche B),
+  17 (`XEQ F`/`XEQ G` — F/G doivent être cléés dans le MÊME fichier
+  programme, la recherche locale ne franchit pas les `END`), 28 (`B`,
+  2e organigramme), 38 (`B`–`F`, les 5 entrées clavier du prisme).
+  **22 inchangé** : `LBL "B"` y est le label initial du 2e programme
+  (règle « l'initial reste global »). Validations : encodeur ≡ comp41,
+  decomp41 41/41, codes-barres ≡ prog41bar, interpréteur old/new bit à bit
+  + contrôles absolus (08 Horner → 2,0,2,5 documenté ; 28 Euler →
+  γ = 0.577215661 et S₁₀₀ = 5.1873775 documenté).
+- **Bug ch17 en suspens** (trouvé par l'interpréteur, non corrigé) : la
+  ligne 09 `X<>Y` inverse le ratio de Newton — le programme calcule
+  `x - f'/f` au lieu de `x - f/f'` (trace pas à pas : `Div` donne
+  `Y/X = f'/f` ; x₁ = 3 au lieu de 1.5 pour f=x²-2, x₀=1). Correctif
+  proposé : supprimer la ligne 09 (le `X<>Y` de la ligne 12 suffit).
 - **`END` en milieu de listing = frontière de programme sur le matériel** :
   un `XEQ`/`GTO` **local** (label numérique) ne franchit pas cette frontière
   (corr. ch35 : `END` → `RTN` pour garder main + sous-programme dans un seul

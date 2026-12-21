@@ -6,15 +6,15 @@
 %%
 %% Utilisation (programme interactif, une pause PSE par coefficient) :
 %%   1) a XEQ "HORNER"          : : mémorise a dans R00, pose b(-1)=0
-%%   2) a0 XEQ "HORNER"         -> LBL "B" : affiche b0 = a0
-%%      a1 XEQ "HORNER"         -> affiche b1 = a1 + a*b0
-%%      a2 XEQ "HORNER"         -> affiche b2 = a2 + a*b1
+%%   2) a0 XEQ B                -> LBL B : affiche b0 = a0
+%%      a1 XEQ B                -> affiche b1 = a1 + a*b0
+%%      a2 XEQ B                -> affiche b2 = a2 + a*b1
 %%      ... jusqu'à an -> le dernier b affiché (bn) est le reste R.
 %%   (pour un coefficient négatif, entrer sa valeur puis CHS)
 %%   Exemple : P = 2x^3 - 6x^2 + 2x - 1 divisé par x-3 :
-%%     3 XEQ "HORNER", puis 2 XEQ "HORNER", 6 CHS XEQ "HORNER", 2 XEQ "HORNER", 1 CHS XEQ "HORNER" -> 2, 0, 2, 5.
+%%     3 XEQ "HORNER", puis 2 XEQ B, 6 CHS XEQ B, 2 XEQ B, 1 CHS XEQ B -> 2, 0, 2, 5.
 %%
-%% Registre : R00 = a.  Pile : X = b(i-1) au lancement de LBL "B".
+%% Registre : R00 = a.  Pile : X = b(i-1) au lancement de LBL B.
 %% ===========================================================================
 
 01 LBL "HORNER"        ; initialisation : X = a
@@ -23,7 +23,7 @@
 04 X<>Y           ; active le lift de pile
 05 X<>Y           ; X = 0 restauré, lift ON : le prochain nombre entré monte la pile
 06 GTO 00         ; -> fin (un seul END)
-07 LBL "B"        ; itération : X = a(i), Y = b(i-1) grâce au lift
+07 LBL B          ; itération (alpha local) : X = a(i), Y = b(i-1) grâce au lift
 08 X<>Y           ;                          ; (b(i-1), a(i))
 09 RCL 00         ; X = a                    ; (a, b(i-1), a(i))
 10 *              ; X = a*b(i-1), Y = a(i)   ; (a*b(i-1), a(i))

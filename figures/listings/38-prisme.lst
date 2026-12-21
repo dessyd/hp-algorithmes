@@ -6,7 +6,7 @@
 %% Utilisation :
 %%   A ENTER^ n XEQ "PRISME"  --- angle au sommet A et indice n,
 %%   puis, selon l'angle connu (valeur en X) :
-%%     XEQ "B" = i0 connu | XEQ "C" = r | XEQ "D" = i | XEQ "E" = r0 | XEQ "F" = D
+%%     XEQ B = i0 connu | XEQ C = r | XEQ D = i | XEQ E = r0 | XEQ F = D (alphas locaux)
 %%   -> affiche i0, r, i, r0, D (PSE).
 %%
 %% Registres : R01=A R02=n R03=i0 R04=r R05=i R06=r0 R07=D R08=cpt R09=f R10=f'
@@ -25,10 +25,10 @@
 07 AVIEW          ; rappel des touches d'entrée selon l'angle connu
 08 PSE
 09 GTO 09         ; -> fin
-10 LBL "B"        ; prism:i0 --- i0 connu en X
+10 LBL B          ; prism:i0 (alpha local) --- i0 connu en X
 11 STO 03         ; R03=i0
 12 GTO 10         ; calcul commun à partir de i0
-13 LBL "C"        ; prism:r --- r connu en X
+13 LBL C          ; prism:r (alpha local) --- r connu en X
 14 STO 04         ; R04=r
 15 RCL 02
 16 RCL 04
@@ -37,7 +37,7 @@
 19 ASIN
 20 STO 03         ; i0 = ASIN(n sin r)
 21 GTO 10
-22 LBL "D"        ; prism:i --- i connu en X
+22 LBL D          ; prism:i (alpha local) --- i connu en X
 23 STO 05         ; R05=i
 24 RCL 01
 25 RCL 05
@@ -50,7 +50,7 @@
 32 ASIN
 33 STO 03         ; i0 = ASIN(n sin r)
 34 GTO 10
-35 LBL "E"        ; prism:r0 --- r0 connu en X
+35 LBL E          ; prism:r0 (alpha local) --- r0 connu en X
 36 STO 06         ; R06=r0
 37 RCL 06
 38 SIN
@@ -69,7 +69,7 @@
 51 ASIN
 52 STO 03         ; i0 = ASIN(n sin r)
 53 GTO 10
-54 LBL "F"        ; prism:D --- D connu en X : Newton sur f(i0)=0
+54 LBL F          ; prism:D (alpha local) --- D connu en X : Newton sur f(i0)=0
 55 STO 07         ; R07=D
 56 RCL 07
 57 STO 03         ; i0 initial = D
