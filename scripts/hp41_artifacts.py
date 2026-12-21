@@ -25,7 +25,9 @@ Conventions clés :
   littéral : chiffre d -> 1d, '.' -> 1A, 'E' -> 1B, '-' -> 1C, fin 00  (ex. 12.5 -> 11 12 1A 15 00)
   chaîne "s" = F<n> <cars> ; END = C0 00 0D ; VIEW X = 98 73 (affichage sans
   imprimante) ; PRX = A7 54 (XROM 29,20, exige l'imprimante sinon NONEXISTENT)
-  ; X>=Y? = A2 60, X>=0? = A2 5F
+  ; X>=Y? et X>=0? N'EXISTENT PAS sur HP-41 : A2 est un préfixe XROM
+  ; (A0-A7 = fonctions périphériques, cf. hp41-synthetic-prog.pdf) — utiliser
+  ; X>Y?/X=Y? en double test, X<=0? ou X<=Y? avec opérandes inversés
 
 Code-barres (FocalMaster BarcodeGenerator.cs) : lignes de 13 octets de données
 + en-tête 3 octets [checksum, 0x10|numéro%16, (trailing<<4)|leading] ; checksum =
@@ -72,7 +74,6 @@ SHORT_REG = {"RCL": 0x20, "STO": 0x30}          # registres 00-15 en 1 octet
 FMT = {"FIX": 0x9C, "SCI": 0x9D, "ENG": 0x9E, "TONE": 0x9F}
 FLAGS = {"SF": 0xA8, "CF": 0xA9, "FS?C": 0xAA, "FC?C": 0xAB, "FS?": 0xAC, "FC?": 0xAD}
 PRX = (0xA7, 0x54)                              # XROM 29,20
-EXT = {"X>=Y?": (0xA2, 0x60), "X>=0?": (0xA2, 0x5F)}   # formes étendues (42S/DM42)
 END = (0xC0, 0x00, 0x0D)
 STACK_CODE = {"T": 0x70, "Z": 0x71, "Y": 0x72, "X": 0x73, "L": 0x74}
 
@@ -166,11 +167,12 @@ def encode_stmt(instr: str) -> bytes:
     m = re.match(r'^(FS\?C|FC\?C|FS\?|FC\?|SF|CF)\s+(\d+)$', instr)
     if m:
         return bytes([FLAGS[m.group(1)], int(m.group(2))])
-    # PRX (XROM 29,20) et formes étendues
+    # PRX (XROM 29,20)
     if instr == "PRX":
         return bytes(PRX)
-    if instr in EXT:
-        return bytes(EXT[instr])
+    if instr in ("X>=Y?", "X>=0?"):
+        raise ValueError(f"{instr!r} n'existe pas sur HP-41 (A2 = préfixe XROM) : "
+                         "utiliser X>Y?/X=Y? en double test, X<=0? ou X<=Y?")
     if instr == "END":
         return bytes(END)
     if instr in SINGLE:
@@ -201,7 +203,7 @@ def split_statements(body: str):
             rest = rest[m.end():].strip()
             continue
         # mnémonique le plus long d'abord
-        for mn in sorted(set(SINGLE) | set(TWO_BYTE) | set(FMT) | set(FLAGS) | set(EXT) | {"END", "PRX"},
+        for mn in sorted(set(SINGLE) | set(TWO_BYTE) | set(FMT) | set(FLAGS) | {"END", "PRX"},
                          key=len, reverse=True):
             if rest == mn or rest.startswith(mn + " ") or rest.startswith(mn + "\t"):
                 # consommer le mnémonique + son paramètre éventuel
@@ -301,7 +303,7 @@ def decode(raw: bytes):
             i += 1
             continue
         if b in tuple(TWO_BYTE.values()) or b in tuple(FMT.values()) or b in tuple(FLAGS.values()) \
-           or b in (0xA7, 0xA2):
+           or b == 0xA7:
             stmts.append(raw[i:i + 2])
             i += 2
             continue

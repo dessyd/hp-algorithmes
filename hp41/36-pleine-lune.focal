@@ -187,43 +187,47 @@
 168 -
 169 STO 10        ; R10 = t = M - 2
 170 RCL 10
-171 0
-172 X>=Y?         ; 0>=t -> t<=0
-173 GTO 12
-174 GTO 13
-175 LBL 12
-176 RCL 10
-177 12
-178 +
-179 STO 10        ; t += 12
-180 LBL 13
-181 RCL 10
-182 6
-183 X>=Y?         ; 6>=t -> t<=6
-184 GTO 14
-185 GTO 15
-186 LBL 14
-187 RCL 10
-188 2
-189 /
-190 INT
-191 2
-192 *
-193 STO 10        ; t = 2*INT(t/2)
-194 LBL 15
-195 RCL 03
-196 45
-197 RCL 10
-198 -
-199 +             ; X = d + (45 - t)
-200 STO 03        ; d += 45 - t
-201 RCL 03
-202 ENTER
-203 30
-204 MOD
-205 STO 03        ; d = d mod 30
-206 RCL 00
-207 RCL 03
-208 +
-209 VIEW X           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
-210 END
+171 0             ; X = 0, Y = t
+172 X>Y?          ; 0 > t ⇔ t < 0 ? (X>=Y? n'existe pas sur HP-41)
+173 GTO 12        ; oui → t += 12
+174 X=Y?          ; 0 = t ?
+175 GTO 12        ; oui → t += 12
+176 GTO 13        ; non (t > 0)
+177 LBL 12
+178 RCL 10
+179 12
+180 +
+181 STO 10        ; t += 12
+182 LBL 13
+183 RCL 10
+184 6             ; X = 6, Y = t
+185 X>Y?          ; 6 > t ⇔ t < 6 ?
+186 GTO 14        ; oui → t = 2*INT(t/2)
+187 X=Y?          ; 6 = t ?
+188 GTO 14        ; oui → t = 2*INT(t/2)
+189 GTO 15        ; non (t > 6)
+190 LBL 14
+191 RCL 10
+192 2
+193 /
+194 INT
+195 2
+196 *
+197 STO 10        ; t = 2*INT(t/2)
+198 LBL 15
+199 RCL 03
+200 45
+201 RCL 10
+202 -
+203 +             ; X = d + (45 - t)
+204 STO 03        ; d += 45 - t
+205 RCL 03
+206 ENTER
+207 30
+208 MOD
+209 STO 03        ; d = d mod 30
+210 RCL 00
+211 RCL 03
+212 +
+213 VIEW X           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
+214 END

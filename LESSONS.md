@@ -149,6 +149,42 @@ prochaines sessions.
   incorrect : `ISG 90 / GTO 00 / GTO 01 / LBL 01` → correct : `ISG 90 / GTO 00 /
   LBL 01` (quand ISG saute, on tombe sur LBL 01 par chute). Corrigé dans
   04, 05, 13, 14, 15, 18, 38.
+- **`X>=Y?` et `X>=0?` N'EXISTENT PAS sur HP-41** (découvert par validation
+  croisée lifutils, corr. ch24/ch36) : les octets `A0`-`A7` sont des préfixes
+  **XROM** (fonctions périphériques, plage `A0 00`-`A7 FF`, cf.
+  hp41-synthetic-prog.pdf) — encoder `X>=Y?` en `A2 60` produit `XROM 09,32`
+  → `NONEXISTENT` sur machine nue. Équivalents natifs : double test
+  `X>Y?` + `X=Y?` (mêmes GTO dupliqués, pile inchangée), `X<=0?` (1 octet),
+  ou `X<=Y?` avec opérandes inversés. L'émulateur talent-factory implémente
+  `X>=Y?` en « XEQ-by-Name only » (sans encodage octet) : les tests au niveau
+  mnémonique ne détectent PAS ce genre d'erreur — seuls les tests au niveau
+  octets (decomp41) la révèlent.
+- **`END` en milieu de listing = frontière de programme sur le matériel** :
+  un `XEQ`/`GTO` **local** (label numérique) ne franchit pas cette frontière
+  (corr. ch35 : `END` → `RTN` pour garder main + sous-programme dans un seul
+  programme). `END` ne doit apparaître qu'en toute fin ; au milieu, utiliser
+  `RTN`. Cas légitime : plusieurs programmes dans un même `.raw` si chacun
+  commence par un label **global** alpha (ch22 : `LBL "TRI"` … `END` …
+  `LBL "B"`), appelés par l'utilisateur via `XEQ "nom"`.
+- **lifutils comme oracle de validation indépendant** : `decomp41 -u -l` sur
+  chaque `.raw` publié, comparé instruction par instruction aux sources FOCAL
+  (script `/tmp/hp41test/compare_corpus.py`) — 41/41 conformes après
+  corrections. Les « mnemonics incompatibles » de `comp41` n'étaient que des
+  **graphies** : `FRAC`=`FRC`, `×`=`*`, `÷`=`/`, `X²`=`X^2`, `CLREG`=`CLRG`,
+  `->P`=`R-P`, `->R`=`P-R`, `1 EEX 4`=`1E4` — `comp41` produit des octets
+  identiques et les codes-barres sont identiques à `prog41bar`.
+- **Méthode de validation avant/après une réécriture** : interpréteur HP-41
+  Python fidèle (lift de pile désactivé par `ENTER`/`CLX`, tests qui sautent
+  si FAUX, `GTO` local = occurrence suivante avec wrap) — comparer traces
+  d'affichage + registres + pile sur les mêmes vecteurs d'entrée
+  (`/tmp/hp41test/hp41interp.py`, validé sur PGCD 5/5 et sur l'exemple
+  documenté de ch24). Compléter par des contrôles absolus (temps de lever/
+  coucher du soleil ch35 vérifiés astronomiquement).
+- **Vigilance pile dans les transcriptions** (ch36, en cours d'investigation) :
+  après `ENTER` + nombre + `/`, la pile **descend** — un `X<>Y` qui suit ne
+  retrouve pas la valeur d'avant. Ne jamais supposer qu'une valeur survit
+  dans Y à travers une opération binaire ; recalculer ou utiliser les
+  registres.
 
 ## 7. Organisation de la session
 

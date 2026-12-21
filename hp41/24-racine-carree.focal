@@ -126,7 +126,9 @@
 99 VIEW X
 100 1 ST+ 20
 101 RCL 20
-102 RCL 22
-103 X>=Y?         ; K ≥ i  ⇔  i ≤ K : on ne saute pas
-104 GTO 13
-105 END           ; fin (sert de RTN)
+102 RCL 22         ; X = K, Y = i
+103 X>Y?           ; K > i ? (X>=Y? n'existe pas sur HP-41)
+104 GTO 13         ; oui → boucle
+105 X=Y?           ; K = i ?
+106 GTO 13         ; oui → boucle
+107 END            ; non (K < i) → fin (sert de RTN)

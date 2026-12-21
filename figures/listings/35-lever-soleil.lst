@@ -105,7 +105,7 @@
 80 +
 81 HMS
 82 PSE            ; affiche le coucher (HMS)
-83 END
+83 RTN            ; fin du programme principal --- RTN et non END : un END ici fait du sous-programme un 2e programme que le XEQ 01 local ne pourrait plus atteindre
 84 LBL 01         ; sous-programme E : D en X -> x (R05, deg), h (R06, deg)
 85 STO 16         ; R16 = D
 86 357.7158
