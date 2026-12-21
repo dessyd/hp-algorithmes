@@ -186,11 +186,15 @@ prochaines sessions.
   decomp41 41/41, codes-barres ≡ prog41bar, interpréteur old/new bit à bit
   + contrôles absolus (08 Horner → 2,0,2,5 documenté ; 28 Euler →
   γ = 0.577215661 et S₁₀₀ = 5.1873775 documenté).
-- **Bug ch17 en suspens** (trouvé par l'interpréteur, non corrigé) : la
-  ligne 09 `X<>Y` inverse le ratio de Newton — le programme calcule
-  `x - f'/f` au lieu de `x - f/f'` (trace pas à pas : `Div` donne
-  `Y/X = f'/f` ; x₁ = 3 au lieu de 1.5 pour f=x²-2, x₀=1). Correctif
-  proposé : supprimer la ligne 09 (le `X<>Y` de la ligne 12 suffit).
+- **Bug ch17 CORRIGÉ** (trouvé par l'interpréteur) : l ancienne ligne 09
+  `X<>Y` inversait le ratio de Newton — le programme calculait `x - f'/f`
+  au lieu de `x - f/f'` (trace pas à pas : `Div` = `Y/X` donne `f'/f` ;
+  x₁ = 3 au lieu de 1.5 pour f=x²-2, x₀=1 ; divergence/oscillation).
+  Correctif appliqué : suppression de cette ligne, renumérotation
+  10-17 → 09-16. Validation : convergence vers √2 = 1.41421356237
+  (écart 2e-16) en 4-6 itérations depuis x₀ = 1, 2 et 10, alors que
+  l'ancienne version divergeait. Leçon pile : après `XEQ G` la pile est
+  (X=f', Y=f) — un `X<>Y` avant `/` inverse le ratio car `/` = Y/X.
 - **`END` en milieu de listing = frontière de programme sur le matériel** :
   un `XEQ`/`GTO` **local** (label numérique) ne franchit pas cette frontière
   (corr. ch35 : `END` → `RTN` pour garder main + sous-programme dans un seul

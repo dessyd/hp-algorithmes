@@ -25,12 +25,11 @@
 06 XEQ F          ; X = f(x), Y = x (alpha local : F clé dans le même programme)
 07 RCL 01
 08 XEQ G          ; X = f'(x), Y = f(x) (alpha local : G clé dans le même programme)
-09 X<>Y
-10 /              ; X = f(x)/f'(x)
-11 RCL 01         ; X = x, Y = f(x)/f'(x)
-12 X<>Y
-13 -              ; X = x - f(x)/f'(x) = nouveau x
-14 STO 01         ; R01 <- nouveau x
-15 PSE            ; montre le nouveau x
-16 GTO 00         ; itération suivante (retour au pas eq:depart)
-17 END            ; fin (sert de RTN)
+09 /              ; X = f(x)/f'(x)
+10 RCL 01         ; X = x, Y = f(x)/f'(x)
+11 X<>Y
+12 -              ; X = x - f(x)/f'(x) = nouveau x
+13 STO 01         ; R01 <- nouveau x
+14 PSE            ; montre le nouveau x
+15 GTO 00         ; itération suivante (retour au pas eq:depart)
+16 END            ; fin (sert de RTN)
