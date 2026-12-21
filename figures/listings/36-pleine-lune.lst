@@ -73,161 +73,163 @@
 54 /
 55 INT
 56 STO 05         ; R05 = a = INT((j+4712)/76)
-57 X<>Y           ; X=j+4712 Y=a
-58 76
-59 MOD            ; X = (j+4712) mod 76 = b
-60 STO 06         ; R06 = b
-61 RCL 03
-62 RCL 05
-63 4
-64 /
-65 INT
-66 -              ; X = d - INT(a/4)
-67 STO 03         ; d -= INT(a/4)
-68 RCL 06
-69 ENTER
-70 4
-71 /
-72 INT
-73 STO 05         ; R05 = x = INT(b/4)
-74 RCL 06
-75 4
-76 MOD
-77 STO 06         ; R06 = r = b mod 4
-78 RCL 05         ; y = INT((3(x+INT(x/10))+1)/4 + 15x + 9)
-79 RCL 05
-80 10
-81 /
-82 INT
-83 +
-84 3
-85 *
-86 1
-87 +
-88 4
-89 /
-90 INT
-91 RCL 05
-92 15
-93 *
-94 +
-95 9
+57 RCL 02         ; X = j (ajusté si m<3)
+58 4712
+59 +              ; X = j+4712
+60 76
+61 MOD            ; X = (j+4712) mod 76 = b
+62 STO 06         ; R06 = b --- recalculé, le X<>Y initial lisait une valeur périmée (la pile descend après /)
+63 RCL 03
+64 RCL 05
+65 4
+66 /
+67 INT
+68 -              ; X = d - INT(a/4)
+69 STO 03         ; d -= INT(a/4)
+70 RCL 06
+71 ENTER
+72 4
+73 /
+74 INT
+75 STO 05         ; R05 = x = INT(b/4)
+76 RCL 06
+77 4
+78 MOD
+79 STO 06         ; R06 = r = b mod 4
+80 RCL 05         ; y = INT((3(x+INT(x/10))+1)/4 + 15x + 9)
+81 RCL 05
+82 10
+83 /
+84 INT
+85 +
+86 3
+87 *
+88 1
+89 +
+90 4
+91 /
+92 INT
+93 RCL 05
+94 15
+95 *
 96 +
-97 INT
-98 ENTER
-99 30
-100 MOD
-101 STO 05        ; R05 = y = (...) mod 30
-102 RCL 05
-103 ENTER
-104 10
-105 /
-106 INT
-107 STO 07        ; R07 = k = INT(y/10)
-108 RCL 05
-109 10
-110 MOD
-111 RCL 06
-112 -
-113 STO 06        ; R06 = L = n - r   (n = y mod 10)
-114 RCL 07
-115 11
-116 *
-117 9
-118 +
-119 RCL 05
-120 -             ; X = z = 11k + 9 - y
-121 ENTER
-122 3
-123 MOD
-124 STO 07        ; R07 = K = z mod 3
-125 RCL 06
-126 0
-127 X<=Y?         ; 0<=L -> L>=0
-128 GTO 08        ; L>=0 -> lune:mod3
-129 RCL 06
-130 10
-131 +
-132 STO 06        ; L += 10
-133 RCL 07
-134 2
-135 X=Y?          ; K=2 ?
-136 GTO 09
-137 GTO 08
-138 LBL 09        ; K=2 -> K=0
-139 0
-140 STO 07
-141 LBL 08        ; lune:mod3
-142 RCL 07
-143 RCL 06
-144 +
-145 ENTER
-146 3
-147 MOD
-148 STO 09        ; R09 = M = (K+L) mod 3
-149 10
-150 *
-151 RCL 06
-152 +
-153 STO 08        ; R08 = h = 10M + L
-154 RCL 08
-155 X=0?
-156 GTO 10
-157 GTO 11
-158 LBL 10        ; h=0 -> h=30
-159 30
-160 STO 08
-161 LBL 11
-162 RCL 03
-163 RCL 08
-164 +
-165 STO 03        ; d += h
-166 RCL 09
-167 2
-168 -
-169 STO 10        ; R10 = t = M - 2
-170 RCL 10
-171 0             ; X = 0, Y = t
-172 X>Y?          ; 0 > t $\Leftrightarrow$ t < 0 ? (X>=Y? n'existe pas sur HP-41)
-173 GTO 12        ; oui $\rightarrow$ t += 12
-174 X=Y?          ; 0 = t ?
+97 9
+98 +
+99 INT
+100 ENTER
+101 30
+102 MOD
+103 STO 05        ; R05 = y = (...) mod 30
+104 RCL 05
+105 ENTER
+106 10
+107 /
+108 INT
+109 STO 07        ; R07 = k = INT(y/10)
+110 RCL 05
+111 10
+112 MOD
+113 RCL 06
+114 -
+115 STO 06        ; R06 = L = n - r   (n = y mod 10)
+116 RCL 07
+117 11
+118 *
+119 9
+120 +
+121 RCL 05
+122 -             ; X = z = 11k + 9 - y
+123 ENTER
+124 3
+125 MOD
+126 STO 07        ; R07 = K = z mod 3
+127 RCL 06
+128 0
+129 X<=Y?         ; 0<=L -> L>=0
+130 GTO 08        ; L>=0 -> lune:mod3
+131 RCL 06
+132 10
+133 +
+134 STO 06        ; L += 10
+135 RCL 07
+136 2
+137 X=Y?          ; K=2 ?
+138 GTO 09
+139 GTO 08
+140 LBL 09        ; K=2 -> K=0
+141 0
+142 STO 07
+143 LBL 08        ; lune:mod3
+144 RCL 07
+145 RCL 06
+146 +
+147 ENTER
+148 3
+149 MOD
+150 STO 09        ; R09 = M = (K+L) mod 3
+151 10
+152 *
+153 RCL 06
+154 +
+155 STO 08        ; R08 = h = 10M + L
+156 RCL 08
+157 X=0?
+158 GTO 10
+159 GTO 11
+160 LBL 10        ; h=0 -> h=30
+161 30
+162 STO 08
+163 LBL 11
+164 RCL 03
+165 RCL 08
+166 +
+167 STO 03        ; d += h
+168 RCL 09
+169 2
+170 -
+171 STO 10        ; R10 = t = M - 2
+172 RCL 10
+173 0             ; X = 0, Y = t
+174 X>Y?          ; 0 > t $\Leftrightarrow$ t < 0 ? (X>=Y? n'existe pas sur HP-41)
 175 GTO 12        ; oui $\rightarrow$ t += 12
-176 GTO 13        ; non (t > 0)
-177 LBL 12
-178 RCL 10
-179 12
-180 +
-181 STO 10        ; t += 12
-182 LBL 13
-183 RCL 10
-184 6             ; X = 6, Y = t
-185 X>Y?          ; 6 > t $\Leftrightarrow$ t < 6 ?
-186 GTO 14        ; oui $\rightarrow$ t = 2*INT(t/2)
-187 X=Y?          ; 6 = t ?
+176 X=Y?          ; 0 = t ?
+177 GTO 12        ; oui $\rightarrow$ t += 12
+178 GTO 13        ; non (t > 0)
+179 LBL 12
+180 RCL 10
+181 12
+182 +
+183 STO 10        ; t += 12
+184 LBL 13
+185 RCL 10
+186 6             ; X = 6, Y = t
+187 X>Y?          ; 6 > t $\Leftrightarrow$ t < 6 ?
 188 GTO 14        ; oui $\rightarrow$ t = 2*INT(t/2)
-189 GTO 15        ; non (t > 6)
-190 LBL 14
-191 RCL 10
-192 2
-193 /
-194 INT
-195 2
-196 *
-197 STO 10        ; t = 2*INT(t/2)
-198 LBL 15
-199 RCL 03
-200 45
-201 RCL 10
-202 -
-203 +             ; X = d + (45 - t)
-204 STO 03        ; d += 45 - t
-205 RCL 03
-206 ENTER
-207 30
-208 MOD
-209 STO 03        ; d = d mod 30
-210 RCL 00
-211 RCL 03
-212 +
-213 VIEW X           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
-214 END
+189 X=Y?          ; 6 = t ?
+190 GTO 14        ; oui $\rightarrow$ t = 2*INT(t/2)
+191 GTO 15        ; non (t > 6)
+192 LBL 14
+193 RCL 10
+194 2
+195 /
+196 INT
+197 2
+198 *
+199 STO 10        ; t = 2*INT(t/2)
+200 LBL 15
+201 RCL 03
+202 45
+203 RCL 10
+204 -
+205 +             ; X = d + (45 - t)
+206 STO 03        ; d += 45 - t
+207 RCL 03
+208 ENTER
+209 30
+210 MOD
+211 STO 03        ; d = d mod 30
+212 RCL 00
+213 RCL 03
+214 +
+215 VIEW X           ; affiche la date dd.mmjjjj = 0.mmjjjj + d
+216 END

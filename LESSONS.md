@@ -180,11 +180,17 @@ prochaines sessions.
   (`/tmp/hp41test/hp41interp.py`, validé sur PGCD 5/5 et sur l'exemple
   documenté de ch24). Compléter par des contrôles absolus (temps de lever/
   coucher du soleil ch35 vérifiés astronomiquement).
-- **Vigilance pile dans les transcriptions** (ch36, en cours d'investigation) :
-  après `ENTER` + nombre + `/`, la pile **descend** — un `X<>Y` qui suit ne
-  retrouve pas la valeur d'avant. Ne jamais supposer qu'une valeur survit
-  dans Y à travers une opération binaire ; recalculer ou utiliser les
-  registres.
+- **Vigilance pile dans les transcriptions** (bug ch36 corrigé) : après
+  `ENTER` + nombre + `/`, la pile **descend** — un `X<>Y` qui suit ne
+  retrouve pas la valeur d'avant (ch36 lignes 57-59 lisaient une valeur
+  périmée pour calculer `b = (j+4712) mod 76`). Ne jamais supposer qu'une
+  valeur survit dans Y à travers une opération binaire ; recalculer
+  (`RCL 02 / 4712 / + / 76 / MOD`) ou utiliser les registres. Après
+  correction, les dates de pleine lune de janvier tombent à ±1 jour sur
+  4 années testées (2024-2027) — la précision « à un jour près » annoncée
+  par le livre. Limite structurelle de l'algorithme publié (documentée
+  dans algorithmes/36-pleine-lune.tex) : le jour ne dépend pas de m pour
+  m ≥ 3.
 
 ## 7. Organisation de la session
 
