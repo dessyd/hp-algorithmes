@@ -159,6 +159,25 @@ prochaines sessions.
   `X>=Y?` en « XEQ-by-Name only » (sans encodage octet) : les tests au niveau
   mnémonique ne détectent PAS ce genre d'erreur — seuls les tests au niveau
   octets (decomp41) la révèlent.
+- **Les 3 sortes de labels HP-41** (taxonomie owner's manual + table des
+  postfixes, vérifiée contre comp41 LIFUTILS octet par octet) :
+  1. **numériques 00-99** — locaux au programme ; `LBL 00-14` = `01-0F`,
+     `LBL 15-99` = `CF nn`, `GTO 00-14` = `B1+n 00`, `GTO 15-99` = `D0 00 nn`,
+     `XEQ nn` = `E0 00 nn` ;
+  2. **alpha locaux A-J et a-e** (postfixes `0x66-0x6F` et `0x7B-0x7F`) —
+     locaux au programme, utilisables en mode USER (touches A-E) ; encodage
+     `LBL = CF p`, `GTO = D0 00 p`, `XEQ = E0 00 p`. Dans nos `.focal` :
+     **sans guillemets** (`LBL E`), comme le dialecte comp41 ; ch35 utilise
+     `LBL E` / `XEQ E` pour son sous-programme ;
+  3. **alpha globaux "..."** — recherche dans toute la mémoire (franchit
+     les `END`) ; `LBL = C0 00 F<1+n> 00 <cars>`, `GTO = 1D F<n> <cars>`,
+     `XEQ = 1E F<n> <cars>`. Dans nos `.focal` : **avec guillemets**.
+  Seul `END` délimite un programme ; un programme peut comporter plusieurs
+  labels globaux. Attention : un label alpha d'un caractère A-J/a-e **entre
+  guillemets** est encodé en forme globale (forme synthétique, pas ce que le
+  clavier produit) — les fichiers 08, 15, 17, 22, 28, 38 ont des labels
+  `"B""C""D""E""F""G"` ainsi encodés (fonctionnels en global, mais pas
+  déclenchables par XEQ clavier/USER qui produisent la forme locale).
 - **`END` en milieu de listing = frontière de programme sur le matériel** :
   un `XEQ`/`GTO` **local** (label numérique) ne franchit pas cette frontière
   (corr. ch35 : `END` → `RTN` pour garder main + sous-programme dans un seul

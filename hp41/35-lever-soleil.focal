@@ -61,7 +61,7 @@
 36 -
 37 STO 04         ; R04 = D = D0 - 723258 - λ/360
 38 RCL 04
-39 XEQ 01         ; E(D) -> x en R05, h en R06
+39 XEQ E          ; E(D) -> x en R05, h en R06
 40 RCL 06
 41 360
 42 /
@@ -78,7 +78,7 @@
 53 RCL 04
 54 RCL 00
 55 -
-56 XEQ 01         ; E(D-ΔD)
+56 XEQ E          ; E(D-ΔD)
 57 RCL 03
 58 RCL 05
 59 RCL 01
@@ -93,7 +93,7 @@
 68 RCL 04
 69 RCL 00
 70 +
-71 XEQ 01         ; E(D+ΔD)
+71 XEQ E          ; E(D+ΔD)
 72 RCL 03
 73 RCL 05
 74 RCL 01
@@ -105,8 +105,8 @@
 80 +
 81 HMS
 82 PSE            ; affiche le coucher (HMS)
-83 RTN            ; fin du programme principal — RTN et non END : un END ici fait du sous-programme un 2e programme que le XEQ 01 local ne pourrait plus atteindre
-84 LBL 01         ; sous-programme E : D en X -> x (R05, deg), h (R06, deg)
+83 RTN            ; fin du programme principal — RTN et non END : un END ici fait du sous-programme un 2e programme que le XEQ E local ne pourrait plus atteindre
+84 LBL E          ; sous-programme E (alpha local A-J, touche USER) : D en X -> x (R05, deg), h (R06, deg)
 85 STO 16         ; R16 = D
 86 357.7158
 87 0.9856

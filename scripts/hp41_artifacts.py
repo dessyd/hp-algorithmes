@@ -20,6 +20,9 @@ Conventions clés :
   LBL 00-14 = 01-0F (1 octet) ; LBL 15-99 = CF nn ; LBL "s" = C0 00 F<1+n> 00 <cars>
   GTO 00-14 = B1+n 00 ; GTO 15-99 = D0 00 nn ; GTO "s" = 1D F<n> <cars> ; GTO IND nn = AE nn
   XEQ nn = E0 00 nn ; XEQ "s" = 1E F<n> <cars>
+  alpha LOCAUX A-J/a-e (sans guillemets dans nos .focal, forme clavier réel,
+  cf. comp41 LIFUTILS) : LBL = CF p, GTO = D0 00 p, XEQ = E0 00 p avec
+  p = 0x66-0x6F (A-J) ou 0x7B-0x7F (a-e) ; avec guillemets = global
   RCL 00-15 = 20-2F ; STO 00-15 = 30-3F ; sinon RCL/STO/ST±*/ISG/DSE nn = 90/91/92/93/94/95/96/97 nn
   (IND = +0x80 ; IND X = F3) ; FIX/SCI/ENG/TONE n = 9C/9D/9E/9F n ; SF/CF/FS?C/FC?C/FS?/FC? n = A8..AD n
   littéral : chiffre d -> 1d, '.' -> 1A, 'E' -> 1B, '-' -> 1C, fin 00  (ex. 12.5 -> 11 12 1A 15 00)
@@ -76,6 +79,11 @@ FLAGS = {"SF": 0xA8, "CF": 0xA9, "FS?C": 0xAA, "FC?C": 0xAB, "FS?": 0xAC, "FC?":
 PRX = (0xA7, 0x54)                              # XROM 29,20
 END = (0xC0, 0x00, 0x0D)
 STACK_CODE = {"T": 0x70, "Z": 0x71, "Y": 0x72, "X": 0x73, "L": 0x74}
+# Labels alpha LOCAUX (forme clavier réel, cf. comp41 LIFUTILS) : A-J -> 0x66-0x6F,
+# a-e -> 0x7B-0x7F. Dans nos .focal : sans guillemets (LBL E) = local,
+# avec guillemets (LBL "E") = global.
+LOCAL_ALPHA = {chr(ord("A") + i): 0x66 + i for i in range(10)}
+LOCAL_ALPHA.update({chr(ord("a") + i): 0x7B + i for i in range(5)})
 
 
 def hp41_char(c: str) -> int:
@@ -124,7 +132,16 @@ def encode_stmt(instr: str) -> bytes:
     m = re.match(r'^EEX\s+(-?\d+)$', instr)
     if m:
         return encode_number("E" + m.group(1))
-    # LBL/GTO/XEQ alpha
+    # LBL/GTO/XEQ alpha LOCAL (A-J, a-e sans guillemets — forme clavier réel)
+    m = re.match(r'^(LBL|GTO|XEQ)\s+([A-Ja-e])$', instr)
+    if m:
+        kind, p = m.group(1), LOCAL_ALPHA[m.group(2)]
+        if kind == "LBL":
+            return bytes([0xCF, p])
+        if kind == "GTO":
+            return bytes([0xD0, 0x00, p])
+        return bytes([0xE0, 0x00, p])                          # XEQ local
+    # LBL/GTO/XEQ alpha global (avec guillemets)
     m = re.match(r'^(LBL|GTO|XEQ)\s+"([^"]+)"$', instr)
     if m:
         kind, name = m.group(1), m.group(2)
@@ -212,7 +229,7 @@ def split_statements(body: str):
                 rest = rest[m2.end():].strip()
                 break
         else:
-            m = re.match(r'^(LBL|GTO|XEQ)\s+("[^"]*"|IND\s+\d+|\d+)', rest)
+            m = re.match(r'^(LBL|GTO|XEQ)\s+("[^"]*"|IND\s+\d+|\d+|[A-Ja-e](?=\s|$))', rest)
             if m:
                 stmts.append(m.group(0).strip())
                 rest = rest[m.end():].strip()
